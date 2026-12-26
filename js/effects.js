@@ -2,6 +2,7 @@
 (() => {
   const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const BS = () => window.bootstrap;
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const D = `c1h|Bir ianə, bir uşağa isti ev|One donation, one child’s warm home|Одно пожертвование — тёплый дом ребёнку
@@ -26,7 +27,7 @@ off|İnternet bağlantısı yoxdur|You are offline|Нет подключения
 
   /* Ana karusel: dayandır / davam et */
   const pp = $('#u4-pp'); let paused = calm;
-  function ppLabel() { pp.textContent = paused ? '▶' : '⏸'; pp.setAttribute('aria-label', t(paused ? 'pp2' : 'pp1')) }
+  function ppLabel() { pp.innerHTML = ic(paused ? 'play' : 'pause'); pp.setAttribute('aria-label', t(paused ? 'pp2' : 'pp1')) }
   pp.addEventListener('click', () => {
     const c = BS() && BS().Carousel.getOrCreateInstance($('#u4-car'));
     if (!c) return;
@@ -35,22 +36,10 @@ off|İnternet bağlantısı yoxdur|You are offline|Нет подключения
   if (calm && BS()) BS().Carousel.getOrCreateInstance($('#u4-car')).pause();
   function render4() { $$('[data-u4]').forEach(e => e.textContent = t(e.dataset.u4)); ppLabel() }
 
-  /* Ürək yağışı: ianə və alış düymələrində */
-  function burst(x, y) {
-    if (calm) return;
-    for (let i = 0; i < 8; i++) {
-      const h = document.createElement('span');
-      h.className = 'u-bh'; h.textContent = '❤️';
-      h.style.cssText = `left:${x}px;top:${y}px;--dx:${((Math.random() - .5) * 160).toFixed(0)}px;--dy:${(-60 - Math.random() * 90).toFixed(0)}px`;
-      document.body.appendChild(h); setTimeout(() => h.remove(), 1100);
-    }
-  }
   document.addEventListener('click', e => {
     if (e.target.closest('.lang button')) { L = ls.g('lg'); if (!U[L]) L = 'az'; render4() }
     const th = e.target.closest('#th');
     if (th) { th.classList.remove('u-spin1'); void th.offsetWidth; th.classList.add('u-spin1') }
-    const b = e.target.closest('[data-a="don"],[data-a="buy"],[data-u-bun]');
-    if (b) { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2) }
   });
   /* Düymələrdə dalğa effekti */
   document.addEventListener('pointerdown', e => {
@@ -72,20 +61,6 @@ off|İnternet bağlantısı yoxdur|You are offline|Нет подключения
       last = cc.textContent; cb.classList.remove('u-wig'); void cb.offsetWidth; cb.classList.add('u-wig');
     }).observe(cc, { childList: true, characterData: true, subtree: true });
   }
-  /* Masaüstündə: hero şəkli 3D əyilir, kursor işıq saçır */
-  const art = $('.art'), hero = $('.hero');
-  if (art && !calm && matchMedia('(hover:hover)').matches) {
-    art.style.transition = 'transform .25s ease-out';
-    art.addEventListener('pointermove', e => {
-      const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      art.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-    });
-    art.addEventListener('pointerleave', () => { art.style.transform = '' });
-  }
-  if (hero && !calm) hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
   /* Başlıqların altından xətt çəkilir, siyahı elementləri yandan gəlir */
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
@@ -104,7 +79,7 @@ off|İnternet bağlantısı yoxdur|You are offline|Нет подключения
     const box = $('#u2-tc'); if (!box || !BS()) return;
     const el = document.createElement('div');
     el.className = 'toast'; el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="toast-body"><span>${k === 'on' ? '✓' : '⚠'} ${t(k)}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
+    el.innerHTML = `<div class="toast-body"><span>${k === 'on' ? '' : ic('warning') + ' '}${t(k)}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
     box.appendChild(el); el.addEventListener('hidden.bs.toast', () => el.remove());
     new (BS().Toast)(el, { delay: 3500 }).show();
   }

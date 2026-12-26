@@ -77,24 +77,11 @@
 }
 
 /* ===== Sərbəst rubrikalar ===== */
-#rb button:nth-child(1) { --ac: 236, 74, 103 }
-#rb button:nth-child(2) { --ac: 245, 158, 11 }
-#rb button:nth-child(3) { --ac: 139, 92, 246 }
-#rb button:nth-child(4) { --ac: 16, 185, 129 }
-#rb button:nth-child(5) { --ac: 14, 165, 233 }
-#rb button:nth-child(6) { --ac: 249, 115, 22 }
-#rb button:nth-child(7) { --ac: 236, 72, 153 }
 #rb button {
   --i: 0; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px;
   transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s, border-color .3s, color .3s, box-shadow .3s;
 }
-#rb button::before {
-  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
-  background: rgb(var(--ac)); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s;
-}
-#rb button:hover::before { transform: scale(1.5) }
 #rb button.on { background: var(--red); border-color: var(--red); color: var(--on); box-shadow: 0 10px 22px -10px var(--red) }
-#rb button.on::before { background: var(--on); animation: uy-dot 1.6s ease-in-out infinite }
 @media (hover: hover) {
   #rb button:hover { transform: translateY(-3px); border-color: rgb(var(--ac)); box-shadow: 0 10px 20px -10px rgba(var(--ac), .85) }
   #rb button:not(.on):hover { color: var(--ink) }
@@ -110,12 +97,8 @@
 }
 .uy-rb-p:empty { display: none }
 .uy-rb-p::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: rgb(var(--ac)); transform-origin: top }
-.uy-rb-p::after {
-  content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(var(--ac), .24), transparent 70%);
-}
 .uy-rb-e {
-  width: 88px; height: 88px; display: grid; place-items: center; font-size: 44px; line-height: 1;
+  width: 88px; height: 88px; display: grid; place-items: center; font-size: 40px; line-height: 1; color: rgb(var(--ac));
   border-radius: 26px; background: rgba(var(--ac), .16); position: relative; z-index: 1;
 }
 .uy-rb-b { position: relative; z-index: 1 }
@@ -125,7 +108,7 @@
 
 .uy-rb-p.uy-anim { animation: uy-panel .5s cubic-bezier(.22, 1, .36, 1) backwards }
 .uy-rb-p.uy-anim::before { animation: uy-bar .6s cubic-bezier(.22, 1, .36, 1) backwards }
-.uy-rb-p.uy-anim .uy-rb-e { animation: uy-emo .75s cubic-bezier(.34, 1.56, .64, 1) backwards, uy-bobb 3.6s ease-in-out .9s infinite }
+.uy-rb-p.uy-anim .uy-rb-e { animation: uy-emo .75s cubic-bezier(.34, 1.56, .64, 1) backwards }
 .uy-rb-p.uy-anim .uy-rb-h { animation: uy-up .5s .08s cubic-bezier(.22, 1, .36, 1) backwards }
 .uy-rb-p.uy-anim .uy-rb-t { animation: uy-up .5s .16s cubic-bezier(.22, 1, .36, 1) backwards }
 .uy-rb-p.uy-anim .uy-rb-b .btn { animation: uy-up .5s .24s cubic-bezier(.22, 1, .36, 1) backwards }
@@ -134,10 +117,7 @@
 @keyframes uy-panel { from { opacity: 0; transform: translateY(14px) } }
 @keyframes uy-bar { from { transform: scaleY(0) } }
 @keyframes uy-emo { from { opacity: 0; transform: scale(.3) rotate(-30deg) } }
-@keyframes uy-bobb { 0%, 100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-6px) rotate(3deg) } }
 @keyframes uy-up { from { opacity: 0; transform: translateY(12px) } }
-@keyframes uy-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .6) } 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0) } }
-
 @media (max-width: 600px) {
   .uy-soc-l { gap: 16px }
   .uy-rb-p { grid-template-columns: 1fr; gap: 14px; padding: 24px 20px 24px 26px }
@@ -147,6 +127,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .uy-soc.uy-in .uy-soc-l li, #rb.uy-in button, .uy-rb-p.uy-anim, .uy-rb-p.uy-anim *, .uy-rb-p.uy-anim::before,
-  .uy-s:hover::after, .uy-s:focus-visible::after, .uy-s:hover svg, .uy-s:focus-visible svg, #rb button.on::before { animation: none !important }
+  .uy-s:hover::after, .uy-s:focus-visible::after, .uy-s:hover svg, .uy-s:focus-visible svg { animation: none !important }
   .uy-s, .uy-s::before, .uy-s svg, .uy-tip, #rb button { transition-duration: .01ms !important }
 }

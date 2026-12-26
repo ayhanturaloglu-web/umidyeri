@@ -1,6 +1,6 @@
 /* Bootstrap komponentləri və planşet/telefon rejimi */
 
-/* ===== 1. Dil düymələri: işıq effekti ===== */
+/* ===== 1. Dil düymələri ===== */
 .lang button {
   position: relative;
   border-radius: 8px;
@@ -9,35 +9,10 @@
 
 .lang button:hover {
   color: var(--red2);
-  text-shadow: 0 0 10px color-mix(in srgb, var(--red2) 70%, transparent);
 }
 
 .lang button.on {
   background: color-mix(in srgb, var(--red) 14%, transparent);
-  text-shadow: 0 0 6px var(--red2), 0 0 16px color-mix(in srgb, var(--red2) 60%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--red) 45%, transparent);
-}
-
-.lang button.u-flash::after {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--red2), transparent 65%);
-  pointer-events: none;
-  animation: u-flash .7s ease-out forwards;
-}
-
-@keyframes u-flash {
-  from {
-    opacity: .95;
-    transform: scale(.3);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(2.2);
-  }
 }
 
 @keyframes u-spin {
@@ -182,7 +157,7 @@ nav a.active {
 }
 
 .btn-close::before {
-  content: "✕";
+  content: "×";
   font-size: 14px;
 }
 
@@ -498,7 +473,7 @@ svg {
   }
 
   nav a {
-    padding: 8px;
+    padding: 8px 5px;
     font-size: 13px;
   }
 }
@@ -591,8 +566,8 @@ svg {
     font-size: 17px;
   }
 
-  .logo svg {
-    width: 32px;
+  .logo img {
+    height: 46px;
   }
 
   .ic {
@@ -807,12 +782,6 @@ svg {
 
   .card:hover {
     border-color: var(--line);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lang button.u-flash::after {
-    animation: none;
   }
 }
 

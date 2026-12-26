@@ -167,8 +167,11 @@ header .w {
   line-height: 1.1
 }
 
-.logo svg {
-  width: 40px;
+.logo img {
+  width: auto;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 8px;
   flex: none
 }
 
@@ -280,8 +283,7 @@ nav a:hover {
 }
 
 .hero {
-  padding: 56px 0 40px;
-  background: radial-gradient(55% 60% at 85% 15%, color-mix(in srgb, var(--red) 24%, transparent), transparent)
+  padding: 72px 0
 }
 
 .hero .w {
@@ -312,9 +314,29 @@ h1 {
   margin-top: 26px
 }
 
+/* İkonlar: index.html-in əvvəlindəki SVG dəsti */
+.i {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -.125em;
+  flex: none
+}
+
+.u-sprite {
+  position: absolute
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
 .art {
-  border-radius: 32px 32px 120px 32px;
-  background: linear-gradient(160deg, #ffa36b, #e0405c 55%, #4b1226);
+  border-radius: 24px;
+  background: var(--bg2);
   aspect-ratio: 1;
   position: relative;
   overflow: hidden
@@ -370,6 +392,8 @@ h1 {
 
 .e {
   display: block;
+  color: var(--red2);
+  line-height: 1;
   font-size: 34px;
   margin-bottom: 8px
 }
@@ -472,7 +496,8 @@ h1 {
   display: grid;
   place-items: center;
   aspect-ratio: 2;
-  font-size: 38px
+  font-size: 38px;
+  color: var(--mut)
 }
 
 input,

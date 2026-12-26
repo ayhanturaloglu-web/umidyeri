@@ -2,6 +2,7 @@
 (() => {
   const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const BS = () => window.bootstrap;
   const D = `vol_b|Könüllü ol|Become a volunteer|Стать волонтёром
 vol_t|Könüllü müraciəti|Volunteer application|Заявка волонтёра
@@ -34,26 +35,26 @@ ct|Kart məlumatları brauzerinizin təhlükəsiz kart menecerində saxlanıla b
   const U = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); U.az[k] = a; U.en[k] = e; U.ru[k] = r });
   let L = ls.g('lg'); if (!U[L]) L = 'az';
   const t = k => U[L][k] || k;
-  const EV = [['ev1', '20.12.2026', '🎄'], ['ev2', '15.01.2027', '🎨'], ['ev3', '07.02.2027', '⚽']];
+  const EV = [['ev1', '20.12.2026', 'tree-evergreen'], ['ev2', '15.01.2027', 'paint-brush'], ['ev3', '07.02.2027', 'soccer-ball']];
   const LN = { az: 'Azərbaycanca', en: 'English', ru: 'Русский' };
 
   /* Səhifə açılanda həmişə aydın rejim; düymə basılanda qaranlıq açılır */
   document.documentElement.dataset.theme = 'light'; ls.s('th', 'light');
-  { const b = $('#th'); if (b) b.textContent = '🌙' }
+  { const b = $('#th'); if (b) b.innerHTML = ic('moon') }
 
   function bsToast(msg) {
     if (!BS()) return;
     const el = document.createElement('div');
     el.className = 'toast'; el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="toast-body"><span>✓ ${msg}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
+    el.innerHTML = `<div class="toast-body"><span>${msg}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
     $('#u2-tc').appendChild(el);
     el.addEventListener('hidden.bs.toast', () => el.remove());
     new (BS().Toast)(el, { delay: 3500 }).show();
   }
   function regs() { let r = []; try { r = JSON.parse(ls.g('u_ev') || '[]') } catch (e) { } return r }
   function renderOc() {
-    const items = regs().map(k => { const e = EV.find(x => x[0] === k); return e ? `<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>${e[2]} ${t(k)}</span><small class="mut">${e[1]}</small></li>` : '' });
-    if (ls.g('u_vol')) items.push(`<li class="list-group-item">🤝 ${t('oc_v')}</li>`);
+    const items = regs().map(k => { const e = EV.find(x => x[0] === k); return e ? `<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>${ic(e[2])} ${t(k)}</span><small class="mut">${e[1]}</small></li>` : '' });
+    if (ls.g('u_vol')) items.push(`<li class="list-group-item">${ic('handshake')} ${t('oc_v')}</li>`);
     $('#u2-ol').innerHTML = items.join('') || `<li class="list-group-item mut">${t('oc_n')}</li>`;
   }
   function badge() {
@@ -77,15 +78,13 @@ ct|Kart məlumatları brauzerinizin təhlükəsiz kart menecerində saxlanıla b
       const p = document.createElement('p'); p.id = 'u2-ct'; p.className = 'mut cart-note';
       const a = $('#sc'); if (a) a.insertAdjacentElement('afterend', p);
     }
-    const c = $('#u2-ct'); if (c) c.textContent = '🔒 ' + t('ct');
+    const c = $('#u2-ct'); if (c) c.textContent = t('ct');
     tips(); renderOc();
   }
   document.addEventListener('click', e => {
     const lb = e.target.closest('.lang button');
     if (lb) {
       L = ls.g('lg'); if (!U[L]) L = 'az';
-      lb.classList.remove('u-flash'); void lb.offsetWidth; lb.classList.add('u-flash');
-      setTimeout(() => lb.classList.remove('u-flash'), 750);
       render2();
     }
     if (e.target.closest('[data-u-ev]')) setTimeout(badge, 0);

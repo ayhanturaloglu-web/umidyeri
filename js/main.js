@@ -96,6 +96,7 @@ nm|Ad, soyad|Full name|Имя и фамилия
 em|E-poçt|Email|Email
 ms|Mesajınız|Your message|Ваше сообщение
 sd|Göndər|Send|Отправить
+added|Səbətə əlavə olundu|Added to cart|Добавлено в корзину
 sent|Müraciətiniz qəbul edildi.|Your request was received.|Заявка принята.
 ad|Bakı, Azərbaycan|Baku, Azerbaijan|Баку, Азербайджан
 sub|Yeniliklərdən xəbərdar olun|Stay up to date|Будьте в курсе
@@ -103,14 +104,16 @@ q|Axtarış…|Search…|Поиск…
 fn|Hər uşağın gələcəyə açılan qapısı.|Every child’s door to the future.|Дверь в будущее для каждого ребёнка.`;
   const T = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); T.az[k] = a; T.en[k] = e; T.ru[k] = r });
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const AZM = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr']; /* Chrome az-AZ ay adlarını tanımır */
   let lg = ls.g('lg'); if (!T[lg]) lg = 'az'; let cart = [], amt = 25, mon = false, ft = 'ft1'; try { cart = JSON.parse(ls.g('cart') || '[]') } catch (e) { }
   const t = k => T[lg][k] || k, fm = n => n.toFixed(2) + ' ₼';
-  const A = ['🛡️', '💬', '📚', '🤝', '👨‍👩‍👧', '☀️', '🎨', '🚀'], P = [['g1', '📿', 15], ['g2', '🎨', 9], ['g3', '🧸', 24], ['g4', '🏠', 5], ['g5', '👜', 18], ['g6', '💳', 20]], PR = [['pr1', 72], ['pr2', 55], ['pr3', 38]], NW = [['m1', '12.11.2026', '🎨'], ['m2', '03.10.2026', '🏫'], ['m3', '21.09.2026', '🎤']];
+  const A = ['shield-check', 'chat-circle-dots', 'books', 'handshake', 'users-three', 'sun-horizon', 'paint-brush', 'key'], P = [['g1', 'hand-heart', 15], ['g2', 'notebook', 9], ['g3', 'paw-print', 24], ['g4', 'magnet-straight', 5], ['g5', 'handbag', 18], ['g6', 'identification-card', 20]], PR = [['pr1', 72], ['pr2', 55], ['pr3', 38]], NW = [['m1', '12.11.2026', 'palette'], ['m2', '03.10.2026', 'chalkboard-teacher'], ['m3', '21.09.2026', 'microphone']];
   const toast = m => { const e = $('#ts'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.i); toast.i = setTimeout(() => e.classList.remove('on'), 2800) };
   const total = () => cart.reduce((s, i) => s + i.q * i.p, 0);
   function rc() {
     const n = cart.reduce((s, i) => s + i.q, 0); $('#cc').textContent = n; $('#cc').hidden = !n;
-    $('#ci').innerHTML = cart.length ? cart.map((i, x) => `<div class="ci"><span>${i.k === 'd' ? '❤️ ' + t('don_t') + ' · ' + t(i.m) : P.find(p => p[0] === i.id)[1] + ' ' + t(i.id)}</span><span class="q"><button data-a="dec" data-x="${x}" aria-label="−">−</button>${i.q}<button data-a="inc" data-x="${x}" aria-label="+">+</button></span><b>${fm(i.p * i.q)}</b></div>`).join('') : `<p class="mut">${t('empty')}</p>`;
+    $('#ci').innerHTML = cart.length ? cart.map((i, x) => `<div class="ci"><span>${i.k === 'd' ? ic('heart') + ' ' + t('don_t') + ' · ' + t(i.m) : ic(P.find(p => p[0] === i.id)[1]) + ' ' + t(i.id)}</span><span class="q"><button data-a="dec" data-x="${x}" aria-label="−">−</button>${i.q}<button data-a="inc" data-x="${x}" aria-label="+">+</button></span><b>${fm(i.p * i.q)}</b></div>`).join('') : `<p class="mut">${t('empty')}</p>`;
     $('#ct').textContent = fm(total()); $('#cp').disabled = !cart.length; ls.s('cart', JSON.stringify(cart));
   }
   function render() {
@@ -118,15 +121,15 @@ fn|Hər uşağın gələcəyə açılan qapısı.|Every child’s door to the fu
     $$('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
     $$('[data-p]').forEach(e => e.placeholder = t(e.dataset.p));
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lg));
-    $('#wg').innerHTML = A.map((e, i) => `<div class="card"><b class="e">${e}</b><h3>${t('w' + (i + 1))}</h3></div>`).join('');
+    $('#wg').innerHTML = A.map((e, i) => `<div class="card"><b class="e">${ic(e)}</b><h3>${t('w' + (i + 1))}</h3></div>`).join('');
     $('#pl').innerHTML = [1, 2, 3, 4, 5, 6].map(i => `<li><span>${i}</span>${t('p' + i)}</li>`).join('');
     $('#prg').innerHTML = PR.map(([k, v]) => `<div class="card"><h3>${t(k)}</h3><div class="pb"><i data-w="${v}"></i></div><small class="mut">${v}%</small></div>`).join('');
     $$('#prg [data-w]').forEach(e => e.style.width = e.dataset.w + '%');
     $('#am').innerHTML = [10, 25, 50, 100, 250].map(v => `<button data-a="am" data-v="${v}" class="${v === amt ? 'on' : ''}">${v} ₼</button>`).join('');
     $$('#fq button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'mon') === mon));
-    $('#sg').innerHTML = P.map(([k, e, p]) => `<div class="card shop"><b class="e">${e}</b><h3>${t(k)}</h3><p class="num price-md">${fm(p)}</p><button class="btn" data-a="buy" data-id="${k}">🛒 ${t('add')}</button></div>`).join('');
-    $('#rp').innerHTML = [0, 1, 2, 3, 4, 5].map(i => { const d = new Date(2026, 10 - i, 1), a = 14000 + (i * 7919) % 5000, b = a - 1200 - (i * 313) % 900; return `<div class="rep"><b>${d.toLocaleDateString(lg === 'az' ? 'az-AZ' : lg, { month: 'long', year: 'numeric' })}</b><small>${t('inc')}: ${fm(a)} · ${t('exp')}: ${fm(b)}</small><button class="btn o" data-a="rep">PDF</button></div>` }).join('');
-    $('#nw').innerHTML = NW.map(([k, d, e]) => `<div class="card"><b class="e">${e}</b><small class="mut">${d}</small><h3>${t(k)}</h3></div>`).join('');
+    $('#sg').innerHTML = P.map(([k, e, p]) => `<div class="card shop"><b class="e">${ic(e)}</b><h3>${t(k)}</h3><p class="num price-md">${fm(p)}</p><button class="btn" data-a="buy" data-id="${k}">${t('add')}</button></div>`).join('');
+    $('#rp').innerHTML = [0, 1, 2, 3, 4, 5].map(i => { const d = new Date(2026, 10 - i, 1), a = 14000 + (i * 7919) % 5000, b = a - 1200 - (i * 313) % 900; return `<div class="rep"><b>${lg === 'az' ? AZM[d.getMonth()] + ' ' + d.getFullYear() : d.toLocaleDateString(lg, { month: 'long', year: 'numeric' })}</b><small>${t('inc')}: ${fm(a)} · ${t('exp')}: ${fm(b)}</small><button class="btn o" data-a="rep">PDF</button></div>` }).join('');
+    $('#nw').innerHTML = NW.map(([k, d, e]) => `<div class="card"><b class="e">${ic(e)}</b><small class="mut">${d}</small><h3>${t(k)}</h3></div>`).join('');
     $('#rb').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<button class="btn o">${t('r' + i)}</button>`).join('');
     $$('#ft button').forEach(b => b.classList.toggle('on', b.dataset.v === ft));
     $('#gb').textContent = t('go') + ' ' + fm(total()); rc();
@@ -143,13 +146,13 @@ fn|Hər uşağın gələcəyə açılan qapısı.|Every child’s door to the fu
     e.preventDefault();
     const n = dg($('#num').value), [m, y] = $('#exp').value.split('/').map(Number), d = new Date(), c = dg($('#cvc').value), ok = m >= 1 && m <= 12 && y && (2000 + y > d.getFullYear() || (2000 + y === d.getFullYear() && m >= d.getMonth() + 1));
     const er = !lu(n) ? ['num', 'cn'] : !$('#hn').value.trim() ? ['hn', 'ch'] : !ok ? ['exp', 'ex'] : c.length < 3 ? ['cvc', 'CVV'] : null;
-    if (er) { toast('⚠ ' + t('bad') + ': ' + t(er[1])); $('#' + er[0]).focus(); return }
+    if (er) { toast(t('bad') + ': ' + t(er[1])); $('#' + er[0]).focus(); return }
     const b = $('#gb'); b.disabled = true; b.textContent = '…';
     setTimeout(() => { $('#pf').hidden = true; $('#ps').hidden = false; $('#on').textContent = t('ord') + ' UY-' + Date.now().toString(36).toUpperCase() + ' · ' + fm(total()); cart = []; render(); b.disabled = false }, 1600)
   };
   const shut = () => { $$('.md').forEach(m => m.classList.remove('open')); $('#dr').classList.remove('open') };
-  const add = it => { const f = cart.find(c => c.id === it.id); f ? f.q++ : cart.push({ ...it, q: 1 }); render(); toast('✓ ' + t('cart')) };
-  const setTheme = m => { document.documentElement.dataset.theme = m; $('#th').textContent = m === 'dark' ? '☀️' : '🌙'; ls.s('th', m) };
+  const add = it => { const f = cart.find(c => c.id === it.id); f ? f.q++ : cart.push({ ...it, q: 1 }); render(); toast(t('added')) };
+  const setTheme = m => { document.documentElement.dataset.theme = m; $('#th').innerHTML = ic(m === 'dark' ? 'sun' : 'moon'); ls.s('th', m) };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-a]'); if (!b) { if (e.target.classList.contains('md')) shut(); return }
     const a = b.dataset.a, x = +b.dataset.x, v = b.dataset.v;
@@ -167,13 +170,13 @@ fn|Hər uşağın gələcəyə açılan qapısı.|Every child’s door to the fu
     else if (a === 'pay') { $('#dr').classList.remove('open'); $('#cf').reset(); live(); $('#pf').hidden = false; $('#ps').hidden = true; $('#pm').classList.add('open'); render() }
     else if (a === 'sc') { const c = SC[x]; $('#num').value = c[1]; $('#hn').value = 'TEST USER'; $('#exp').value = '12/29'; $('#cvc').value = c[2]; live() }
     else if (a === 'ft') { ft = v; render() }
-    else if (a === 'rep') toast('📄 PDF…');
+    else if (a === 'rep') toast('PDF…');
     else if (a === 'search') { $('#sm').classList.add('open'); $('#sq').value = ''; $('#sr').innerHTML = ''; $('#sq').focus() }
     else if (a === 'go') { shut(); document.getElementById(b.dataset.id).scrollIntoView() }
   });
   $('#sq').oninput = e => { const q = e.target.value.toLowerCase().trim(); $('#sr').innerHTML = q ? $$('h2,h3').filter(h => h.textContent.toLowerCase().includes(q)).slice(0, 8).map((h, i) => { h.id = h.id || 'h' + i; return `<button data-a="go" data-id="${h.id}">${h.textContent}</button>` }).join('') : '' };
   $('#ca').oninput = e => { amt = +e.target.value; $$('#am button').forEach(b => b.classList.toggle('on', +b.dataset.v === amt)) };
-  $('#fm').onsubmit = e => { e.preventDefault(); toast('✓ ' + t('sent')); e.target.reset() }; $('#nl').onsubmit = $('#fm').onsubmit;
+  $('#fm').onsubmit = e => { e.preventDefault(); toast(t('sent')); e.target.reset() }; $('#nl').onsubmit = $('#fm').onsubmit;
   $('#nv').onclick = e => { if (e.target.tagName === 'A') $('#nv').classList.remove('open') };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') shut() });
   addEventListener('scroll', () => { const h = document.documentElement; $('#bar').style.setProperty('--p', (scrollY / (h.scrollHeight - innerHeight) * 100 || 0) + '%') }, { passive: true });

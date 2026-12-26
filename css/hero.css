@@ -45,97 +45,8 @@ section.u-hero {
   border-color: #fff9;
 }
 
-.u-hero .u-car .carousel-item svg {
-  max-height: 320px;
-  padding-top: 0;
-}
-
 .u-hero .carousel-item {
   min-height: 400px;
-}
-
-@keyframes u-ring {
-  from {
-    transform: scale(1);
-    opacity: .9;
-  }
-
-  to {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
-
-@keyframes u-rise {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-
-  20% {
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(-80px);
-    opacity: 0;
-  }
-}
-
-@keyframes u-lid {
-
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-
-  50% {
-    transform: translateY(-18px) rotate(-6deg);
-  }
-}
-
-@keyframes u-ripple {
-  from {
-    transform: scale(1);
-    opacity: .9;
-  }
-
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-@keyframes u-drop {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-26px);
-  }
-}
-
-.u-ring {
-  animation: u-ring 2.4s ease-out infinite;
-}
-
-.u-rise {
-  animation: u-rise 3s ease-in infinite;
-}
-
-.u-lid {
-  animation: u-lid 2.4s ease-in-out infinite;
-}
-
-.u-ripple {
-  animation: u-ripple 2.2s ease-out infinite;
-}
-
-.u-drop {
-  animation: u-drop 1.8s ease-in-out infinite;
 }
 
 /* ===== 12. Hər yerdə animasiya ===== */
@@ -166,32 +77,6 @@ section.u-hero {
 
   to {
     transform: scaleX(1);
-  }
-}
-
-@keyframes u-drift {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-
-  to {
-    transform: translate(-60px, 40px) scale(1.2);
-  }
-}
-
-@keyframes u-wob {
-
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-
-  25% {
-    transform: rotate(-12deg) scale(1.1);
-  }
-
-  75% {
-    transform: rotate(12deg) scale(1.1);
   }
 }
 
@@ -228,18 +113,6 @@ section.u-hero {
 @keyframes u-rip {
   to {
     transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-@keyframes u-bh {
-  from {
-    transform: translate(0, 0) scale(.6);
-    opacity: 1;
-  }
-
-  to {
-    transform: translate(var(--dx), var(--dy)) scale(1.2);
     opacity: 0;
   }
 }
@@ -298,33 +171,6 @@ nav a:hover::after {
   z-index: 1;
 }
 
-.alt::before {
-  content: "";
-  position: absolute;
-  top: -160px;
-  right: -120px;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--red) 16%, transparent), transparent 70%);
-  pointer-events: none;
-  animation: u-drift 14s ease-in-out infinite alternate;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(260px circle at var(--mx, 70%) var(--my, 30%), color-mix(in srgb, var(--red2) 18%, transparent), transparent 70%);
-  opacity: 0;
-  transition: opacity .4s;
-  pointer-events: none;
-}
-
-.hero:hover::after {
-  opacity: 1;
-}
-
 .pb i {
   transform-origin: left;
 }
@@ -343,30 +189,8 @@ nav a:hover::after {
   }
 }
 
-.shop .e {
-  animation: u-bob 3.6s ease-in-out infinite;
-}
-
-#sg>.card:nth-child(2n) .e {
-  animation-delay: .5s;
-}
-
-#sg>.card:nth-child(3n) .e {
-  animation-delay: 1s;
-}
-
 .pt {
   transition: transform .4s;
-}
-
-.pt:hover {
-  transform: rotate(-4deg) scale(1.06);
-}
-
-@media (hover: hover) {
-  .card:hover>.e {
-    animation: u-wob .6s;
-  }
 }
 
 main h2.u-hl::after {
@@ -413,14 +237,6 @@ main h2.u-hl.in::after {
   pointer-events: none;
 }
 
-.u-bh {
-  position: fixed;
-  z-index: 130;
-  margin: -10px 0 0 -10px;
-  pointer-events: none;
-  animation: u-bh 1s ease-out forwards;
-}
-
 html.u-paused *,
 html.u-paused *::before,
 html.u-paused *::after {
@@ -445,11 +261,6 @@ html.u-paused *::after {
     justify-content: center;
   }
 
-  .u-hs svg {
-    order: -1;
-    max-height: 170px;
-  }
-
   .u-hero .carousel-control-prev,
   .u-hero .carousel-control-next {
     display: none;
@@ -468,13 +279,7 @@ html.u-paused *::after {
   .hero .lead,
   .hero .row,
   .hero .art,
-  .alt::before,
-  .shop .e,
-  .u-ring,
-  .u-rise,
-  .u-lid,
-  .u-ripple,
-  .u-drop {
+  .shop .e {
     animation: none !important;
   }
 

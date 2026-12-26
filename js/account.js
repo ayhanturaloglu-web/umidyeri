@@ -5,6 +5,7 @@
   const ADMIN_EMAILS = ['info@umidyeri.az'];
 
   const $ = s => document.querySelector(s);
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const KU = 'ua_users', KS = 'ua_session';
   const ls = {
     g: k => { try { return localStorage.getItem(k) } catch (e) { return null } },
@@ -76,33 +77,33 @@ note|Demo: hesablar yalnız bu brauzerdə saxlanılır.|Demo: accounts are store
     <form id="ua-f" method="post" action="about:blank" target="ua-frame" autocomplete="on" novalidate>
       ${up ? `<input id="ua-n" name="name" autocomplete="name" placeholder="${t('nm')}" aria-label="${t('nm')}">` : ''}
       <input id="ua-e" name="email" type="email" autocomplete="username" placeholder="${t('em')}" aria-label="${t('em')}">
-      <div class="ua-pw"><input id="ua-p" name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${t('pw')}" aria-label="${t('pw')}"><button type="button" class="ua-eye" data-ua-eye aria-label="${t('sh')}">👁</button></div>
+      <div class="ua-pw"><input id="ua-p" name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${t('pw')}" aria-label="${t('pw')}"><button type="button" class="ua-eye" data-ua-eye aria-label="${t('sh')}">${ic('eye')}</button></div>
       ${up ? `<input id="ua-p2" name="password2" type="password" autocomplete="new-password" placeholder="${t('pw2')}" aria-label="${t('pw2')}">` : ''}
       <p class="ua-err" id="ua-er" role="alert"></p>
       <button class="btn w-full" id="ua-s">${up ? t('cr') : t('li')}</button>
       <p class="mut note-sm">${t('note')}</p>
     </form>`;
   };
-  const meHTML = u => `<div class="ua-h" id="ua-t">👤 ${esc(u.name)}</div>
+  const meHTML = u => `<div class="ua-h" id="ua-t">${ic('user')} ${esc(u.name)}</div>
     <p class="mut">${esc(u.email)}</p>
     <p class="mt-8"><span class="ua-role ${u.role}">${t(u.role)}</span> <small class="mut">${t('joined')}: ${new Date(u.created).toLocaleDateString(loc())}</small></p>
-    <div class="row">${u.role === 'admin' ? `<button class="btn" data-ua-v="admin">🛠 ${t('adm')}</button>` : ''}<button class="btn o" data-ua-out>${t('out')}</button></div>`;
+    <div class="row">${u.role === 'admin' ? `<button class="btn" data-ua-v="admin">${ic('gear-six')} ${t('adm')}</button>` : ''}<button class="btn o" data-ua-out>${t('out')}</button></div>`;
   const adminHTML = cur => {
     const us = users(), n = k => { try { return JSON.parse(ls.g(k) || '[]').length } catch (e) { return 0 } };
-    return `<div class="ua-h" id="ua-t">🛠 ${t('adm')}</div>
+    return `<div class="ua-h" id="ua-t">${ic('gear-six')} ${t('adm')}</div>
     <div class="u-st"><div><b>${us.length}</b><small>${t('st_u')}</small></div><div><b>${n('u_ev')}</b><small>${t('st_e')}</small></div><div><b>${ls.g('u_vol') ? 1 : 0}</b><small>${t('st_v')}</small></div></div>
     <div class="ua-tb"><table><thead><tr><th>${t('nm')}</th><th>${t('em')}</th><th>${t('rl')}</th><th>${t('dt')}</th><th></th></tr></thead><tbody>
       ${us.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td><span class="ua-role ${x.role}">${t(x.role)}</span></td><td>${new Date(x.created).toLocaleDateString(loc())}</td><td><button type="button" data-ua-del="${esc(x.id)}" ${x.id === cur.id ? 'disabled' : ''}>${t('del')}</button></td></tr>`).join('')}
     </tbody></table></div>
-    <div class="row mt-none"><button class="btn o" data-ua-v="me">← ${t('back')}</button><button class="btn" data-ua-csv>⬇ ${t('csv')}</button></div>`;
+    <div class="row mt-none"><button class="btn o" data-ua-v="me">${ic('arrow-left')} ${t('back')}</button><button class="btn" data-ua-csv>${ic('download-simple')} ${t('csv')}</button></div>`;
   };
 
   function badge() {
     const u = me(), b = $('#ua-btn'), a = $('#ua-nvl');
-    b.textContent = u ? u.name.trim().charAt(0).toUpperCase() : '👤';
+    if (u) b.textContent = u.name.trim().charAt(0).toUpperCase(); else b.innerHTML = ic('user');
     b.classList.toggle('on', !!u);
     b.setAttribute('aria-label', u ? u.name : t('acc'));
-    a.textContent = '👤 ' + (u ? u.name : t('acc'));
+    a.innerHTML = ic('user') + ' ' + esc(u ? u.name : t('acc'));
   }
   function paint() {
     const u = me(), box = $('#ua-v');
@@ -148,7 +149,7 @@ note|Demo: hesablar yalnız bu brauzerdə saxlanılır.|Demo: accounts are store
       /* Chrome/Google parol meneceri: "Parol saxlanılsın?" təklifi */
       try { if (window.PasswordCredential && navigator.credentials) await navigator.credentials.store(new PasswordCredential({ id: email, password: pw, name: u.name })) } catch (x) { }
       try { HTMLFormElement.prototype.submit.call($('#ua-f')) } catch (x) { }
-      toast('✓ ' + t('ok_in', u.name.split(' ')[0]));
+      toast(t('ok_in', u.name.split(' ')[0]));
       view = 'me'; badge(); close(); setTimeout(paint, 500);
     } catch (x) {
       er(x && x.message === 'sec' ? t('e_sec') : t('e_fill'));
@@ -168,10 +169,10 @@ note|Demo: hesablar yalnız bu brauzerdə saxlanılır.|Demo: accounts are store
     const g = s => e.target.closest(s); let b;
     if ((b = g('[data-ua-v]'))) { view = b.dataset.uaV; paint(); focus1() }
     else if (g('[data-ua-eye]')) { const p = [$('#ua-p'), $('#ua-p2')].filter(Boolean), show = p[0].type === 'password'; p.forEach(i => i.type = show ? 'text' : 'password') }
-    else if (g('[data-ua-out]')) { ls.d(KS); view = 'in'; paint(); close(); toast('✓ ' + t('ok_out')) }
+    else if (g('[data-ua-out]')) { ls.d(KS); view = 'in'; paint(); close(); toast(t('ok_out')) }
     else if ((b = g('[data-ua-del]'))) {
       if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('sure'); return }
-      save(users().filter(x => x.id !== b.dataset.uaDel)); toast('✓ ' + t('ok_del')); paint();
+      save(users().filter(x => x.id !== b.dataset.uaDel)); toast(t('ok_del')); paint();
     }
     else if (g('[data-ua-csv]')) csv();
   });

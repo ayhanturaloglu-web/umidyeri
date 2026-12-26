@@ -2,6 +2,8 @@
 (() => {
   const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const AZM = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr']; /* Chrome az-AZ ay adlarını tanımır */
   const D = `tr1|Rəsmi qeydiyyatdan keçmiş QHT|Officially registered NGO|Официально зарегистрированная НКО
 tr2|30 illik təcrübə|30 years of experience|30 лет опыта
 tr3|Şəffaf aylıq hesabatlar|Transparent monthly reports|Прозрачные отчёты
@@ -44,7 +46,7 @@ ev1|Yeni il bayramı: uşaqlarla bir gün|New Year party with the children|Но�
 ev2|Rəsm və yaradıcılıq emalatxanası|Art and creativity workshop|Мастерская рисования и творчества
 ev3|Xeyriyyə futbol turniri|Charity football tournament|Благотворительный турнир по футболу
 e_r|Qeydiyyatdan keç|Register|Записаться
-e_ok|Qeydiyyatdasınız ✓|You are registered ✓|Вы записаны ✓
+e_ok|Qeydiyyatdasınız|You are registered|Вы записаны
 e_l|yer qalıb|seats left|мест осталось
 e_c|Qeydiyyat ləğv edildi|Registration cancelled|Запись отменена
 e_d|Qeydiyyat qəbul edildi|Registration confirmed|Запись подтверждена
@@ -77,8 +79,8 @@ nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rash
   const loc = () => L === 'az' ? 'az-AZ' : L === 'ru' ? 'ru-RU' : 'en-US', num = n => Math.round(n).toLocaleString(loc());
   const toast = m => { const e = $('#ts'); if (!e) return; e.textContent = m; e.classList.add('on'); clearTimeout(toast.i); toast.i = setTimeout(() => e.classList.remove('on'), 2800) };
   const price = { g1: 15, g2: 9, g3: 24, g4: 5, g5: 18, g6: 20 };
-  const BUN = [['b1', '📚', ['g2', 'g1']], ['b2', '💝', ['g3', 'g6']], ['b3', '🎁', ['g5', 'g4', 'g1']]];
-  const EV = [['ev1', '2026-12-20', '🎄', 40, 28], ['ev2', '2027-01-15', '🎨', 25, 11], ['ev3', '2027-02-07', '⚽', 60, 35]];
+  const BUN = [['b1', 'books', ['g2', 'g1']], ['b2', 'heart', ['g3', 'g6']], ['b3', 'gift', ['g5', 'g4', 'g1']]];
+  const EV = [['ev1', '2026-12-20', 'tree-evergreen', 40, 28], ['ev2', '2027-01-15', 'paint-brush', 25, 11], ['ev3', '2027-02-07', 'soccer-ball', 60, 35]];
   const YR = [1996, 2004, 2012, 2019, 2026];
   const VO = ['v1', 'v2', 'v3'];
   const FQ = [1, 2, 3, 4, 5];
@@ -91,7 +93,7 @@ nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rash
     $('#u-gs').innerHTML = `<div><b>${num(goal.raised)} ₼</b><small>${t('g_r')}</small></div><div><b>${num(goal.target)} ₼</b><small>${t('g_o')}</small></div><div><b>${days}</b><small>${t('g_d')}</small></div><div><b>${num(goal.donors)}</b><small>${t('g_p')}</small></div>`;
   }
   function renderFeed() {
-    $('#u-fd').innerHTML = feed.map(f => `<li><span>❤️ ${f.n}</span><span><b>${f.a} ₼</b> <small>${f.s < 8 ? t('g_n') : Math.round(f.s / 60) + ' min'}</small></span></li>`).join('');
+    $('#u-fd').innerHTML = feed.map(f => `<li><span>${f.n}</span><span><b>${f.a} ₼</b> <small>${f.s < 8 ? t('g_n') : Math.round(f.s / 60) + ' min'}</small></span></li>`).join('');
   }
   function pushDonor(first) {
     const names = t('nm').split(','), amts = [5, 10, 15, 20, 25, 50, 100];
@@ -102,21 +104,21 @@ nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rash
   function renderCalc() {
     const a = +$('#u-rg').value;
     $('#u-rv').textContent = num(a) + ' ₼';
-    $('#u-co').innerHTML = [[Math.floor(a / 2), 'c_m', '🍲'], [Math.floor(a / 12), 'c_k', '🎒'], [Math.floor(a / 30), 'c_h', '💬']].map(([n, k, e]) => `<div><b>${e} ${num(n)}</b>${t(k)}</div>`).join('');
-    $('#u-cy').textContent = `${t('c_y')}: ${num(a * 12)} ₼ → ${num(a * 12 / 2)} ${t('c_m')}`;
+    $('#u-co').innerHTML = [[Math.floor(a / 2), 'c_m', 'bowl-food'], [Math.floor(a / 12), 'c_k', 'backpack'], [Math.floor(a / 30), 'c_h', 'chat-circle-dots']].map(([n, k, e]) => `<div><b>${ic(e)} ${num(n)}</b>${t(k)}</div>`).join('');
+    $('#u-cy').textContent = `${t('c_y')}: ${num(a * 12)} ₼ = ${num(a * 12 / 2)} ${t('c_m')}`;
   }
   function renderBundles() {
-    $('#u-bg').innerHTML = BUN.map(([k, e, ids], i) => `<div class="card u-bun"><b class="e">${e}</b><h3>${t(k)}</h3><ul>${ids.map(id => `<li>• ${t(id)}</li>`).join('')}</ul><p class="num text-24">${fm(ids.reduce((s, id) => s + price[id], 0))}</p><button class="btn" data-u-bun="${i}">🛒 ${t('b_a')}</button></div>`).join('');
+    $('#u-bg').innerHTML = BUN.map(([k, e, ids], i) => `<div class="card u-bun"><b class="e">${ic(e)}</b><h3>${t(k)}</h3><ul>${ids.map(id => `<li>• ${t(id)}</li>`).join('')}</ul><p class="num text-24">${fm(ids.reduce((s, id) => s + price[id], 0))}</p><button class="btn" data-u-bun="${i}">${t('b_a')}</button></div>`).join('');
   }
   function renderEvents() {
     $('#u-eg').innerHTML = EV.map(([k, d, e, cap, tk], i) => {
-      const on = reg.includes(k), left = cap - tk - (on ? 1 : 0), dt = new Date(d + 'T12:00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
-      return `<div class="card u-ev"><b class="e">${e}</b><small class="mut">${dt}</small><h3>${t(k)}</h3><p class="mut">${left} ${t('e_l')}</p><button class="btn ${on ? 'o u-done' : ''}" data-u-ev="${k}" ${left <= 0 && !on ? 'disabled' : ''}>${on ? t('e_ok') : t('e_r')}</button></div>`
+      const on = reg.includes(k), left = cap - tk - (on ? 1 : 0), dd = new Date(d + 'T12:00:00'), dt = L === 'az' ? `${dd.getDate()} ${AZM[dd.getMonth()]} ${dd.getFullYear()}` : dd.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+      return `<div class="card u-ev"><b class="e">${ic(e)}</b><small class="mut">${dt}</small><h3>${t(k)}</h3><p class="mut">${left} ${t('e_l')}</p><button class="btn ${on ? 'o u-done' : ''}" data-u-ev="${k}" ${left <= 0 && !on ? 'disabled' : ''}>${on ? t('e_ok') : t('e_r')}</button></div>`
     }).join('');
   }
   function renderVoice() {
     const k = VO[vi];
-    $('#u-tm').innerHTML = `<blockquote>“${t(k)}”</blockquote><cite>${t(k + 'a')}</cite><div class="u-dots"><button class="ic" data-u-vp aria-label="‹">‹</button>${VO.map((_, i) => `<button data-u-vd="${i}" class="${i === vi ? 'on' : ''}" aria-label="${i + 1}"></button>`).join('')}<button class="ic" data-u-vn aria-label="›">›</button></div>`;
+    $('#u-tm').innerHTML = `<blockquote>“${t(k)}”</blockquote><cite>${t(k + 'a')}</cite><div class="u-dots"><button class="ic" data-u-vp aria-label="Previous">${ic('caret-left')}</button>${VO.map((_, i) => `<button data-u-vd="${i}" class="${i === vi ? 'on' : ''}" aria-label="${i + 1}"></button>`).join('')}<button class="ic" data-u-vn aria-label="Next">${ic('caret-right')}</button></div>`;
   }
   function startVoice() { clearInterval(vt); vt = setInterval(() => { vi = (vi + 1) % VO.length; renderVoice() }, 7000) }
   function renderFaq() {
@@ -124,7 +126,7 @@ nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rash
   }
   function render() {
     $$('[data-u]').forEach(e => e.textContent = t(e.dataset.u));
-    $('#u-tr').innerHTML = [['🛡️', 'tr1'], ['🏆', 'tr2'], ['📊', 'tr3'], ['🔒', 'tr4']].map(([e, k]) => `<span>${e} ${t(k)}</span>`).join('');
+    $('#u-tr').innerHTML = [['shield-check', 'tr1'], ['medal', 'tr2'], ['chart-bar', 'tr3'], ['lock-simple', 'tr4']].map(([e, k]) => `<span>${ic(e)} ${t(k)}</span>`).join('');
     $('#u-tl').innerHTML = YR.map((y, i) => `<div><b>${y}</b><p class="mut">${t('y' + (i + 1))}</p></div>`).join('');
     renderGoal(); renderFeed(); renderCalc(); renderBundles(); renderEvents(); renderVoice(); renderFaq();
   }
@@ -134,7 +136,7 @@ nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rash
     const b = e.target.closest('[data-u-bun]');
     if (b) { BUN[+b.dataset.uBun][2].forEach(id => { const x = $(`[data-a="buy"][data-id="${id}"]`); if (x) x.click() }); return }
     const v = e.target.closest('[data-u-ev]');
-    if (v) { const k = v.dataset.uEv, i = reg.indexOf(k); i < 0 ? reg.push(k) : reg.splice(i, 1); ls.s('u_ev', JSON.stringify(reg)); toast('✓ ' + t(i < 0 ? 'e_d' : 'e_c')); renderEvents(); return }
+    if (v) { const k = v.dataset.uEv, i = reg.indexOf(k); i < 0 ? reg.push(k) : reg.splice(i, 1); ls.s('u_ev', JSON.stringify(reg)); toast(t(i < 0 ? 'e_d' : 'e_c')); renderEvents(); return }
     const d = e.target.closest('[data-u-vd]');
     if (d) { vi = +d.dataset.uVd; renderVoice(); startVoice(); return }
     if (e.target.closest('[data-u-vp]')) { vi = (vi + VO.length - 1) % VO.length; renderVoice(); startVoice(); return }
@@ -153,7 +155,7 @@ nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rash
   $('#u-sh').onclick = async () => {
     const data = { title: document.title, url: location.href };
     try { if (navigator.share) { await navigator.share(data); return } } catch (err) { if (err && err.name === 'AbortError') return }
-    try { await navigator.clipboard.writeText(location.href); toast('✓ ' + t('sh_ok')) } catch (err) { toast(location.href) }
+    try { await navigator.clipboard.writeText(location.href); toast(t('sh_ok')) } catch (err) { toast(location.href) }
   };
   addEventListener('scroll', () => $('#u-up').classList.toggle('on', scrollY > 600), { passive: true });
   const ck = $('#u-ck'), closeCk = v => { ls.s('u_ck', v); ck.hidden = true; document.body.classList.remove('u-ckon') };

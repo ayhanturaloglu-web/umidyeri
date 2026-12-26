@@ -17,6 +17,9 @@ The files in `js/` are classic scripts, each an independent IIFE with its own co
 - **Bootstrap may be missing:** guard its use with `BS()`. `effects.js` has a fallback for modals and the offcanvas.
 - **Two dialog systems:** `.md` with an `open` class (payment, search, account) and Bootstrap modal/offcanvas (volunteer form, "my registrations").
 
+- **Icons:** no emojis in the UI. Icons are Phosphor SVG symbols in the sprite at the top of `<body>`, used as `<svg class="i"><use href="#i-name"/></svg>` or through the `ic('name')` helper in scripts. A new icon needs its symbol added to the sprite.
+- **Azerbaijani dates:** Chrome has no `az-AZ` month names, so `main.js` and `campaign.js` format them from their `AZM` array.
+
 Data that is duplicated and must be changed in both places:
 
 - Product prices: `P` in `main.js` and `price` in `campaign.js`

@@ -2,13 +2,13 @@
 (() => {
   const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const BS = () => window.bootstrap;
   const D = `st_t|Ümid hekayələri|Stories of hope|Истории надежды
 s1|Təhlükəsiz ev: hər uşaq isti yataqda yatır.|A safe home: every child sleeps warm.|Безопасный дом: каждый ребёнок спит в тепле.
 s2|Təhsil: yeni dəftər, yeni xəyal.|Education: a new notebook, a new dream.|Образование: новая тетрадь, новая мечта.
 s3|Yaradıcılıq: rəngli rəsmlər, parlaq gələcək.|Creativity: bright drawings, a brighter future.|Творчество: яркие рисунки, яркое будущее.
 s4|Komanda ruhu: futbol meydançasında dostluq.|Team spirit: friendship on the football pitch.|Командный дух: дружба на футбольном поле.
-mq|Təhlükəsizlik,Təhsil,Sevgi,Ümid,Dostluq,Gələcək|Safety,Education,Love,Hope,Friendship,Future|Безопасность,Образование,Любовь,Надежда,Дружба,Будущее
 r_t|Əlaqə və ünvan|Contact & location|Контакты и адрес
 r_s|Zəng edin, yazın və ya ofisimizə gəlin: sizi gözləyirik.|Call, write or visit our office. We are waiting for you.|Позвоните, напишите или приходите в офис. Мы ждём вас.
 r_ph|Telefon|Phone|Телефон
@@ -59,8 +59,6 @@ pp2|Slaydı davam etdir|Play slideshow|Продолжить слайды`;
   function render3() {
     $$('[data-u3]').forEach(e => e.textContent = t(e.dataset.u3));
     $$('[data-u3p]').forEach(e => e.placeholder = t(e.dataset.u3p));
-    const w = t('mq').split(',');
-    $('#u3-mq').innerHTML = [0, 1].map(() => w.map(x => `<span>✦ ${x}</span>`).join('')).join('');
     renderReach(); msgLinks(); ppLabel();
   }
   document.addEventListener('click', e => {
@@ -68,7 +66,7 @@ pp2|Slaydı davam etdir|Play slideshow|Продолжить слайды`;
     const c = e.target.closest('[data-u3-cp]');
     if (c && navigator.clipboard) {
       navigator.clipboard.writeText(c.dataset.u3Cp).then(() => {
-        c.textContent = '✓ ' + t('r_cd'); setTimeout(() => { c.textContent = t('r_cp') }, 1600);
+        c.textContent = t('r_cd'); setTimeout(() => { c.textContent = t('r_cp') }, 1600);
       }).catch(() => { });
     }
   });
@@ -83,25 +81,10 @@ pp2|Slaydı davam etdir|Play slideshow|Продолжить слайды`;
   }), { threshold: .12 });
   if (!calm) $$('main .card').forEach((el, i) => { el.classList.add('u-rv'); el.style.transitionDelay = (i % 4) * 80 + 'ms'; rv.observe(el) });
 
-  /* Uğurlu ödənişdən sonra konfeti */
-  function confetti() {
-    if (calm) return;
-    const box = document.createElement('div'); box.className = 'u-cf';
-    for (let i = 0; i < 36; i++) {
-      const sp = document.createElement('span');
-      sp.textContent = ['❤️', '🎉', '✨', '🧡'][i % 4];
-      sp.style.cssText = `left:${Math.random() * 100}%;animation-delay:${(Math.random() * .7).toFixed(2)}s;font-size:${16 + Math.random() * 16}px`;
-      box.appendChild(sp);
-    }
-    document.body.appendChild(box); setTimeout(() => box.remove(), 3800);
-  }
-  const ps = $('#ps');
-  if (ps) new MutationObserver(() => { if (!ps.hidden) confetti() }).observe(ps, { attributes: true, attributeFilter: ['hidden'] });
-
   if (BS() && calm) { const c = $('#u3-car'); if (c) BS().Carousel.getOrCreateInstance(c).pause() }
   /* Slayd dayandır / davam et düyməsi */
   const pp = $('#u3-pp'); let paused = calm;
-  function ppLabel() { pp.textContent = paused ? '▶' : '⏸'; pp.setAttribute('aria-label', t(paused ? 'pp2' : 'pp1')) }
+  function ppLabel() { pp.innerHTML = ic(paused ? 'play' : 'pause'); pp.setAttribute('aria-label', t(paused ? 'pp2' : 'pp1')) }
   pp.addEventListener('click', () => {
     const c = BS() && BS().Carousel.getOrCreateInstance($('#u3-car'));
     if (!c) return;
