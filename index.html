@@ -1,0 +1,4977 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+
+<head>
+  <link rel="shortcut icon" href="umid.png" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ümid Yeri – Hər uşağın gələcəyə açılan qapısı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    :root[data-theme=dark] {
+      --bg: #150b0f;
+      --bg2: #1f1118;
+      --card: #29161e;
+      --ink: #f7eff1;
+      --mut: #baa7ae;
+      --red: #ec4a67;
+      --red2: #ff7b92;
+      --on: #fff;
+      --line: #3d252e;
+      color-scheme: dark
+    }
+
+    :root[data-theme=light] {
+      --bg: #fff;
+      --bg2: #f3f0f1;
+      --card: #fff;
+      --ink: #2a1219;
+      --mut: #6b585f;
+      --red: #c42a47;
+      --red2: #a11d36;
+      --on: #fff;
+      --line: #e5dfe1;
+      color-scheme: light
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    :root {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 80px)
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 Onest, system-ui, "Segoe UI", Arial, sans-serif;
+      transition: background .3s, color .3s
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 60
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red2);
+      outline-offset: 2px
+    }
+
+    .w {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 20px
+    }
+
+    section {
+      padding: 72px 0
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 12px
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.3
+    }
+
+    .mut,
+    .lead {
+      color: var(--mut)
+    }
+
+    .lead {
+      max-width: 62ch;
+      margin-bottom: 32px
+    }
+
+    .btn {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--on);
+      font-weight: 700;
+      transition: transform .15s, filter .2s
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px)
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      pointer-events: none
+    }
+
+    .btn.o {
+      background: none;
+      border: 1.5px solid var(--line);
+      color: var(--ink)
+    }
+
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    header .w {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 68px
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+      font-size: 25px;
+      line-height: 1.1
+    }
+
+    .logo svg {
+      width: 40px;
+      flex: none
+    }
+
+    .logo small {
+      display: block;
+      font: 400 11px Onest, sans-serif;
+      color: var(--mut)
+    }
+
+    nav {
+      display: flex;
+      gap: 2px;
+      margin-left: auto
+    }
+
+    nav a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--mut);
+      white-space: nowrap
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      background: var(--bg2)
+    }
+
+    .ic {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg2);
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+      font-size: 17px
+    }
+
+    #cc {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      background: var(--red);
+      color: var(--on);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center
+    }
+
+    .lang {
+      display: flex
+    }
+
+    .lang button {
+      padding: 6px;
+      font-size: 13px;
+      color: var(--mut)
+    }
+
+    .lang .on {
+      color: var(--red2);
+      font-weight: 800
+    }
+
+    #bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--red);
+      width: var(--p, 0%)
+    }
+
+    #bur {
+      display: none
+    }
+
+    @media(max-width:1000px) {
+      #bur {
+        display: grid;
+        margin-left: auto
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg);
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--line)
+      }
+
+      nav.open {
+        display: flex
+      }
+
+      .logo small {
+        display: none
+      }
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      background: radial-gradient(55% 60% at 85% 15%, color-mix(in srgb, var(--red) 24%, transparent), transparent)
+    }
+
+    .hero .w {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center
+    }
+
+    @media(max-width:860px) {
+      .hero .w {
+        grid-template-columns: 1fr
+      }
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 70px);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin: 10px 0 18px
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px
+    }
+
+    .art {
+      border-radius: 32px 32px 120px 32px;
+      background: linear-gradient(160deg, #ffa36b, #e0405c 55%, #4b1226);
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden
+    }
+
+    .chip {
+      position: absolute;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      box-shadow: 0 10px 30px #0006
+    }
+
+    .chip b {
+      display: block;
+      font-size: 22px;
+      color: var(--red2)
+    }
+
+    .g {
+      display: grid;
+      gap: 16px
+    }
+
+    .g4 {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr))
+    }
+
+    .g3 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      transition: border-color .2s
+    }
+
+    .card:hover {
+      border-color: var(--red)
+    }
+
+    .num {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--red2);
+      line-height: 1.1
+    }
+
+    .e {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 8px
+    }
+
+    .alt {
+      background: var(--bg2)
+    }
+
+    #pl {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      counter-reset: s
+    }
+
+    #pl li {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      border-top: 3px solid var(--red);
+      font-weight: 500
+    }
+
+    #pl span {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--on);
+      font-weight: 800;
+      margin-bottom: 10px
+    }
+
+    .pb {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--line);
+      margin: 12px 0 6px;
+      overflow: hidden
+    }
+
+    .pb i {
+      display: block;
+      height: 100%;
+      background: var(--red);
+      border-radius: 4px
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0
+    }
+
+    .chips button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      font-weight: 700
+    }
+
+    .chips .on {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--on)
+    }
+
+    .shop {
+      text-align: center
+    }
+
+    .shop .e {
+      font-size: 54px;
+      background: var(--bg2);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px
+    }
+
+    .rep {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap
+    }
+
+    .rep small {
+      color: var(--mut)
+    }
+
+    .pt {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 2;
+      font-size: 38px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      margin-bottom: 12px
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--red);
+      outline: 0
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      color: var(--mut);
+      font-size: 14px
+    }
+
+    footer .w {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .dr {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100%);
+      background: var(--bg2);
+      border-left: 1px solid var(--line);
+      transform: translateX(105%);
+      transition: transform .3s;
+      z-index: 80;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .dr.open {
+      transform: none
+    }
+
+    #ci {
+      flex: 1;
+      overflow: auto
+    }
+
+    .ci {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px
+    }
+
+    .q {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .q button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--line)
+    }
+
+    .md {
+      position: fixed;
+      inset: 0;
+      background: #000a;
+      display: none;
+      place-items: center;
+      z-index: 90;
+      padding: 16px;
+      overflow: auto
+    }
+
+    .md.open {
+      display: grid
+    }
+
+    .box {
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      width: min(460px, 100%);
+      position: relative
+    }
+
+    .x {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 18px
+    }
+
+    .cc {
+      aspect-ratio: 1.6;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--red), #3f0f20);
+      padding: 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: ui-monospace, Menlo, monospace;
+      margin: 14px 0;
+      font-size: 13px
+    }
+
+    .cc b {
+      font-size: 20px;
+      letter-spacing: .06em
+    }
+
+    .cc div {
+      display: flex;
+      justify-content: space-between
+    }
+
+    .sc {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 0 14px
+    }
+
+    .sc button {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 12px
+    }
+
+    .sc button:hover {
+      border-color: var(--red)
+    }
+
+    #ps {
+      text-align: center;
+      padding: 20px 0
+    }
+
+    #ps .e {
+      font-size: 60px
+    }
+
+    #ts {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 30px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: .3s;
+      z-index: 120;
+      pointer-events: none;
+      font-weight: 500
+    }
+
+    #ts.on {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    #sr button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
+
+  <meta name="description"
+    content="Ümid Yeri – uşaqların təhlükəsizliyi, təhsili və xoşbəxt gələcəyi üçün 30 illik təcrübə. Onlayn ianə edin, xeyriyyə məhsulları alın, könüllü olun.">
+  <meta name="theme-color" content="#ec4a67">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ümid Yeri – Hər uşağın gələcəyə açılan qapısı">
+  <meta property="og:description" content="Onlayn ianə, xeyriyyə mağazası, şəffaf hesabatlar və könüllülük imkanları.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Ümid Yeri",
+  "description": "Uşaqlar üçün sığınacaq, təhsil, psixoloji dəstək və müstəqil həyata hazırlıq.",
+  "foundingDate": "1996",
+  "email": "info@umidyeri.az",
+  "telephone": "+994 12 000 00 00",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ" },
+  "potentialAction": { "@type": "DonateAction", "target": "#give" }
+}
+</script>
+  <style id="u-extra">
+    .u-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      justify-content: center;
+      padding: 22px 20px;
+      font-size: 14px;
+      color: var(--mut);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .u-trust span {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .u-goal {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 16px
+    }
+
+    @media(max-width:860px) {
+      .u-goal {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .u-bar {
+      height: 16px;
+      border-radius: 8px;
+      background: var(--line);
+      overflow: hidden;
+      margin: 16px 0 10px
+    }
+
+    .u-bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--red), var(--red2));
+      transition: width 1.4s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .u-st {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px
+    }
+
+    .u-st b {
+      display: block;
+      font-size: 24px;
+      color: var(--red2);
+      line-height: 1.2
+    }
+
+    .u-st small,
+    .u-feed small {
+      color: var(--mut)
+    }
+
+    .u-feed {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 14px
+    }
+
+    .u-feed li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg2);
+      animation: u-in .5s both
+    }
+
+    @keyframes u-in {
+      from {
+        opacity: 0;
+        transform: translateY(-8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .u-calc input[type=range] {
+      padding: 0;
+      border: 0;
+      background: none;
+      accent-color: var(--red);
+      margin: 14px 0 4px;
+      height: 28px
+    }
+
+    .u-big {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--red2);
+      line-height: 1.1
+    }
+
+    .u-out {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0
+    }
+
+    .u-out div {
+      background: var(--bg2);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .u-out b {
+      display: block;
+      font-size: 30px;
+      color: var(--red2)
+    }
+
+    .u-bun {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .u-bun .e {
+      font-size: 44px
+    }
+
+    .u-bun ul {
+      list-style: none;
+      padding: 0;
+      color: var(--mut);
+      font-size: 14px;
+      flex: 1
+    }
+
+    .u-tl {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      max-width: 760px;
+      margin: auto;
+      padding-left: 34px
+    }
+
+    .u-tl::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--line)
+    }
+
+    .u-tl>div {
+      position: relative
+    }
+
+    .u-tl>div::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px var(--bg2)
+    }
+
+    .u-tl b {
+      color: var(--red2);
+      font-size: 22px
+    }
+
+    .u-ev {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .u-ev .e {
+      font-size: 40px
+    }
+
+    .u-ev .btn {
+      margin-top: auto
+    }
+
+    .u-ev .btn.o.u-done {
+      border-color: var(--red);
+      color: var(--red2)
+    }
+
+    .u-tm {
+      max-width: 760px;
+      margin: auto;
+      text-align: center
+    }
+
+    .u-tm blockquote {
+      font-size: clamp(18px, 2.6vw, 24px);
+      line-height: 1.5;
+      font-weight: 500;
+      min-height: 7.5em;
+      display: grid;
+      place-items: center
+    }
+
+    .u-tm cite {
+      display: block;
+      font-style: normal;
+      color: var(--mut);
+      margin-top: 8px
+    }
+
+    .u-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 18px
+    }
+
+    .u-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line);
+      padding: 0
+    }
+
+    .u-dots button.on {
+      background: var(--red);
+      width: 26px;
+      border-radius: 5px
+    }
+
+    .u-dots .ic {
+      width: 34px;
+      height: 34px;
+      background: var(--card)
+    }
+
+    .u-faq {
+      max-width: 780px;
+      margin: auto;
+      display: grid;
+      gap: 10px
+    }
+
+    .u-faq details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 20px
+    }
+
+    .u-faq details[open] {
+      border-color: var(--red)
+    }
+
+    .u-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .u-faq summary::-webkit-details-marker {
+      display: none
+    }
+
+    .u-faq summary::after {
+      content: "+";
+      color: var(--red2);
+      font-size: 22px;
+      line-height: 1
+    }
+
+    .u-faq details[open] summary::after {
+      content: "−"
+    }
+
+    .u-faq p {
+      margin-top: 10px;
+      color: var(--mut)
+    }
+
+    .u-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 70
+    }
+
+    .u-fab .ic {
+      width: 46px;
+      height: 46px;
+      background: var(--red);
+      color: var(--on);
+      box-shadow: 0 8px 24px #0005
+    }
+
+    .u-fab #u-up {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s
+    }
+
+    .u-fab #u-up.on {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .u-ck {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      max-width: 560px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 100;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 40px #0007
+    }
+
+    .u-ck[hidden] {
+      display: none
+    }
+
+    .u-ck p {
+      flex: 1 1 240px;
+      font-size: 14px
+    }
+
+    body.u-ckon .u-fab {
+      display: none
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css"
+    crossorigin="anonymous">
+  <script>document.documentElement.setAttribute('data-theme', 'light');</script>
+  <style id="u-extra2">
+    /* ===== 1. Dil düymələri: işıq effekti ===== */
+    .lang button {
+      position: relative;
+      border-radius: 8px;
+      transition: color .25s, text-shadow .25s, background .25s, box-shadow .25s;
+    }
+
+    .lang button:hover {
+      color: var(--red2);
+      text-shadow: 0 0 10px color-mix(in srgb, var(--red2) 70%, transparent);
+    }
+
+    .lang button.on {
+      background: color-mix(in srgb, var(--red) 14%, transparent);
+      text-shadow: 0 0 6px var(--red2), 0 0 16px color-mix(in srgb, var(--red2) 60%, transparent);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--red) 45%, transparent);
+    }
+
+    .lang button.u-flash::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--red2), transparent 65%);
+      pointer-events: none;
+      animation: u-flash .7s ease-out forwards;
+    }
+
+    @keyframes u-flash {
+      from {
+        opacity: .95;
+        transform: scale(.3);
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(2.2);
+      }
+    }
+
+    @keyframes u-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    nav a.active {
+      color: var(--ink);
+      background: var(--bg2);
+      box-shadow: inset 0 -2px var(--red);
+    }
+
+    /* ===== 2. Bootstrap komponentləri (sayt rənglərinə uyğun) ===== */
+    .fade {
+      transition: opacity .15s linear;
+    }
+
+    .fade:not(.show) {
+      opacity: 0;
+    }
+
+    .collapse:not(.show) {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1055;
+      display: none;
+      overflow-x: hidden;
+      overflow-y: auto;
+      outline: 0;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: auto;
+      margin: 10px;
+      pointer-events: none;
+    }
+
+    .modal.fade .modal-dialog {
+      transition: transform .3s ease-out;
+      transform: translate(0, -40px);
+    }
+
+    .modal.show .modal-dialog {
+      transform: none;
+    }
+
+    .modal-dialog-centered {
+      display: flex;
+      align-items: center;
+      min-height: calc(100% - 20px);
+    }
+
+    .modal-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      pointer-events: auto;
+      background: var(--bg2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      outline: 0;
+    }
+
+    .modal-header,
+    .modal-footer,
+    .offcanvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+    }
+
+    .modal-header,
+    .offcanvas-header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--line);
+      justify-content: flex-end;
+    }
+
+    .modal-title,
+    .offcanvas-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: #000;
+    }
+
+    .modal-backdrop.fade {
+      opacity: 0;
+    }
+
+    .modal-backdrop.show {
+      opacity: .6;
+    }
+
+    .modal-static .modal-dialog {
+      transform: scale(1.02);
+    }
+
+    @media (min-width: 576px) {
+      .modal-dialog {
+        max-width: 520px;
+        margin: 28px auto;
+      }
+
+      .modal-dialog-centered {
+        min-height: calc(100% - 56px);
+      }
+    }
+
+    .btn-close {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      line-height: 1;
+    }
+
+    .btn-close::before {
+      content: "✕";
+      font-size: 14px;
+    }
+
+    .offcanvas {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1045;
+      display: flex;
+      flex-direction: column;
+      width: min(400px, 100%);
+      max-width: 100%;
+      visibility: hidden;
+      background: var(--bg2);
+      color: var(--ink);
+      border-left: 1px solid var(--line);
+      transform: translateX(100%);
+      transition: transform .3s ease-in-out;
+    }
+
+    .offcanvas.showing,
+    .offcanvas.show:not(.hiding) {
+      transform: none;
+    }
+
+    .offcanvas.showing,
+    .offcanvas.hiding,
+    .offcanvas.show {
+      visibility: visible;
+    }
+
+    .offcanvas-body {
+      flex-grow: 1;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .offcanvas-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1040;
+      background: #000;
+    }
+
+    .offcanvas-backdrop.fade {
+      opacity: 0;
+    }
+
+    .offcanvas-backdrop.show {
+      opacity: .5;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      right: 16px;
+      z-index: 1090;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      width: 340px;
+      max-width: 100%;
+      pointer-events: auto;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px #0005;
+    }
+
+    .toast:not(.show) {
+      display: none;
+    }
+
+    .toast.showing {
+      opacity: 0;
+    }
+
+    .toast-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .tooltip {
+      position: absolute;
+      z-index: 1080;
+      display: block;
+      margin: 0;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tooltip.show {
+      opacity: .96;
+    }
+
+    .tooltip-inner {
+      max-width: 220px;
+      padding: 6px 10px;
+      color: var(--bg);
+      background: var(--ink);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .tooltip-arrow {
+      position: absolute;
+      display: block;
+      width: 12px;
+      height: 6px;
+    }
+
+    .tooltip-arrow::before {
+      content: "";
+      position: absolute;
+      border-color: transparent;
+      border-style: solid;
+    }
+
+    .bs-tooltip-auto[data-popper-placement^=top] {
+      padding: 6px 0;
+    }
+
+    .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow {
+      bottom: 0;
+    }
+
+    .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before {
+      top: -1px;
+      border-width: 6px 6px 0;
+      border-top-color: var(--ink);
+    }
+
+    .bs-tooltip-auto[data-popper-placement^=bottom] {
+      padding: 6px 0;
+    }
+
+    .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow {
+      top: 0;
+    }
+
+    .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before {
+      bottom: -1px;
+      border-width: 0 6px 6px;
+      border-bottom-color: var(--ink);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-control,
+    .form-select {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .form-select {
+      appearance: auto;
+    }
+
+    .form-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .form-check-input {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      margin: 3px 0 0;
+      accent-color: var(--red);
+      flex: none;
+    }
+
+    .invalid-feedback {
+      display: none;
+      margin: -6px 0 12px;
+      font-size: 13px;
+      color: var(--red2);
+    }
+
+    .was-validated :invalid~.invalid-feedback {
+      display: block;
+    }
+
+    .was-validated .form-control:invalid,
+    .was-validated .form-select:invalid {
+      border-color: var(--red2);
+    }
+
+    .was-validated .form-control:valid,
+    .was-validated .form-select:valid {
+      border-color: #2fa56b;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1px solid;
+      border-radius: 14px;
+    }
+
+    .alert-success {
+      color: #2fa56b;
+      border-color: #2fa56b;
+      background: color-mix(in srgb, #2fa56b 12%, transparent);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: .35em .65em;
+      font-size: .75em;
+      font-weight: 700;
+      line-height: 1;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--on);
+    }
+
+    .u-fab .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      display: grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background: var(--on);
+      color: var(--red);
+    }
+
+    .u-fab .badge[hidden] {
+      display: none;
+    }
+
+    .spinner-border {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -.125em;
+      border: .15em solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: u-spin .7s linear infinite;
+    }
+
+    .list-group {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list-group-item {
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    /* ===== 3. Planşet və telefon rejimi ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+    }
+
+    @media (min-width: 1600px) {
+      .w {
+        max-width: 1320px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .w {
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      nav a {
+        padding: 8px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      header .w {
+        gap: 8px;
+      }
+
+      nav {
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+      }
+
+      nav a {
+        padding: 14px 10px;
+        font-size: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 52px 0;
+      }
+
+      .hero {
+        padding: 36px 0 28px;
+      }
+
+      .hero .w {
+        gap: 28px;
+      }
+
+      .art {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: clamp(34px, 8vw, 52px);
+      }
+
+      .g3 {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .g4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #pl {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dr {
+        width: min(380px, 100%);
+      }
+
+      .u-trust {
+        gap: 10px 20px;
+        font-size: 13px;
+      }
+
+      .u-tl {
+        padding-left: 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        font-size: 15px;
+      }
+
+      .w {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      section {
+        padding: 44px 0;
+      }
+
+      header .w {
+        height: 60px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .logo svg {
+        width: 32px;
+      }
+
+      .ic {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+      }
+
+      .lang button {
+        padding: 6px 4px;
+        font-size: 12px;
+      }
+
+      h2 {
+        font-size: clamp(24px, 7vw, 30px);
+      }
+
+      .lead {
+        margin-bottom: 24px;
+      }
+
+      .g3 {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .num {
+        font-size: 34px;
+      }
+
+      .shop .e {
+        font-size: 44px;
+        padding: 14px;
+      }
+
+      .chip {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .chip b {
+        font-size: 18px;
+      }
+
+      .chips button {
+        padding: 10px 14px;
+      }
+
+      .hero .row .btn {
+        flex: 1 1 100%;
+      }
+
+      #nl {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #nl input {
+        max-width: none !important;
+      }
+
+      #fm .two {
+        grid-template-columns: 1fr;
+      }
+
+      .rep {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .dr {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .ci {
+        grid-template-columns: 1fr auto;
+      }
+
+      .ci>b {
+        grid-column: 1 / -1;
+        text-align: right;
+      }
+
+      .q button {
+        width: 34px;
+        height: 34px;
+      }
+
+      .md {
+        padding: 10px;
+      }
+
+      .box {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .cc {
+        padding: 14px;
+        font-size: 12px;
+      }
+
+      .cc b {
+        font-size: 17px;
+      }
+
+      input,
+      textarea,
+      select {
+        font-size: 16px;
+      }
+
+      footer .w {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #ts {
+        max-width: calc(100% - 32px);
+        text-align: center;
+        border-radius: 18px;
+      }
+
+      .u-big {
+        font-size: 36px;
+      }
+
+      .u-out {
+        grid-template-columns: 1fr;
+      }
+
+      .u-tm blockquote {
+        min-height: 11em;
+      }
+
+      .u-ck {
+        left: 10px;
+        right: 10px;
+      }
+
+      .u-fab {
+        right: 12px;
+      }
+
+      .u-fab .ic {
+        width: 42px;
+        height: 42px;
+      }
+
+      .toast-container {
+        left: 12px;
+        right: 12px;
+        width: auto;
+      }
+
+      .toast {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      header .w {
+        gap: 4px;
+      }
+
+      .logo span {
+        font-size: 15px;
+      }
+
+      .ic {
+        width: 32px;
+        height: 32px;
+      }
+
+      .g4 {
+        grid-template-columns: 1fr;
+      }
+
+      #pl {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-height: 480px) and (orientation: landscape) {
+      .hero {
+        padding: 24px 0;
+      }
+
+      .md {
+        place-items: start center;
+      }
+
+      .dr {
+        overflow-y: auto;
+      }
+
+      .u-ck {
+        max-width: none;
+      }
+    }
+
+    @media (hover: none) {
+      .btn:hover {
+        transform: none;
+        filter: none;
+      }
+
+      .card:hover {
+        border-color: var(--line);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lang button.u-flash::after {
+        animation: none;
+      }
+    }
+
+    @media print {
+
+      header,
+      .u-fab,
+      .u-ck,
+      .dr,
+      .md,
+      #ts,
+      .modal,
+      .offcanvas {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      section {
+        padding: 20px 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <style id="u-extra3">
+    /* ===== 4. Animasiyalar ===== */
+    @keyframes u-float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(14deg);
+      }
+    }
+
+    @keyframes u-beat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      15% {
+        transform: scale(1.16);
+      }
+
+      30% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes u-bob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes u-tw {
+
+      0%,
+      100% {
+        opacity: .35;
+        transform: scale(.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes u-bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-24px);
+      }
+    }
+
+    @keyframes u-bounce2 {
+      from {
+        transform: translateY(-80px);
+      }
+
+      to {
+        transform: translateY(40px);
+      }
+    }
+
+    @keyframes u-shadow {
+      from {
+        transform: scaleX(.5);
+        opacity: .12;
+      }
+
+      to {
+        transform: scaleX(1.1);
+        opacity: .3;
+      }
+    }
+
+    @keyframes u-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    @keyframes u-dash {
+      from {
+        stroke-dashoffset: 900;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes u-mq {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes u-fall {
+      to {
+        transform: translateY(112vh) rotate(540deg);
+        opacity: .8;
+      }
+    }
+
+    .u-an {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .u-sun {
+      animation: u-pulse 4s ease-in-out infinite;
+    }
+
+    .u-beat {
+      animation: u-beat 1.8s ease-in-out infinite;
+    }
+
+    .u-bob {
+      animation: u-bob 3.2s ease-in-out infinite;
+    }
+
+    .u-tw {
+      animation: u-tw 2.2s ease-in-out infinite;
+    }
+
+    .u-bounce {
+      animation: u-bounce 1.3s ease-in-out infinite;
+    }
+
+    .u-bounce2 {
+      animation: u-bounce2 1.1s ease-in infinite alternate;
+    }
+
+    .u-shadow {
+      animation: u-shadow 1.1s ease-in infinite alternate;
+    }
+
+    .u-draw {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: u-dash 3.2s ease-in-out infinite alternate;
+    }
+
+    .logo svg path:last-child {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: u-beat 2.4s ease-in-out infinite;
+    }
+
+    .chip {
+      animation: u-bob 4s ease-in-out infinite;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:not(.o)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, #fff5 50%, transparent 70%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .btn:not(.o):hover::after {
+      transform: translateX(120%);
+      transition: transform .7s;
+    }
+
+    .card {
+      transition: border-color .2s, transform .25s, box-shadow .25s;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px #0003;
+      }
+    }
+
+    .card.u-rv {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .6s, transform .6s, border-color .2s;
+    }
+
+    .card.u-rv.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== 5. Üzən şəkillər (hero) ===== */
+    .hero {
+      position: relative;
+    }
+
+    .hero .w {
+      position: relative;
+      z-index: 1;
+    }
+
+    .u-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: clip;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .u-fl {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      height: var(--s);
+      color: var(--red);
+      opacity: .22;
+      animation: u-float 7s ease-in-out var(--d) infinite;
+    }
+
+    .u-fl.alt2 {
+      color: #ffa36b;
+      opacity: .3;
+      animation-duration: 9s;
+    }
+
+    /* ===== 6. Hərəkətli söz zolağı ===== */
+    .u-mq {
+      overflow: hidden;
+      padding: 14px 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .u-mq-t {
+      display: flex;
+      width: max-content;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--mut);
+      animation: u-mq 30s linear infinite;
+    }
+
+    .u-mq-t span {
+      padding-right: 44px;
+      white-space: nowrap;
+    }
+
+    .u-mq-t span:nth-child(3n) {
+      color: var(--red2);
+    }
+
+    .u-mq:hover .u-mq-t {
+      animation-play-state: paused;
+    }
+
+    /* ===== 7. Bootstrap Carousel ===== */
+    .u-car {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .carousel {
+      position: relative;
+    }
+
+    .carousel-inner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-inner::after {
+      display: block;
+      clear: both;
+      content: "";
+    }
+
+    .carousel-item {
+      position: relative;
+      display: none;
+      float: left;
+      width: 100%;
+      min-height: 300px;
+      margin-right: -100%;
+      backface-visibility: hidden;
+      transition: transform .6s ease-in-out;
+    }
+
+    .carousel-item.active,
+    .carousel-item-next,
+    .carousel-item-prev {
+      display: block;
+    }
+
+    .carousel-item-next:not(.carousel-item-start),
+    .active.carousel-item-end {
+      transform: translateX(100%);
+    }
+
+    .carousel-item-prev:not(.carousel-item-end),
+    .active.carousel-item-start {
+      transform: translateX(-100%);
+    }
+
+    .carousel-fade .carousel-item {
+      opacity: 0;
+      transition-property: opacity;
+      transform: none;
+    }
+
+    .carousel-fade .carousel-item.active,
+    .carousel-fade .carousel-item-next.carousel-item-start,
+    .carousel-fade .carousel-item-prev.carousel-item-end {
+      z-index: 1;
+      opacity: 1;
+    }
+
+    .carousel-fade .active.carousel-item-start,
+    .carousel-fade .active.carousel-item-end {
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0s .6s;
+    }
+
+    .u-car .carousel-item svg {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      margin: 0 auto;
+      padding-top: 28px;
+    }
+
+    .u-sc1 {
+      background: linear-gradient(160deg, #ffa36b, #e0405c 55%, #4b1226);
+    }
+
+    .u-sc2 {
+      background: linear-gradient(160deg, #6bb7ff, #4a6cf0 55%, #1a1f4b);
+    }
+
+    .u-sc3 {
+      background: linear-gradient(160deg, #ffd36b, #ec4a67 55%, #5a1a4b);
+    }
+
+    .u-sc4 {
+      background: linear-gradient(160deg, #7be0a6, #1f9d6b 55%, #0b3b2e);
+    }
+
+    .u-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 48px 24px 24px;
+      color: #fff;
+      font-size: clamp(16px, 2.4vw, 22px);
+      font-weight: 700;
+      background: linear-gradient(transparent, #0008);
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .carousel-indicators [data-bs-target] {
+      width: 30px;
+      height: 4px;
+      padding: 0;
+      border-radius: 2px;
+      background: #fff6;
+      transition: background .3s, width .3s;
+    }
+
+    .carousel-indicators .active {
+      width: 46px;
+      background: #fff;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: #0006;
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      transition: background .2s;
+    }
+
+    .carousel-control-prev {
+      left: 14px;
+    }
+
+    .carousel-control-next {
+      right: 14px;
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background: #000a;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+      white-space: nowrap;
+    }
+
+    /* ===== 8. Bootstrap Accordion / Collapse ===== */
+    .accordion {
+      display: grid;
+      gap: 10px;
+    }
+
+    .accordion-item {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .accordion-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 20px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .accordion-button::after {
+      content: "+";
+      font-size: 22px;
+      line-height: 1;
+      color: var(--red2);
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--red2);
+    }
+
+    .accordion-button:not(.collapsed)::after {
+      content: "−";
+    }
+
+    .accordion-body {
+      padding: 0 20px 18px;
+      color: var(--mut);
+    }
+
+    .collapsing {
+      height: 0;
+      overflow: hidden;
+      transition: height .35s ease;
+    }
+
+    /* ===== 9. Əlaqə və xəritə ===== */
+    .u-reach {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .u-ct {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 18px;
+    }
+
+    .u-ct .e {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .u-ct a:hover {
+      color: var(--red2);
+    }
+
+    .u-open {
+      background: #2fa56b;
+    }
+
+    .u-closed {
+      background: #8a7a80;
+    }
+
+    .u-map {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .u-map iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .u-map .spinner-border {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -12px 0 0 -12px;
+      width: 24px;
+      height: 24px;
+      color: var(--red2);
+    }
+
+    :root[data-theme=dark] .u-map iframe {
+      filter: invert(.92) hue-rotate(180deg) saturate(.8);
+    }
+
+    .u-cf {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 130;
+    }
+
+    .u-cf span {
+      position: absolute;
+      top: -40px;
+      animation: u-fall 2.6s ease-in forwards;
+    }
+
+    /* ===== 10. Əlçatanlıq: keçid linki, slayd idarəsi, fokus ===== */
+    .u-skip {
+      position: fixed;
+      left: 12px;
+      top: -64px;
+      z-index: 2000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--on);
+      font-weight: 700;
+      transition: top .2s;
+    }
+
+    .u-skip:focus {
+      top: calc(12px + env(safe-area-inset-top, 0px));
+    }
+
+    .u-pp {
+      position: absolute;
+      top: 8px;
+      right: 14px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0006;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .u-pp:hover {
+      background: #000a;
+    }
+
+    .carousel-control-prev:focus-visible,
+    .carousel-control-next:focus-visible,
+    .u-pp:focus-visible,
+    .carousel-indicators [data-bs-target]:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .accordion-button:focus-visible {
+      outline-offset: -3px;
+    }
+
+    @media (forced-colors: active) {
+
+      .btn,
+      .card,
+      .accordion-item {
+        border: 1px solid CanvasText;
+      }
+
+      .u-fl,
+      .u-shapes {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .u-reach {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .u-mq-t {
+        font-size: 18px;
+      }
+
+      .u-car .carousel-item {
+        min-height: 260px;
+      }
+
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 36px;
+        height: 36px;
+        margin-top: -18px;
+        font-size: 22px;
+      }
+
+      .u-ct {
+        grid-template-columns: auto 1fr;
+      }
+
+      .u-ct .btn {
+        grid-column: 1 / -1;
+      }
+
+      .u-map {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .u-fl,
+      .chip,
+      .u-mq-t,
+      .logo svg path,
+      .u-an,
+      .u-draw {
+        animation: none !important;
+      }
+
+      .card.u-rv {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      .card.u-rv {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .u-shapes,
+      .u-mq,
+      .u-cf {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <style id="u-extra4">
+    /* ===== 11. Ana səhifə karuseli ===== */
+    section.u-hero {
+      padding: 20px 0 0;
+    }
+
+    .u-hero .u-car {
+      border-radius: 32px;
+    }
+
+    .u-hs {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 400px;
+      padding: 60px 56px 40px;
+      color: #fff;
+    }
+
+    .u-hh {
+      font-size: clamp(28px, 4.6vw, 52px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 12px;
+    }
+
+    .u-hp {
+      max-width: 46ch;
+      margin-bottom: 22px;
+      font-size: clamp(15px, 1.8vw, 18px);
+      opacity: .93;
+    }
+
+    .u-hs .btn {
+      background: #fff;
+      color: #4b1226;
+    }
+
+    .u-hs .btn.o {
+      background: transparent;
+      color: #fff;
+      border-color: #fff9;
+    }
+
+    .u-hero .u-car .carousel-item svg {
+      max-height: 320px;
+      padding-top: 0;
+    }
+
+    .u-hero .carousel-item {
+      min-height: 400px;
+    }
+
+    @keyframes u-ring {
+      from {
+        transform: scale(1);
+        opacity: .9;
+      }
+
+      to {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    @keyframes u-rise {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-80px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes u-lid {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(-6deg);
+      }
+    }
+
+    @keyframes u-ripple {
+      from {
+        transform: scale(1);
+        opacity: .9;
+      }
+
+      to {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    @keyframes u-drop {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-26px);
+      }
+    }
+
+    .u-ring {
+      animation: u-ring 2.4s ease-out infinite;
+    }
+
+    .u-rise {
+      animation: u-rise 3s ease-in infinite;
+    }
+
+    .u-lid {
+      animation: u-lid 2.4s ease-in-out infinite;
+    }
+
+    .u-ripple {
+      animation: u-ripple 2.2s ease-out infinite;
+    }
+
+    .u-drop {
+      animation: u-drop 1.8s ease-in-out infinite;
+    }
+
+    /* ===== 12. Hər yerdə animasiya ===== */
+    @keyframes u-down {
+      from {
+        transform: translateY(-100%);
+      }
+    }
+
+    @keyframes u-in2 {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+    }
+
+    @keyframes u-pop {
+      from {
+        opacity: 0;
+        transform: scale(.92);
+      }
+    }
+
+    @keyframes u-grow {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes u-drift {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(-60px, 40px) scale(1.2);
+      }
+    }
+
+    @keyframes u-wob {
+
+      0%,
+      100% {
+        transform: rotate(0);
+      }
+
+      25% {
+        transform: rotate(-12deg) scale(1.1);
+      }
+
+      75% {
+        transform: rotate(12deg) scale(1.1);
+      }
+    }
+
+    @keyframes u-wig {
+
+      0%,
+      100% {
+        transform: rotate(0);
+      }
+
+      20% {
+        transform: rotate(-18deg);
+      }
+
+      40% {
+        transform: rotate(14deg);
+      }
+
+      60% {
+        transform: rotate(-10deg);
+      }
+
+      80% {
+        transform: rotate(6deg);
+      }
+    }
+
+    @keyframes u-spin1 {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes u-rip {
+      to {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes u-bh {
+      from {
+        transform: translate(0, 0) scale(.6);
+        opacity: 1;
+      }
+
+      to {
+        transform: translate(var(--dx), var(--dy)) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    header {
+      animation: u-down .7s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .hero .mut {
+      animation: u-in2 .7s .10s both;
+    }
+
+    .hero h1 {
+      animation: u-in2 .8s .20s both;
+    }
+
+    .hero .lead {
+      animation: u-in2 .8s .35s both;
+    }
+
+    .hero .row {
+      animation: u-in2 .8s .50s both;
+    }
+
+    .hero .art {
+      animation: u-pop .9s .25s both;
+    }
+
+    nav a {
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .alt {
+      position: relative;
+      overflow: clip;
+    }
+
+    .alt>.w {
+      position: relative;
+      z-index: 1;
+    }
+
+    .alt::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--red) 16%, transparent), transparent 70%);
+      pointer-events: none;
+      animation: u-drift 14s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(260px circle at var(--mx, 70%) var(--my, 30%), color-mix(in srgb, var(--red2) 18%, transparent), transparent 70%);
+      opacity: 0;
+      transition: opacity .4s;
+      pointer-events: none;
+    }
+
+    .hero:hover::after {
+      opacity: 1;
+    }
+
+    .pb i {
+      transform-origin: left;
+    }
+
+    @supports (animation-timeline: view()) {
+      .pb i {
+        animation: u-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 90%;
+      }
+    }
+
+    @supports not (animation-timeline: view()) {
+      .pb i {
+        animation: u-grow 1.4s ease-out both;
+      }
+    }
+
+    .shop .e {
+      animation: u-bob 3.6s ease-in-out infinite;
+    }
+
+    #sg>.card:nth-child(2n) .e {
+      animation-delay: .5s;
+    }
+
+    #sg>.card:nth-child(3n) .e {
+      animation-delay: 1s;
+    }
+
+    .pt {
+      transition: transform .4s;
+    }
+
+    .pt:hover {
+      transform: rotate(-4deg) scale(1.06);
+    }
+
+    @media (hover: hover) {
+      .card:hover>.e {
+        animation: u-wob .6s;
+      }
+    }
+
+    main h2.u-hl::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 4px;
+      margin-top: 8px;
+      border-radius: 2px;
+      background: var(--red);
+      transition: width .9s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    main h2.u-hl.in::after {
+      width: 56px;
+    }
+
+    .u-rv2 {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .u-rv2.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .u-wig {
+      animation: u-wig .6s;
+    }
+
+    .u-spin1 {
+      animation: u-spin1 .5s ease-in-out;
+    }
+
+    .u-rip {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .28;
+      transform: scale(0);
+      animation: u-rip .6s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .u-bh {
+      position: fixed;
+      z-index: 130;
+      margin: -10px 0 0 -10px;
+      pointer-events: none;
+      animation: u-bh 1s ease-out forwards;
+    }
+
+    html.u-paused *,
+    html.u-paused *::before,
+    html.u-paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    @media (max-width: 768px) {
+      .u-hs {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        min-height: 0;
+        padding: 56px 22px 30px;
+        text-align: center;
+      }
+
+      .u-hp {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .u-hb {
+        justify-content: center;
+      }
+
+      .u-hs svg {
+        order: -1;
+        max-height: 170px;
+      }
+
+      .u-hero .carousel-control-prev,
+      .u-hero .carousel-control-next {
+        display: none;
+      }
+
+      .u-hero .carousel-item {
+        min-height: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      header,
+      .hero .mut,
+      .hero h1,
+      .hero .lead,
+      .hero .row,
+      .hero .art,
+      .alt::before,
+      .shop .e,
+      .u-ring,
+      .u-rise,
+      .u-lid,
+      .u-ripple,
+      .u-drop {
+        animation: none !important;
+      }
+
+      .pb i {
+        animation: none !important;
+        transform: none;
+      }
+
+      .u-rv2 {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <style id="uy-extra5">
+    /* ===== Əlaqə: sosial şəbəkə ikonları ===== */
+    .uy-soc { margin-top: 30px }
+    .uy-soc-t { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px }
+    .uy-soc-l { display: flex; flex-wrap: wrap; gap: 20px; padding: 0; margin: 0; list-style: none }
+    .uy-soc-l li { position: relative }
+
+    .uy-s {
+      --c-l: #111; --c-d: #fff; --fill: #111; --glow: 0, 0, 0;
+      --cc: var(--c-d);
+      position: relative; isolation: isolate;
+      display: grid; place-items: center;
+      width: 58px; height: 58px; border-radius: 50%;
+      color: var(--cc); background: var(--card);
+      border: 1.5px solid var(--line);
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), color .3s, border-color .3s, box-shadow .35s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root[data-theme=light] .uy-s { --cc: var(--c-l); background: #fff; box-shadow: 0 2px 8px rgba(42, 18, 25, .09) }
+
+    .uy-ig { --c-l: #d62976; --c-d: #ff7aa8; --glow: 238, 42, 123; --fill: linear-gradient(45deg, #f9ce34 0%, #ee2a7b 55%, #6228d7 100%) }
+    .uy-fb { --c-l: #1877f2; --c-d: #6aa5ff; --glow: 24, 119, 242; --fill: #1877f2 }
+    .uy-yt { --c-l: #e01b1b; --c-d: #ff6b6b; --glow: 255, 0, 0; --fill: #ff0000 }
+    .uy-tt { --c-l: #111; --c-d: #fff; --glow: 37, 244, 238; --fill: #000 }
+
+    /* rəng dolması (mərkəzdən böyüyür) */
+    .uy-s::before {
+      content: ""; position: absolute; inset: -1.5px; border-radius: 50%;
+      background: var(--fill); transform: scale(0); z-index: -1;
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+    }
+    /* impuls halqası */
+    .uy-s::after {
+      content: ""; position: absolute; inset: -1.5px; border-radius: 50%;
+      border: 2px solid rgb(var(--glow)); opacity: 0; pointer-events: none;
+    }
+    .uy-s svg { width: 26px; height: 26px; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), filter .3s }
+
+    .uy-s:hover, .uy-s:focus-visible {
+      transform: translateY(-7px) scale(1.1); color: #fff; border-color: transparent;
+      box-shadow: 0 14px 26px -8px rgba(var(--glow), .6), 0 0 0 4px rgba(var(--glow), .14);
+    }
+    :root[data-theme=dark] .uy-s:hover, :root[data-theme=dark] .uy-s:focus-visible {
+      box-shadow: 0 0 28px 2px rgba(var(--glow), .55), 0 0 0 4px rgba(var(--glow), .18);
+    }
+    .uy-s:hover::before, .uy-s:focus-visible::before { transform: scale(1) }
+    .uy-s:hover::after, .uy-s:focus-visible::after { animation: uy-ring 1s ease-out infinite }
+    .uy-s:hover svg, .uy-s:focus-visible svg { animation: uy-wig .65s ease both }
+    .uy-s:active { transform: translateY(-2px) scale(.93); transition-duration: .12s }
+    .uy-tt:hover svg, .uy-tt:focus-visible svg { filter: drop-shadow(-1.6px -1.6px 0 #25f4ee) drop-shadow(1.6px 1.6px 0 #fe2c55) }
+    .uy-tt:hover, .uy-tt:focus-visible { box-shadow: 0 14px 26px -8px rgba(37, 244, 238, .5), 0 0 0 4px rgba(254, 44, 85, .2) }
+    :root[data-theme=dark] .uy-tt:hover, :root[data-theme=dark] .uy-tt:focus-visible { box-shadow: 0 0 28px 2px rgba(37, 244, 238, .35), 0 0 0 4px rgba(254, 44, 85, .25) }
+
+    .uy-tip {
+      position: absolute; left: 50%; top: calc(100% + 12px); z-index: 2;
+      transform: translate(-50%, -6px) scale(.9); opacity: 0; pointer-events: none; white-space: nowrap;
+      font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 11px; border-radius: 999px;
+      background: var(--ink); color: var(--bg);
+      transition: opacity .2s, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .uy-s:hover .uy-tip, .uy-s:focus-visible .uy-tip { opacity: 1; transform: translate(-50%, 0) scale(1) }
+
+    /* görünəndə sıra ilə çıxır, sonra yüngülcə "üzür" */
+    .uy-soc.uy-in .uy-soc-l li {
+      animation: uy-pop .65s cubic-bezier(.34, 1.56, .64, 1) backwards, uy-flt 4.6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 110ms), calc(1.2s + var(--i) * 350ms);
+    }
+    .uy-soc-l li:hover { animation-play-state: paused, paused }
+
+    @keyframes uy-pop { from { opacity: 0; transform: translateY(22px) scale(.35) rotate(-24deg) } }
+    @keyframes uy-flt { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+    @keyframes uy-ring { 0% { transform: scale(1); opacity: .75 } 100% { transform: scale(1.75); opacity: 0 } }
+    @keyframes uy-wig {
+      0% { transform: rotate(0) scale(1) } 25% { transform: rotate(-16deg) scale(1.2) }
+      55% { transform: rotate(12deg) scale(1.2) } 80% { transform: rotate(-5deg) scale(1.12) } 100% { transform: rotate(0) scale(1.12) }
+    }
+
+    /* ===== Sərbəst rubrikalar ===== */
+    #rb button:nth-child(1) { --ac: 236, 74, 103 }
+    #rb button:nth-child(2) { --ac: 245, 158, 11 }
+    #rb button:nth-child(3) { --ac: 139, 92, 246 }
+    #rb button:nth-child(4) { --ac: 16, 185, 129 }
+    #rb button:nth-child(5) { --ac: 14, 165, 233 }
+    #rb button:nth-child(6) { --ac: 249, 115, 22 }
+    #rb button:nth-child(7) { --ac: 236, 72, 153 }
+    #rb button {
+      --i: 0; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px;
+      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s, border-color .3s, color .3s, box-shadow .3s;
+    }
+    #rb button::before {
+      content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
+      background: rgb(var(--ac)); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s;
+    }
+    #rb button:hover::before { transform: scale(1.5) }
+    #rb button.on { background: var(--red); border-color: var(--red); color: var(--on); box-shadow: 0 10px 22px -10px var(--red) }
+    #rb button.on::before { background: var(--on); animation: uy-dot 1.6s ease-in-out infinite }
+    @media (hover: hover) {
+      #rb button:hover { transform: translateY(-3px); border-color: rgb(var(--ac)); box-shadow: 0 10px 20px -10px rgba(var(--ac), .85) }
+      #rb button:not(.on):hover { color: var(--ink) }
+      #rb button.on:hover { border-color: var(--red) }
+    }
+    #rb button:active { transform: scale(.95) }
+    #rb.uy-in button { animation: uy-chip .55s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: calc(var(--i) * 70ms) }
+
+    .uy-rb-p {
+      --ac: 236, 74, 103; position: relative; overflow: hidden; margin-top: 6px;
+      display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+      padding: 28px 30px 28px 36px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--card);
+    }
+    .uy-rb-p:empty { display: none }
+    .uy-rb-p::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: rgb(var(--ac)); transform-origin: top }
+    .uy-rb-p::after {
+      content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(var(--ac), .24), transparent 70%);
+    }
+    .uy-rb-e {
+      width: 88px; height: 88px; display: grid; place-items: center; font-size: 44px; line-height: 1;
+      border-radius: 26px; background: rgba(var(--ac), .16); position: relative; z-index: 1;
+    }
+    .uy-rb-b { position: relative; z-index: 1 }
+    .uy-rb-h { display: block; font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px }
+    .uy-rb-t { color: var(--mut); max-width: 60ch }
+    .uy-rb-b .btn { margin-top: 16px }
+
+    .uy-rb-p.uy-anim { animation: uy-panel .5s cubic-bezier(.22, 1, .36, 1) backwards }
+    .uy-rb-p.uy-anim::before { animation: uy-bar .6s cubic-bezier(.22, 1, .36, 1) backwards }
+    .uy-rb-p.uy-anim .uy-rb-e { animation: uy-emo .75s cubic-bezier(.34, 1.56, .64, 1) backwards, uy-bobb 3.6s ease-in-out .9s infinite }
+    .uy-rb-p.uy-anim .uy-rb-h { animation: uy-up .5s .08s cubic-bezier(.22, 1, .36, 1) backwards }
+    .uy-rb-p.uy-anim .uy-rb-t { animation: uy-up .5s .16s cubic-bezier(.22, 1, .36, 1) backwards }
+    .uy-rb-p.uy-anim .uy-rb-b .btn { animation: uy-up .5s .24s cubic-bezier(.22, 1, .36, 1) backwards }
+
+    @keyframes uy-chip { from { opacity: 0; transform: translateY(14px) scale(.8) } }
+    @keyframes uy-panel { from { opacity: 0; transform: translateY(14px) } }
+    @keyframes uy-bar { from { transform: scaleY(0) } }
+    @keyframes uy-emo { from { opacity: 0; transform: scale(.3) rotate(-30deg) } }
+    @keyframes uy-bobb { 0%, 100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-6px) rotate(3deg) } }
+    @keyframes uy-up { from { opacity: 0; transform: translateY(12px) } }
+    @keyframes uy-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .6) } 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0) } }
+
+    @media (max-width: 600px) {
+      .uy-soc-l { gap: 16px }
+      .uy-rb-p { grid-template-columns: 1fr; gap: 14px; padding: 24px 20px 24px 26px }
+      .uy-rb-e { width: 68px; height: 68px; font-size: 34px; border-radius: 20px }
+      .uy-rb-h { font-size: 20px }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .uy-soc.uy-in .uy-soc-l li, #rb.uy-in button, .uy-rb-p.uy-anim, .uy-rb-p.uy-anim *, .uy-rb-p.uy-anim::before,
+      .uy-s:hover::after, .uy-s:focus-visible::after, .uy-s:hover svg, .uy-s:focus-visible svg, #rb button.on::before { animation: none !important }
+      .uy-s, .uy-s::before, .uy-s svg, .uy-tip, #rb button { transition-duration: .01ms !important }
+    }
+
+
+  </style>
+</head>
+
+<body>
+  <a class="u-skip" href="#home" data-u3="sk"></a>
+  <header>
+    <div class="w">
+      <a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 20 20 5l16 15" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M20 34s-9-5.500-9-11a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 5.500-9 11-9 11z"
+            fill="var(--red)" />
+        </svg><span>Ümid Yeri<small data-i="tag"></small></span></a>
+      <nav id="nv"><a href="#about" data-i="n2"></a><a href="#work" data-i="n3"></a><a href="#proj" data-i="n4"></a><a
+          href="#res" data-i="n5"></a><a href="#part" data-i="n6"></a><a href="#media" data-i="n7"></a><a
+          href="#contact" data-i="n8"></a></nav>
+      <div class="lang"><button data-a="lang" data-l="az">AZ</button><button data-a="lang"
+          data-l="en">EN</button><button data-a="lang" data-l="ru">RU</button></div>
+      <button class="ic" data-a="search" aria-label="Search">🔍</button>
+      <button class="ic" id="th" data-a="theme" aria-label="Theme">☀️</button>
+      <button class="ic" data-a="cart" aria-label="Cart">🛒<span id="cc" hidden>0</span></button>
+      <button class="ic" id="bur" data-a="menu" aria-label="Menu">☰</button>
+      <div id="bar"></div>
+    </div>
+  </header>
+
+  <main>
+
+
+    <section class="hero" id="home">
+      <div class="u-shapes" aria-hidden="true">
+        <svg class="u-fl" style="--x:5%;--y:16%;--s:40px;--d:0s" viewBox="0 0 24 24">
+          <path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z" fill="currentColor" />
+        </svg>
+        <svg class="u-fl alt2" style="--x:46%;--y:8%;--s:34px;--d:1.2s" viewBox="0 0 24 24">
+          <path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.8l-6.2 3.4 1.6-7L2 9.5l7.1-.6z" fill="currentColor" />
+        </svg>
+        <svg class="u-fl" style="--x:38%;--y:78%;--s:30px;--d:.6s" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" />
+        </svg>
+        <svg class="u-fl alt2" style="--x:90%;--y:60%;--s:36px;--d:2s" viewBox="0 0 24 24">
+          <path d="M12 3l10 18H2z" fill="currentColor" />
+        </svg>
+        <svg class="u-fl" style="--x:12%;--y:72%;--s:28px;--d:1.8s" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" />
+        </svg>
+        <svg class="u-fl alt2" style="--x:70%;--y:6%;--s:22px;--d:.9s" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" fill="currentColor" />
+        </svg>
+        <svg class="u-fl" style="--x:58%;--y:86%;--s:32px;--d:2.6s" viewBox="0 0 24 24">
+          <path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="w">
+        <div><span class="mut" data-i="tag"></span>
+          <h1 data-i="h1"></h1>
+          <p class="lead" data-i="hs"></p>
+          <div class="row"><a class="btn" href="#give" data-i="d1"></a><a class="btn o" href="#about" data-i="d2"></a>
+          </div>
+        </div>
+        <div class="art"><svg viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="305" cy="85" r="44" fill="#ffd9a0" opacity=".9" />
+            <path d="M60 400V250l140-110 140 110v150z" fill="#fff" opacity=".95" />
+            <path d="M42 256 200 122l158 134" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M200 330s-48-28-48-62a26 26 0 0 1 48-12 26 26 0 0 1 48 12c0 34-48 62-48 62z" fill="#ec4a67" />
+            <g fill="#4b1226">
+              <circle cx="105" cy="336" r="13" />
+              <path d="M91 400v-38a14 14 0 0 1 28 0v38z" />
+              <circle cx="295" cy="336" r="13" />
+              <path d="M281 400v-38a14 14 0 0 1 28 0v38z" />
+              <circle cx="200" cy="354" r="10" />
+              <path d="M186 400v-26a14 14 0 0 1 28 0v26z" />
+            </g>
+          </svg>
+          <div class="chip" style="top:7%;left:6%"><b>10 000</b><span data-i="s0"></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="u-hero" id="u-top">
+      <div class="w">
+        <div id="u4-car" class="carousel slide u-car" data-bs-ride="carousel" data-bs-interval="6000"
+          aria-roledescription="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#u4-car" data-bs-slide-to="0" class="active" aria-current="true"
+              aria-label="1"></button>
+            <button type="button" data-bs-target="#u4-car" data-bs-slide-to="1" aria-label="2"></button>
+            <button type="button" data-bs-target="#u4-car" data-bs-slide-to="2" aria-label="3"></button>
+            <button type="button" data-bs-target="#u4-car" data-bs-slide-to="3" aria-label="4"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item u-sc1 active">
+              <div class="u-hs">
+                <div>
+                  <p class="u-hh" data-u4="c1h"></p>
+                  <p class="u-hp" data-u4="c1p"></p>
+                  <div class="u-hb d-flex flex-wrap gap-2"><a class="btn" href="#give" data-u4="c1b"></a><a
+                      class="btn o" href="#about" data-i="d2"></a></div>
+                </div><svg viewBox="0 0 420 320" role="img" aria-label="heart">
+                  <circle class="u-an u-ring" cx="210" cy="165" r="70" fill="none" stroke="#fff" stroke-width="3" />
+                  <circle class="u-an u-ring" style="animation-delay:1.2s" cx="210" cy="165" r="70" fill="none"
+                    stroke="#fff" stroke-width="3" />
+                  <path class="u-an u-beat"
+                    d="M210 250s-80-48-80-100a40 40 0 0 1 80-18 40 40 0 0 1 80 18c0 52-80 100-80 100z" fill="#fff" />
+                  <path class="u-an u-rise" d="M330 120s-16-10-16-21a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z"
+                    fill="#ffd9a0" />
+                  <path class="u-an u-rise" style="animation-delay:1.3s"
+                    d="M80 130s-12-8-12-16a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 16-12 16z" fill="#ffd9a0" />
+                </svg>
+              </div>
+            </div>
+            <div class="carousel-item u-sc2">
+              <div class="u-hs">
+                <div>
+                  <p class="u-hh" data-u4="c2h"></p>
+                  <p class="u-hp" data-u4="c2p"></p>
+                  <div class="u-hb d-flex flex-wrap gap-2"><a class="btn" href="#shop" data-u4="c2b"></a><a
+                      class="btn o" href="#about" data-i="d2"></a></div>
+                </div><svg viewBox="0 0 420 320" role="img" aria-label="gift">
+                  <rect x="130" y="160" width="160" height="110" rx="10" fill="#fff" />
+                  <rect x="195" y="160" width="30" height="110" fill="#ffd9a0" />
+                  <g class="u-an u-lid">
+                    <rect x="120" y="126" width="180" height="38" rx="10" fill="#fff" />
+                    <rect x="195" y="126" width="30" height="38" fill="#ffd9a0" />
+                  </g>
+                  <path class="u-an u-bob" d="M210 122c-40-50-80-10-40 0zM210 122c40-50 80-10 40 0z" fill="none"
+                    stroke="#ffd9a0" stroke-width="10" stroke-linecap="round" />
+                  <path class="u-an u-tw" d="M340 80l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#fff" />
+                  <path class="u-an u-tw" style="animation-delay:.8s"
+                    d="M70 110l6 13 14 2-10 9 3 14-13-8-13 8 3-14-10-9 14-2z" fill="#ffd9a0" />
+                </svg>
+              </div>
+            </div>
+            <div class="carousel-item u-sc3">
+              <div class="u-hs">
+                <div>
+                  <p class="u-hh" data-u4="c3h"></p>
+                  <p class="u-hp" data-u4="c3p"></p>
+                  <div class="u-hb d-flex flex-wrap gap-2"><button type="button" class="btn" data-bs-toggle="modal"
+                      data-bs-target="#u-vm" data-u4="c3b"></button><a class="btn o" href="#about" data-i="d2"></a>
+                  </div>
+                </div><svg viewBox="0 0 420 320" role="img" aria-label="volunteers">
+                  <g class="u-an u-bob">
+                    <circle cx="140" cy="180" r="24" fill="#fff" />
+                    <path d="M108 280v-50a32 32 0 0 1 64 0v50z" fill="#fff" />
+                  </g>
+                  <g class="u-an u-bob" style="animation-delay:.4s">
+                    <circle cx="210" cy="150" r="28" fill="#ffd9a0" />
+                    <path d="M172 280v-70a38 38 0 0 1 76 0v70z" fill="#ffd9a0" />
+                  </g>
+                  <g class="u-an u-bob" style="animation-delay:.8s">
+                    <circle cx="280" cy="180" r="24" fill="#fff" />
+                    <path d="M248 280v-50a32 32 0 0 1 64 0v50z" fill="#fff" />
+                  </g>
+                  <path class="u-an u-beat"
+                    d="M210 100s-26-16-26-34a13 13 0 0 1 26-6 13 13 0 0 1 26 6c0 18-26 34-26 34z" fill="#fff" />
+                </svg>
+              </div>
+            </div>
+            <div class="carousel-item u-sc4">
+              <div class="u-hs">
+                <div>
+                  <p class="u-hh" data-u4="c4h"></p>
+                  <p class="u-hp" data-u4="c4p"></p>
+                  <div class="u-hb d-flex flex-wrap gap-2"><a class="btn" href="#u-reach" data-u4="c4b"></a><a
+                      class="btn o" href="#about" data-i="d2"></a></div>
+                </div><svg viewBox="0 0 420 320" role="img" aria-label="map pin">
+                  <ellipse class="u-an u-ripple" cx="210" cy="268" rx="40" ry="10" fill="none" stroke="#fff"
+                    stroke-width="3" />
+                  <ellipse class="u-an u-ripple" style="animation-delay:1.1s" cx="210" cy="268" rx="40" ry="10"
+                    fill="none" stroke="#fff" stroke-width="3" />
+                  <g class="u-an u-drop">
+                    <path d="M210 256s-60-64-60-112a60 60 0 0 1 120 0c0 48-60 112-60 112z" fill="#fff" />
+                    <circle cx="210" cy="144" r="24" fill="#ec4a67" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#u4-car" data-bs-slide="prev"><span
+              aria-hidden="true">‹</span><span class="visually-hidden">Previous</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#u4-car" data-bs-slide="next"><span
+              aria-hidden="true">›</span><span class="visually-hidden">Next</span></button>
+          <button class="u-pp" type="button" id="u4-pp">⏸</button>
+        </div>
+      </div>
+    </section>
+    <section class="alt" style="padding:40px 0">
+      <div class="w g g4" id="st">
+        <div class="card">
+          <div class="num" data-n="3000">0</div><span data-i="s1"></span>
+        </div>
+        <div class="card">
+          <div class="num" data-n="30">0</div><span data-i="s2"></span>
+        </div>
+        <div class="card">
+          <div class="num" data-n="100">0</div><span data-i="s3"></span>
+        </div>
+        <div class="card">
+          <div class="num" data-n="50">0</div><span data-i="s4"></span>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="u-trust" id="u-tr"></div>
+
+    <div class="u-mq" aria-hidden="true">
+      <div class="u-mq-t" id="u3-mq"></div>
+    </div>
+    <section id="about">
+      <div class="w">
+        <h2 data-i="ab_t"></h2>
+        <p class="lead" data-i="ab_p"></p>
+        <div class="g g3">
+          <div class="card"><b class="e">🎯</b>
+            <h3 data-i="mis"></h3>
+          </div>
+          <div class="card"><b class="e">🎙️</b>
+            <h3>Ümid Media</h3>
+            <p class="mut" data-i="fut"></p>
+          </div>
+          <div class="card"><b class="e">🎓</b>
+            <h3>Ümid Məzunları</h3>
+            <p class="mut" data-i="fut"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="work">
+      <div class="w">
+        <h2 data-i="w_t"></h2>
+        <div class="g g4" id="wg"></div>
+      </div>
+    </section>
+    <section id="path">
+      <div class="w">
+        <h2 data-i="p_t"></h2>
+        <p class="lead" data-i="p_s"></p>
+        <ol id="pl"></ol>
+      </div>
+    </section>
+    <section class="alt" id="proj">
+      <div class="w">
+        <h2 data-i="pr_t"></h2>
+        <div class="g g3" id="prg"></div>
+      </div>
+    </section>
+
+    <section id="give">
+      <div class="w">
+        <h2 data-i="don_t"></h2>
+        <p class="lead" data-i="don_s"></p>
+        <div class="card" style="max-width:640px">
+          <div class="chips" id="fq"><button data-a="fq" data-v="once" class="on" data-i="once"></button><button
+              data-a="fq" data-v="mon" data-i="mon"></button></div>
+          <div class="chips" id="am"></div><label class="mut" data-i="amt"></label><input id="ca" type="number" min="1"
+            inputmode="numeric" value="25">
+          <button class="btn" data-a="don" data-i="add"></button>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="u-impact">
+      <div class="w">
+        <div class="u-goal">
+          <div class="card">
+            <h2 data-u="g_t"></h2>
+            <div class="u-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="u-gb"></i></div>
+            <div class="u-st" id="u-gs"></div>
+          </div>
+          <div class="card">
+            <h3 data-u="g_l"></h3>
+            <ul class="u-feed" id="u-fd" aria-live="polite"></ul>
+          </div>
+        </div>
+        <div class="card u-calc" style="margin-top:16px">
+          <h2 data-u="c_t"></h2>
+          <p class="lead" data-u="c_s"></p>
+          <input id="u-rg" type="range" min="5" max="500" step="5" value="50" aria-label="AZN">
+          <div class="u-big" id="u-rv"></div>
+          <div class="u-out" id="u-co"></div>
+          <p class="mut" id="u-cy"></p>
+          <div class="row"><button class="btn" id="u-cb" data-u="c_b"></button></div>
+        </div>
+      </div>
+    </section>
+    <section class="alt" id="shop">
+      <div class="w">
+        <h2 data-i="shop_t"></h2>
+        <p class="lead" data-i="shop_s"></p>
+        <div class="g g4" id="sg"></div>
+      </div>
+    </section>
+
+
+    <section id="u-bundles">
+      <div class="w">
+        <h2 data-u="b_t"></h2>
+        <p class="lead" data-u="b_s"></p>
+        <div class="g g3" id="u-bg"></div>
+      </div>
+    </section>
+    <section id="res">
+      <div class="w">
+        <h2 data-i="rep_t"></h2>
+        <p class="lead" data-i="rep_s"></p>
+        <div id="rp" style="max-width:720px"></div>
+      </div>
+    </section>
+    <section class="alt" id="part">
+      <div class="w">
+        <h2 data-i="pa_t"></h2>
+        <div class="g g4">
+          <div class="card pt">🏛️</div>
+          <div class="card pt">🌍</div>
+          <div class="card pt">🏢</div>
+          <div class="card pt">🤝</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media">
+      <div class="w">
+        <h2 data-i="me_t"></h2>
+        <div class="g g3" id="nw"></div>
+        <h2 style="margin-top:56px" data-i="ru_t"></h2>
+        <div class="chips" id="rb"></div>
+        <div class="uy-rb-p" id="uy-rb-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+
+    <section id="u-stories">
+      <div class="w">
+        <h2 data-u3="st_t"></h2>
+        <div id="u3-car" class="carousel slide carousel-fade u-car" data-bs-ride="carousel" data-bs-interval="5500"
+          aria-roledescription="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#u3-car" data-bs-slide-to="0" class="active" aria-current="true"
+              aria-label="1"></button>
+            <button type="button" data-bs-target="#u3-car" data-bs-slide-to="1" aria-label="2"></button>
+            <button type="button" data-bs-target="#u3-car" data-bs-slide-to="2" aria-label="3"></button>
+            <button type="button" data-bs-target="#u3-car" data-bs-slide-to="3" aria-label="4"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active u-sc1">
+              <svg viewBox="0 0 800 300" role="img" aria-label="home">
+                <circle class="u-an u-sun" cx="650" cy="80" r="46" fill="#ffd9a0" />
+                <path d="M250 300V190l150-110 150 110v110z" fill="#fff" opacity=".95" />
+                <path d="M230 196 400 70l170 126" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path class="u-an u-beat"
+                  d="M400 270s-40-24-40-52a21 21 0 0 1 40-10 21 21 0 0 1 40 10c0 28-40 52-40 52z" fill="#ec4a67" />
+              </svg>
+              <div class="u-cap" data-u3="s1"></div>
+            </div>
+            <div class="carousel-item u-sc2">
+              <svg viewBox="0 0 800 300" role="img" aria-label="education">
+                <g class="u-an u-bob">
+                  <rect x="300" y="170" width="200" height="38" rx="6" fill="#fff" />
+                  <rect x="320" y="132" width="170" height="38" rx="6" fill="#ffd9a0" />
+                  <rect x="340" y="94" width="140" height="38" rx="6" fill="#ec4a67" />
+                </g>
+                <path class="u-an u-tw" d="M600 70l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#fff" />
+                <path class="u-an u-tw" style="animation-delay:.7s"
+                  d="M180 90l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#ffd9a0" />
+                <rect x="150" y="230" width="500" height="10" rx="5" fill="#fff" opacity=".35" />
+              </svg>
+              <div class="u-cap" data-u3="s2"></div>
+            </div>
+            <div class="carousel-item u-sc3">
+              <svg viewBox="0 0 800 300" role="img" aria-label="art">
+                <path
+                  d="M260 150c0-60 60-100 140-100s140 40 140 100-50 100-110 100c-30 0-30-30-60-30s-30 30-60 30c-30 0-50-40-50-100z"
+                  fill="#fff" opacity=".95" />
+                <circle class="u-an u-bounce" cx="330" cy="130" r="20" fill="#ec4a67" />
+                <circle class="u-an u-bounce" style="animation-delay:.2s" cx="400" cy="110" r="20" fill="#4a6cf0" />
+                <circle class="u-an u-bounce" style="animation-delay:.4s" cx="470" cy="130" r="20" fill="#ffb347" />
+                <path class="u-draw" d="M120 262c60-40 120 40 180 0s120 40 180 0 120 40 180 0" fill="none" stroke="#fff"
+                  stroke-width="8" stroke-linecap="round" />
+              </svg>
+              <div class="u-cap" data-u3="s3"></div>
+            </div>
+            <div class="carousel-item u-sc4">
+              <svg viewBox="0 0 800 300" role="img" aria-label="football">
+                <ellipse class="u-an u-shadow" cx="400" cy="252" rx="60" ry="10" fill="#000" />
+                <g class="u-an u-bounce2">
+                  <circle cx="400" cy="170" r="48" fill="#fff" />
+                  <path d="M400 140l24 17-9 28h-30l-9-28z" fill="#1b1b1b" />
+                </g>
+                <path d="M0 262c130-26 260 26 400 0s270-26 400 0V300H0z" fill="#fff" opacity=".25" />
+              </svg>
+              <div class="u-cap" data-u3="s4"></div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#u3-car" data-bs-slide="prev"><span
+              aria-hidden="true">‹</span><span class="visually-hidden">Previous</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#u3-car" data-bs-slide="next"><span
+              aria-hidden="true">›</span><span class="visually-hidden">Next</span></button>
+          <button class="u-pp" type="button" id="u3-pp">⏸</button>
+        </div>
+      </div>
+    </section>
+    <section class="alt" id="u-history">
+      <div class="w">
+        <h2 data-u="h_t"></h2>
+        <div class="u-tl" id="u-tl"></div>
+      </div>
+    </section>
+    <section id="u-events">
+      <div class="w">
+        <h2 data-u="e_t"></h2>
+        <p class="lead" data-u="e_s"></p>
+        <div class="g g3" id="u-eg"></div>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4"><button class="btn" data-bs-toggle="modal"
+            data-bs-target="#u-vm">🤝 <span data-u2="vol_b"></span></button></div>
+      </div>
+    </section>
+    <section class="alt" id="u-voices">
+      <div class="w">
+        <h2 data-u="v_t"></h2>
+        <div class="u-tm" id="u-tm" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="u-faq">
+      <div class="w">
+        <h2 data-u="q_t"></h2>
+        <div class="u-faq" id="u-fq"></div>
+      </div>
+    </section>
+    <section class="alt" id="contact">
+      <div class="w" style="max-width:720px">
+        <h2 data-i="f_t"></h2>
+        <div class="chips" id="ft"><button data-a="ft" data-v="ft1" class="on" data-i="ft1"></button><button data-a="ft"
+            data-v="ft2" data-i="ft2"></button><button data-a="ft" data-v="ft3" data-i="ft3"></button></div>
+        <form id="fm">
+          <div class="two"><input required data-p="nm"><input required type="email" data-p="em"></div><textarea rows="4"
+            required data-p="ms"></textarea><button class="btn" data-i="sd"></button>
+        </form>
+        <p class="mut" style="margin-top:20px">📍 <span data-i="ad"></span> · ☎ +994 012 556-19-16 · ✉ info@umidyeri.az
+        </p>
+        <!-- Sosial şəbəkələr: aşağıdakı 4 href ünvanını öz səhifə linkləriniz ilə əvəz edin -->
+        <div class="uy-soc" id="uy-soc" role="group" aria-labelledby="uy-soc-t">
+          <p class="uy-soc-t mut" id="uy-soc-t"></p>
+          <ul class="uy-soc-l">
+            <li style="--i:0"><a class="uy-s uy-ig" href="https://www.instagram.com/umid_yeri_officiall/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+              <span class="uy-tip">Instagram</span></a></li>
+            <li style="--i:1"><a class="uy-s uy-fb" href="https://www.facebook.com/umudyerimiz/?locale=az_AZ" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+              <span class="uy-tip">Facebook</span></a></li>
+            <li style="--i:2"><a class="uy-s uy-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3z"/></svg>
+              <span class="uy-tip">YouTube</span></a></li>
+            <li style="--i:3"><a class="uy-s uy-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              <span class="uy-tip">TikTok</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="u-reach">
+      <div class="w">
+        <h2 data-u3="r_t"></h2>
+        <p class="lead" data-u3="r_s"></p>
+        <div class="u-reach">
+          <div class="d-flex flex-column gap-3">
+            <div class="card u-ct"><b class="e">📞</b>
+              <div><small class="mut" data-u3="r_ph"></small>
+                <div class="fw-bold"><a href="tel:+994120000000">+994 012 556-19-16</a></div>
+              </div><button class="btn o" data-u3-cp="+994 12 000 00 00" data-u3="r_cp"></button>
+            </div>
+            <div class="card u-ct"><b class="e">✉️</b>
+              <div><small class="mut" data-u3="r_em"></small>
+                <div class="fw-bold"><a href="mailto:info@umidyeri.az">info@umidyeri.az</a></div>
+              </div><button class="btn o" data-u3-cp="info@umidyeri.az" data-u3="r_cp"></button>
+            </div>
+            <div class="card">
+              <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between"><span class="badge"
+                  id="u3-bd"></span><small class="mut" id="u3-clk"></small></div>
+              <p class="mut" style="margin-top:10px" data-u3="r_hr"></p>
+            </div>
+            <div class="card">
+              <h3 data-u3="r_qm" style="margin-bottom:10px"></h3><textarea id="u3-qm" rows="3"
+                data-u3p="r_qp"></textarea>
+              <div class="d-flex flex-wrap gap-2"><a class="btn" id="u3-qw" target="_blank" rel="noopener"
+                  data-u3="r_wa"></a><a class="btn o" id="u3-qe" data-u3="r_qe"></a></div>
+            </div>
+            <div class="accordion" id="u3-ac">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#u3-c1" aria-expanded="true" aria-controls="u3-c1" data-u3="d1"></button></h3>
+                <div id="u3-c1" class="accordion-collapse collapse show" data-bs-parent="#u3-ac">
+                  <div class="accordion-body" data-u3="d1t"></div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#u3-c2" aria-expanded="false" aria-controls="u3-c2"
+                    data-u3="d2"></button></h3>
+                <div id="u3-c2" class="accordion-collapse collapse" data-bs-parent="#u3-ac">
+                  <div class="accordion-body" data-u3="d2t"></div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#u3-c3" aria-expanded="false" aria-controls="u3-c3"
+                    data-u3="d3"></button></h3>
+                <div id="u3-c3" class="accordion-collapse collapse" data-bs-parent="#u3-ac">
+                  <div class="accordion-body" data-u3="d3t"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            <div class="u-map">
+              <div class="spinner-border" id="u3-sp" aria-hidden="true"></div><iframe id="u3-if" title="Map"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.4353021553734!2d50.0670133768219!3d40.44350145400864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4030610064adbc4b%3A0x17f6939858105e2a!2zw5xtaWQgeWVyaSBzxLHEn8SxbmFjYXE!5e0!3m2!1sen!2saz!4v1796443417882!5m2!1sen!2saz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="d-flex flex-wrap gap-2"><a class="btn" target="_blank" rel="noopener"
+                href="https://maps.app.goo.gl/Q7ChWEm8hhwTPZQt8">📍 <span
+                  data-u3="r_mp"></span></a><a class="btn o" target="_blank" rel="noopener"
+                href="https://maps.app.goo.gl/Q7ChWEm8hhwTPZQt8" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">🧭 <span
+                  data-u3="r_dr"></span></a></div>
+            <p class="mut">📍 <span data-i="ad"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="w card" style="padding:32px;text-align:center">
+        <h2 data-i="sub"></h2>
+        <form id="nl" class="row" style="justify-content:center"><input type="email" required data-p="em"
+            style="max-width:320px;margin:0"><button class="btn" data-i="sd"></button></form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="w"><span>© 2026 Ümid Yeri. <span data-i="fn"></span></span><span>Instagram · Facebook · TikTok ·
+        YouTube</span></div>
+  </footer>
+
+  <aside class="dr" id="dr">
+    <div class="row" style="margin:0;justify-content:space-between">
+      <h2 style="margin:0;font-size:24px" data-i="cart"></h2><button data-a="close" aria-label="Close">✕</button>
+    </div>
+    <div id="ci"></div>
+    <div class="row" style="margin:0;justify-content:space-between;font-size:20px"><b data-i="tot"></b><b id="ct"></b>
+    </div><button class="btn" id="cp" data-a="pay" data-i="pay"></button>
+  </aside>
+
+  <div class="md" id="pm">
+    <div class="box"><button class="x" data-a="close" aria-label="Close">✕</button>
+      <div id="pf">
+        <h2 style="font-size:24px" data-i="pm"></h2>
+        <div class="cc">
+          <div><span id="cb">CARD</span><span>●●</span></div><b id="cv">•••• •••• •••• ••••</b>
+          <div><span id="cn2">NAME</span><span id="ce">MM/YY</span></div>
+        </div>
+        <form id="cf" autocomplete="on"><input id="num" name="cardnumber" autocomplete="cc-number" inputmode="numeric"
+            data-p="cn" placeholder="0000 0000 0000 0000"><input id="hn" name="ccname" autocomplete="cc-name"
+            data-p="ch">
+          <div class="two"><input id="exp" name="cc-exp" autocomplete="cc-exp" inputmode="numeric"
+              placeholder="MM/YY"><input id="cvc" name="cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="CVV"
+              maxlength="4"></div>
+          <p class="mut" style="font-size:13px" data-i="tc"></p>
+          <div class="sc" id="sc"></div><button class="btn" id="gb" style="width:100%"></button>
+          <p class="mut" style="font-size:12px;margin-top:10px" data-i="demo"></p>
+        </form>
+      </div>
+      <div id="ps" hidden><b class="e">✅</b>
+        <h2 data-i="ok"></h2>
+        <p class="mut" id="on"></p><button class="btn" data-a="close" style="margin-top:18px" data-i="d2"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="md" id="sm">
+    <div class="box"><button class="x" data-a="close" aria-label="Close">✕</button><input id="sq" data-p="q"
+        style="margin-top:20px">
+      <div id="sr"></div>
+    </div>
+  </div>
+  <div id="ts" role="status"></div>
+
+
+<style id="ua-css">
+  .ua-btn.on { background: var(--red); color: var(--on); font-weight: 800 }
+  #ua-nvl { display: none }
+  @media (max-width: 480px) { .ua-btn { display: none } #ua-nvl { display: block } }
+  #ua-md .box { width: min(560px, 100%) }
+  .ua-h { font-size: 24px; font-weight: 800; line-height: 1.2; margin: 0 0 14px; padding-right: 28px }
+  .ua-pw { position: relative }
+  .ua-pw input { padding-right: 48px }
+  .ua-eye { position: absolute; right: 7px; top: 9px; width: 34px; height: 34px; border-radius: 50%; font-size: 16px }
+  .ua-err { min-height: 1.3em; margin: -4px 0 10px; font-size: 13px; color: var(--red2) }
+  .ua-role { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line) }
+  .ua-role.admin { background: var(--red); border-color: var(--red); color: var(--on) }
+  .ua-tb { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--line); border-radius: 14px }
+  .ua-tb table { width: 100%; border-collapse: collapse; font-size: 13px }
+  .ua-tb th, .ua-tb td { padding: 9px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line) }
+  .ua-tb tr:last-child td { border-bottom: 0 }
+  .ua-tb th { color: var(--mut); font-weight: 600 }
+  .ua-tb button { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px }
+  .ua-tb button.sure { background: var(--red); border-color: var(--red); color: var(--on) }
+  .ua-tb button:disabled { opacity: .4; pointer-events: none }
+</style>
+
+
+
+  <div class="md" id="ua-md" role="dialog" aria-modal="true" aria-labelledby="ua-t">
+  <div class="box">
+    <button class="x" data-a="close" aria-label="Close">✕</button>
+    <div id="ua-v"></div>
+  </div>
+</div>
+<!-- Brauzerin parol saxlama təklifi üçün gizli hədəf (şəbəkəyə heç nə göndərilmir) -->
+<iframe name="ua-frame" title="" hidden></iframe>
+
+  <script>
+    (() => {
+      const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+      const D = `tag|Hər uşağın gələcəyə açılan qapısı|Every child’s door to the future|Дверь в будущее для каждого ребёнка
+n2|Haqqımızda|About|О нас
+n3|Fəaliyyətimiz|Our work|Деятельность
+n4|Layihələrimiz|Projects|Проекты
+n5|Nəticələrimiz|Results|Результаты
+n6|Tərəfdaşlarımız|Partners|Партнёры
+n7|Media|Media|Медиа
+n8|Əlaqə|Contact|Контакты
+h1|Küçələrin damı yoxdur, amma “Ümid Yeri” var!|Streets have no roof, but “Ümid Yeri” does!|У улиц нет крыши, но есть «Ümid Yeri»!
+hs|Ümid Yeri – hər bir uşağın təhlükəsizliyi, inkişafı və xoşbəxt gələcəyi üçün.|Ümid Yeri stands for every child’s safety, growth and a happy future.|Ümid Yeri — ради безопасности, развития и счастливого будущего каждого ребёнка.
+d1|İndi ianə et|Donate now|Пожертвовать
+d2|Daha çox oxu|Read more|Подробнее
+s0|Dəstək olunan uşaqlar|Children supported|Детей под опекой
+s1|Dəstək göstərilən uşaq|Children helped|Детей получили помощь
+s2|İllik fəaliyyət təcrübəsi|Years of experience|Лет опыта
+s3|Tərəfdaş|Partners|Партнёров
+s4|Uğurlu layihə|Successful projects|Успешных проектов
+ab_t|Haqqımızda|About us|О нас
+ab_p|Ümid Yeri 30 ildir sığınacaq, təhsil, psixoloji dəstək və müstəqil həyata hazırlıqla uşaqların yanındadır.|For 30 years Ümid Yeri has stood by children with shelter, education, psychological support and preparation for independent life.|Уже 30 лет Ümid Yeri рядом с детьми: кров, образование, психологическая поддержка и подготовка к самостоятельной жизни.
+mis|Missiya: hər uşaq təhlükəsiz böyüsün|Mission: every child grows up safe|Миссия: каждый ребёнок растёт в безопасности
+fut|Gələcək rəqəmsal layihəmiz|Our upcoming digital project|Наш будущий цифровой проект
+w_t|Fəaliyyətimiz|Our work|Деятельность
+w1|Sosial müdafiə|Child protection|Защита детей
+w2|Reabilitasiya və psixoloji dəstək|Rehabilitation & counselling|Реабилитация и поддержка
+w3|Təhsil və fərdi inkişaf|Education & growth|Образование и развитие
+w4|Sosial adaptasiya|Social integration|Социальная адаптация
+w5|Ailə ilə iş və reinteqrasiya|Family work|Работа с семьёй
+w6|Gündüz qayğı xidməti|Day care|Дневной уход
+w7|Yaradıcılıq və idman|Arts & sport|Творчество и спорт
+w8|Müstəqil həyata hazırlıq|Independent living|Самостоятельная жизнь
+p_t|Uşağın inkişaf yolu|A child’s path|Путь ребёнка
+p_s|Sosial müdafiədən müstəqil həyata qədər hər mərhələdə yanındayıq.|We stay beside every child from first protection to independent life.|Мы рядом на каждом этапе — от защиты до самостоятельной жизни.
+p1|İlkin qəbul və sosial qiymətləndirmə|Intake & assessment|Приём и оценка
+p2|Təhlükəsizlik və gündəlik qayğı|Safety & daily care|Безопасность и забота
+p3|Psixoloji və sosial reabilitasiya|Psychological recovery|Реабилитация
+p4|Təhsil və fərdi inkişaf|Education & growth|Образование
+p5|Sosial adaptasiya və inteqrasiya|Integration|Интеграция
+p6|Müstəqil həyata hazırlıq|Ready for independence|Готовность к жизни
+pr_t|Layihələrimiz|Our projects|Проекты
+pr1|Yaşıl gələcək üçün|For a green future|Ради зелёного будущего
+pr2|Uşaqlar üçün yaradıcılıq|Creativity for kids|Творчество для детей
+pr3|Ümid Məzunları|Ümid Alumni|Выпускники Ümid
+don_t|Onlayn ianə|Donate online|Онлайн-пожертвование
+don_s|Məbləği seçin, səbətə əlavə edin və kartla təhlükəsiz ödəyin.|Pick an amount, add it to your cart and pay by card.|Выберите сумму, добавьте в корзину и оплатите картой.
+once|Birdəfəlik|One-time|Разово
+mon|Aylıq|Monthly|Ежемесячно
+amt|Məbləğ (AZN)|Amount (AZN)|Сумма (AZN)
+add|Səbətə əlavə et|Add to cart|В корзину
+shop_t|Onlayn mağaza|Online shop|Онлайн-магазин
+shop_s|Uşaqların əl işləri və xeyriyyə məhsulları – hər alış bir uşağa dəstəkdir.|Handmade goods and charity items – every purchase supports a child.|Поделки детей и благотворительные товары — каждая покупка помогает.
+g1|Əl işi bilərzik|Handmade bracelet|Браслет ручной работы
+g2|Rəsm dəftəri|Sketchbook|Альбом для рисования
+g3|Ümid ayıcığı|Ümid teddy|Мишка Ümid
+g4|Suvenir maqnit|Souvenir magnet|Сувенирный магнит
+g5|Xeyriyyə çantası|Charity tote|Сумка
+g6|“Mən Ümid Yeri Dostuyam” kartı|“Friend of Ümid Yeri” card|Карта «Друг Ümid Yeri»
+cart|Səbət|Cart|Корзина
+empty|Səbətiniz boşdur|Your cart is empty|Корзина пуста
+tot|Cəmi|Total|Итого
+pay|Ödənişə davam edin|Continue to payment|Перейти к оплате
+pm|Kartla ödəniş|Card payment|Оплата картой
+cn|Kart nömrəsi|Card number|Номер карты
+ch|Kart sahibinin adı|Cardholder name|Имя владельца
+ex|Bitmə tarixi|Expiry date|Срок действия
+bad|Yoxlayın|Check|Проверьте
+tc|Nümunə kartlar (test):|Sample cards (test):|Тестовые карты:
+go|Ödə|Pay|Оплатить
+demo|Demo rejim: real ödəniş aparılmır.|Demo mode: no real payment is made.|Демо: реальная оплата не проводится.
+ok|Təşəkkür edirik! Ödəniş qəbul edildi.|Thank you! Payment received.|Спасибо! Платёж принят.
+ord|Sifariş №|Order no.|Заказ №
+rep_t|Aylıq hesabatlar|Monthly reports|Ежемесячные отчёты
+rep_s|Şəffaflıq üçün hər ay ianə və xərclərin hesabatı dərc olunur.|For transparency, income and spending are reported every month.|Для прозрачности ежемесячно публикуется отчёт о доходах и расходах.
+inc|Daxilolma|Income|Доход
+exp|Xərc|Spending|Расход
+pa_t|Tərəfdaşlarımız|Our partners|Наши партнёры
+me_t|Son xəbərlər|Latest news|Последние новости
+m1|Uşaqlar üçün yaradıcılıq müsabiqəsi keçirildi|A creativity contest for children took place|Прошёл конкурс творчества для детей
+m2|Yeni təhsil mərkəzi açıldı|A new education centre opened|Открыт новый учебный центр
+m3|Ümid Yeri haqqında müsahibə|An interview about Ümid Yeri|Интервью об Ümid Yeri
+ru_t|Sərbəst rubrikalar|Open columns|Свободные рубрики
+r1|Ana sözü|Mother’s word|Слово матери
+r2|Sosial işçi köşəsi|Social worker|Соцработник
+r3|Psixoloq köşəsi|Psychologist|Психолог
+r4|Pedaqoq köşəsi|Teacher|Педагог
+r5|Uşaqların səsi|Children’s voice|Голос детей
+r6|Həyat hekayələri|Life stories|Истории жизни
+r7|Cəmiyyətə açıq söz|Open letter|Открытое слово
+f_t|Bizimlə birlikdə olun|Get involved|Присоединяйтесь
+ft1|Könüllü ol|Volunteer|Волонтёр
+ft2|Tərəfdaş ol|Partner|Партнёр
+ft3|Bizimlə əlaqə|Contact us|Связаться
+nm|Ad, soyad|Full name|Имя и фамилия
+em|E-poçt|Email|Email
+ms|Mesajınız|Your message|Ваше сообщение
+sd|Göndər|Send|Отправить
+sent|Müraciətiniz qəbul edildi.|Your request was received.|Заявка принята.
+ad|Bakı, Azərbaycan|Baku, Azerbaijan|Баку, Азербайджан
+sub|Yeniliklərdən xəbərdar olun|Stay up to date|Будьте в курсе
+q|Axtarış…|Search…|Поиск…
+fn|Hər uşağın gələcəyə açılan qapısı.|Every child’s door to the future.|Дверь в будущее для каждого ребёнка.`;
+      const T = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); T.az[k] = a; T.en[k] = e; T.ru[k] = r });
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      let lg = ls.g('lg'); if (!T[lg]) lg = 'az'; let cart = [], amt = 25, mon = false, ft = 'ft1'; try { cart = JSON.parse(ls.g('cart') || '[]') } catch (e) { }
+      const t = k => T[lg][k] || k, fm = n => n.toFixed(2) + ' ₼';
+      const A = ['🛡️', '💬', '📚', '🤝', '👨‍👩‍👧', '☀️', '🎨', '🚀'], P = [['g1', '📿', 15], ['g2', '🎨', 9], ['g3', '🧸', 24], ['g4', '🏠', 5], ['g5', '👜', 18], ['g6', '💳', 20]], PR = [['pr1', 72], ['pr2', 55], ['pr3', 38]], NW = [['m1', '12.11.2026', '🎨'], ['m2', '03.10.2026', '🏫'], ['m3', '21.09.2026', '🎤']];
+      const toast = m => { const e = $('#ts'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.i); toast.i = setTimeout(() => e.classList.remove('on'), 2800) };
+      const total = () => cart.reduce((s, i) => s + i.q * i.p, 0);
+      function rc() {
+        const n = cart.reduce((s, i) => s + i.q, 0); $('#cc').textContent = n; $('#cc').hidden = !n;
+        $('#ci').innerHTML = cart.length ? cart.map((i, x) => `<div class="ci"><span>${i.k === 'd' ? '❤️ ' + t('don_t') + ' · ' + t(i.m) : P.find(p => p[0] === i.id)[1] + ' ' + t(i.id)}</span><span class="q"><button data-a="dec" data-x="${x}" aria-label="−">−</button>${i.q}<button data-a="inc" data-x="${x}" aria-label="+">+</button></span><b>${fm(i.p * i.q)}</b></div>`).join('') : `<p class="mut">${t('empty')}</p>`;
+        $('#ct').textContent = fm(total()); $('#cp').disabled = !cart.length; ls.s('cart', JSON.stringify(cart));
+      }
+      function render() {
+        document.documentElement.lang = lg;
+        $$('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+        $$('[data-p]').forEach(e => e.placeholder = t(e.dataset.p));
+        $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lg));
+        $('#wg').innerHTML = A.map((e, i) => `<div class="card"><b class="e">${e}</b><h3>${t('w' + (i + 1))}</h3></div>`).join('');
+        $('#pl').innerHTML = [1, 2, 3, 4, 5, 6].map(i => `<li><span>${i}</span>${t('p' + i)}</li>`).join('');
+        $('#prg').innerHTML = PR.map(([k, v]) => `<div class="card"><h3>${t(k)}</h3><div class="pb"><i style="width:${v}%"></i></div><small class="mut">${v}%</small></div>`).join('');
+        $('#am').innerHTML = [10, 25, 50, 100, 250].map(v => `<button data-a="am" data-v="${v}" class="${v === amt ? 'on' : ''}">${v} ₼</button>`).join('');
+        $$('#fq button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'mon') === mon));
+        $('#sg').innerHTML = P.map(([k, e, p]) => `<div class="card shop"><b class="e">${e}</b><h3>${t(k)}</h3><p class="num" style="font-size:22px;margin:6px 0 12px">${fm(p)}</p><button class="btn" data-a="buy" data-id="${k}">🛒 ${t('add')}</button></div>`).join('');
+        $('#rp').innerHTML = [0, 1, 2, 3, 4, 5].map(i => { const d = new Date(2026, 10 - i, 1), a = 14000 + (i * 7919) % 5000, b = a - 1200 - (i * 313) % 900; return `<div class="rep"><b>${d.toLocaleDateString(lg === 'az' ? 'az-AZ' : lg, { month: 'long', year: 'numeric' })}</b><small>${t('inc')}: ${fm(a)} · ${t('exp')}: ${fm(b)}</small><button class="btn o" data-a="rep">PDF</button></div>` }).join('');
+        $('#nw').innerHTML = NW.map(([k, d, e]) => `<div class="card"><b class="e">${e}</b><small class="mut">${d}</small><h3>${t(k)}</h3></div>`).join('');
+        $('#rb').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<button class="btn o">${t('r' + i)}</button>`).join('');
+        $$('#ft button').forEach(b => b.classList.toggle('on', b.dataset.v === ft));
+        $('#gb').textContent = t('go') + ' ' + fm(total()); rc();
+      }
+      const dg = s => s.replace(/\D/g, ''), brand = n => /^4/.test(n) ? 'VISA' : /^(5[1-5]|2[2-7])/.test(n) ? 'MASTERCARD' : /^3[47]/.test(n) ? 'AMEX' : 'CARD';
+      const lu = n => { let s = 0; for (let i = n.length - 1, d = 0; i >= 0; i--, d++) { let x = +n[i]; if (d % 2) { x *= 2; if (x > 9) x -= 9 } s += x } return n.length >= 13 && s % 10 === 0 };
+      function fN(v) { let n = dg(v), am = /^3[47]/.test(n); n = n.slice(0, am ? 15 : 16); return am ? [n.slice(0, 4), n.slice(4, 10), n.slice(10)].filter(Boolean).join(' ') : n.replace(/(.{4})/g, '$1 ').trim() }
+      const fE = v => { let n = dg(v).slice(0, 4); return n.length > 2 ? n.slice(0, 2) + '/' + n.slice(2) : n };
+      function live() { $('#cb').textContent = brand(dg($('#num').value)); $('#cv').textContent = $('#num').value || '•••• •••• •••• ••••'; $('#cn2').textContent = ($('#hn').value || 'NAME').toUpperCase(); $('#ce').textContent = $('#exp').value || 'MM/YY' }
+      $('#num').oninput = e => { e.target.value = fN(e.target.value); live() }; $('#exp').oninput = e => { e.target.value = fE(e.target.value); live() }; $('#hn').oninput = live; $('#cvc').oninput = e => e.target.value = dg(e.target.value);
+      const SC = [['Visa', '4242 4242 4242 4242', '123'], ['Mastercard', '5555 5555 5555 4444', '123'], ['Amex', '3782 822463 10005', '1234']];
+      $('#sc').innerHTML = SC.map((c, i) => `<button type="button" data-a="sc" data-x="${i}">${c[0]} ${c[1]}</button>`).join('');
+      $('#cf').onsubmit = e => {
+        e.preventDefault();
+        const n = dg($('#num').value), [m, y] = $('#exp').value.split('/').map(Number), d = new Date(), c = dg($('#cvc').value), ok = m >= 1 && m <= 12 && y && (2000 + y > d.getFullYear() || (2000 + y === d.getFullYear() && m >= d.getMonth() + 1));
+        const er = !lu(n) ? ['num', 'cn'] : !$('#hn').value.trim() ? ['hn', 'ch'] : !ok ? ['exp', 'ex'] : c.length < 3 ? ['cvc', 'CVV'] : null;
+        if (er) { toast('⚠ ' + t('bad') + ': ' + t(er[1])); $('#' + er[0]).focus(); return }
+        const b = $('#gb'); b.disabled = true; b.textContent = '…';
+        setTimeout(() => { $('#pf').hidden = true; $('#ps').hidden = false; $('#on').textContent = t('ord') + ' UY-' + Date.now().toString(36).toUpperCase() + ' · ' + fm(total()); cart = []; render(); b.disabled = false }, 1600)
+      };
+      const shut = () => { $$('.md').forEach(m => m.classList.remove('open')); $('#dr').classList.remove('open') };
+      const add = it => { const f = cart.find(c => c.id === it.id); f ? f.q++ : cart.push({ ...it, q: 1 }); render(); toast('✓ ' + t('cart')) };
+      const setTheme = m => { document.documentElement.dataset.theme = m; $('#th').textContent = m === 'dark' ? '☀️' : '🌙'; ls.s('th', m) };
+      document.addEventListener('click', e => {
+        const b = e.target.closest('[data-a]'); if (!b) { if (e.target.classList.contains('md')) shut(); return }
+        const a = b.dataset.a, x = +b.dataset.x, v = b.dataset.v;
+        if (a === 'lang') { lg = b.dataset.l; ls.s('lg', lg); render() }
+        else if (a === 'theme') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+        else if (a === 'menu') $('#nv').classList.toggle('open');
+        else if (a === 'cart') $('#dr').classList.add('open');
+        else if (a === 'close') shut();
+        else if (a === 'am') { amt = +v; $('#ca').value = v; render() }
+        else if (a === 'fq') { mon = v === 'mon'; render() }
+        else if (a === 'don') { const n = Math.max(1, Math.round(+$('#ca').value || 0)); add({ id: 'd' + n + (mon ? 'm' : 'o'), k: 'd', p: n, m: mon ? 'mon' : 'once' }); $('#dr').classList.add('open') }
+        else if (a === 'buy') { const p = P.find(p => p[0] === b.dataset.id); add({ id: p[0], k: 'p', p: p[2] }) }
+        else if (a === 'inc') { cart[x].q++; render() }
+        else if (a === 'dec') { if (--cart[x].q < 1) cart.splice(x, 1); render() }
+        else if (a === 'pay') { $('#dr').classList.remove('open'); $('#cf').reset(); live(); $('#pf').hidden = false; $('#ps').hidden = true; $('#pm').classList.add('open'); render() }
+        else if (a === 'sc') { const c = SC[x]; $('#num').value = c[1]; $('#hn').value = 'TEST USER'; $('#exp').value = '12/29'; $('#cvc').value = c[2]; live() }
+        else if (a === 'ft') { ft = v; render() }
+        else if (a === 'rep') toast('📄 PDF…');
+        else if (a === 'search') { $('#sm').classList.add('open'); $('#sq').value = ''; $('#sr').innerHTML = ''; $('#sq').focus() }
+        else if (a === 'go') { shut(); document.getElementById(b.dataset.id).scrollIntoView() }
+      });
+      $('#sq').oninput = e => { const q = e.target.value.toLowerCase().trim(); $('#sr').innerHTML = q ? $$('h2,h3').filter(h => h.textContent.toLowerCase().includes(q)).slice(0, 8).map((h, i) => { h.id = h.id || 'h' + i; return `<button data-a="go" data-id="${h.id}">${h.textContent}</button>` }).join('') : '' };
+      $('#ca').oninput = e => { amt = +e.target.value; $$('#am button').forEach(b => b.classList.toggle('on', +b.dataset.v === amt)) };
+      $('#fm').onsubmit = e => { e.preventDefault(); toast('✓ ' + t('sent')); e.target.reset() }; $('#nl').onsubmit = $('#fm').onsubmit;
+      $('#nv').onclick = e => { if (e.target.tagName === 'A') $('#nv').classList.remove('open') };
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') shut() });
+      addEventListener('scroll', () => { const h = document.documentElement; $('#bar').style.setProperty('--p', (scrollY / (h.scrollHeight - innerHeight) * 100 || 0) + '%') }, { passive: true });
+      const io = new IntersectionObserver((es, o) => es.forEach(en => { if (!en.isIntersecting) return; o.unobserve(en.target); const el = en.target, n = +el.dataset.n; let i = 0; const s = () => { i += n / 50; el.textContent = Math.min(n, Math.round(i)) + '+'; if (i < n) requestAnimationFrame(s) }; s() }), { threshold: .6 });
+      $$('.num').forEach(n => io.observe(n));
+      setTheme(ls.g('th') === 'light' ? 'light' : 'dark'); render();
+    })();
+  </script>
+
+  <div class="u-fab"><button class="ic" id="u2-my" data-bs-toggle="offcanvas" data-bs-target="#u2-oc"
+      aria-label="My registrations">🎟️<span class="badge" id="u2-nb" hidden></span></button>
+    <button class="ic" id="u-sh" aria-label="Share">↗</button><button class="ic" id="u-up" aria-label="Top">↑</button>
+  </div>
+  <div class="u-ck" id="u-ck" hidden role="dialog" aria-live="polite">
+    <p data-u="ck"></p>
+    <div class="row" style="margin:0"><button class="btn o" id="u-ckn" data-u="ck2"></button><button class="btn"
+        id="u-cky" data-u="ck1"></button></div>
+  </div>
+
+  <script>
+    (() => {
+      const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      const D = `tr1|Rəsmi qeydiyyatdan keçmiş QHT|Officially registered NGO|Официально зарегистрированная НКО
+tr2|30 illik təcrübə|30 years of experience|30 лет опыта
+tr3|Şəffaf aylıq hesabatlar|Transparent monthly reports|Прозрачные отчёты
+tr4|Təhlükəsiz ödəniş|Secure payment|Безопасная оплата
+g_t|Dekabr kampaniyası: qışda hər uşağa isti ev|December drive: a warm home for every child|Декабрьская кампания: тёплый дом каждому ребёнку
+g_r|toplanıb|raised|собрано
+g_o|hədəf|goal|цель
+g_d|gün qalıb|days left|дней осталось
+g_p|ianəçi|donors|доноров
+g_l|Canlı ianələr (demo)|Live donations (demo)|Живые пожертвования (демо)
+g_n|indi|just now|только что
+c_t|İanənizin təsiri|See your impact|Ваш вклад в цифрах
+c_s|Məbləği seçin və nəyə çevrildiyini görün.|Pick an amount and see what it becomes.|Выберите сумму и узнайте, во что она превратится.
+c_m|isti yemək|hot meals|горячих обедов
+c_k|məktəb dəsti|school kits|школьных наборов
+c_h|psixoloq seansı|therapy sessions|сеансов психолога
+c_y|Aylıq verilsə, il ərzində|Given monthly, over a year|При ежемесячном взносе за год
+c_b|Bu məbləği ianə et|Donate this amount|Пожертвовать эту сумму
+b_t|Hədiyyə dəstləri|Gift sets|Подарочные наборы
+b_s|Hazır dəstlər: bir kliklə səbətə əlavə olunur.|Ready-made sets, added to your cart in one click.|Готовые наборы: в корзину одним кликом.
+b1|Məktəbli dəsti|Student set|Набор школьника
+b2|Sevgi dəsti|Love set|Набор «Любовь»
+b3|Dost dəsti|Friend set|Набор «Друг»
+b_a|Dəsti əlavə et|Add set|Добавить набор
+g1|Əl işi bilərzik|Handmade bracelet|Браслет ручной работы
+g2|Rəsm dəftəri|Sketchbook|Альбом для рисования
+g3|Ümid ayıcığı|Ümid teddy|Мишка Ümid
+g4|Suvenir maqnit|Souvenir magnet|Сувенирный магнит
+g5|Xeyriyyə çantası|Charity tote|Сумка
+g6|“Mən Ümid Yeri Dostuyam” kartı|“Friend of Ümid Yeri” card|Карта «Друг Ümid Yeri»
+h_t|30 illik yol|30 years of care|30 лет заботы
+y1|İlk sığınacaq açıldı və ilk 20 uşaq ailə qayğısı tapdı.|The first shelter opened and 20 children found care.|Открыт первый приют, 20 детей обрели заботу.
+y2|Təhsil və psixoloji dəstək proqramları başladı.|Education and counselling programmes began.|Запущены программы образования и поддержки.
+y3|Gündüz qayğı və yaradıcılıq mərkəzləri fəaliyyətə başladı.|Day-care and creativity centres opened.|Открыты центры дневного ухода и творчества.
+y4|Müstəqil həyata hazırlıq proqramı və Ümid Məzunları yarandı.|The independent-living programme and Ümid Alumni were born.|Появились программа самостоятельной жизни и «Выпускники Ümid».
+y5|3000-dən çox uşağa dəstək və yeni rəqəmsal layihə.|Over 3000 children supported and a new digital project.|Более 3000 детей и новый цифровой проект.
+e_t|Tədbirlər və könüllülük|Events & volunteering|События и волонтёрство
+e_s|Yerinizi ayırın: qeydiyyat bir kliklə.|Reserve your spot in one click.|Забронируйте место одним кликом.
+ev1|Yeni il bayramı: uşaqlarla bir gün|New Year party with the children|Новогодний праздник с детьми
+ev2|Rəsm və yaradıcılıq emalatxanası|Art and creativity workshop|Мастерская рисования и творчества
+ev3|Xeyriyyə futbol turniri|Charity football tournament|Благотворительный турнир по футболу
+e_r|Qeydiyyatdan keç|Register|Записаться
+e_ok|Qeydiyyatdasınız ✓|You are registered ✓|Вы записаны ✓
+e_l|yer qalıb|seats left|мест осталось
+e_c|Qeydiyyat ləğv edildi|Registration cancelled|Запись отменена
+e_d|Qeydiyyat qəbul edildi|Registration confirmed|Запись подтверждена
+v_t|Onlar nə deyir|What people say|Что говорят о нас
+v1|Burada oğlum ilk dəfə təhlükəsiz hiss etdi. Bu komandaya minnətdaram.|Here my son felt safe for the first time. I am grateful to this team.|Здесь мой сын впервые почувствовал себя в безопасности. Благодарна команде.
+v1a|Ana, nümunə rəy|Mother, sample review|Мама, пример отзыва
+v2|Hər ay hesabatı görürəm, pulumun hara getdiyini bilirəm. Etibar budur.|I see the report every month and know where my money goes. That is trust.|Каждый месяц вижу отчёт и знаю, куда идут деньги. Это доверие.
+v2a|Daimi ianəçi, nümunə rəy|Monthly donor, sample review|Постоянный донор, пример отзыва
+v3|Könüllü kimi gəldim, indi hər həftə uşaqlarla rəsm çəkirik.|I came as a volunteer and now we paint with the kids every week.|Пришёл волонтёром, теперь каждую неделю рисуем с детьми.
+v3a|Könüllü, nümunə rəy|Volunteer, sample review|Волонтёр, пример отзыва
+q_t|Tez-tez verilən suallar|FAQ|Частые вопросы
+q1|İanəm necə istifadə olunur?|How is my donation used?|Как используется моё пожертвование?
+a1|İanələr yemək, təhsil, psixoloji dəstək və təhlükəsiz yaşayış üçün xərclənir. Hər ay hesabat dərc olunur.|Donations fund food, education, counselling and safe housing. A report is published monthly.|Средства идут на питание, образование, поддержку и безопасное жильё. Отчёт публикуется ежемесячно.
+q2|Aylıq ianəni necə dayandırım?|How do I stop a monthly donation?|Как отменить ежемесячное пожертвование?
+a2|info@umidyeri.az ünvanına yazın, ianə növbəti ödənişdən əvvəl dayandırılacaq.|Email info@umidyeri.az and it will be stopped before the next payment.|Напишите на info@umidyeri.az, и платёж будет остановлен до следующего списания.
+q3|Könüllü necə ola bilərəm?|How can I volunteer?|Как стать волонтёром?
+a3|Əlaqə bölməsində “Könüllü ol” seçin, formu doldurun, komandamız sizinlə əlaqə saxlayacaq.|Choose “Volunteer” in the contact section and our team will get back to you.|В разделе «Контакты» выберите «Волонтёр», и мы свяжемся с вами.
+q4|Mağazadakı gəlir hara gedir?|Where do shop proceeds go?|Куда идёт выручка магазина?
+a4|Bütün gəlir birbaşa uşaqların təhsil və inkişaf proqramlarına yönəldilir.|All proceeds go directly to children’s education and development programmes.|Вся выручка направляется на программы образования и развития детей.
+q5|Ödəniş təhlükəsizdir?|Is payment secure?|Платёж безопасен?
+a5|Saytda kart yoxlaması aparılır, lakin hazırkı rejim demodur. Real ödəniş üçün sertifikatlı ödəniş şlüzü qoşulmalıdır.|Cards are validated on the site, but the current mode is a demo. A certified payment gateway must be connected for real payments.|Карты проверяются на сайте, но сейчас демо-режим. Для реальных платежей нужен сертифицированный платёжный шлюз.
+ck|Saytı yaxşılaşdırmaq üçün brauzer yaddaşından istifadə edirik.|We use browser storage to improve the site.|Мы используем память браузера, чтобы улучшить сайт.
+ck1|Qəbul et|Accept|Принять
+ck2|Rədd et|Decline|Отклонить
+sh_ok|Link kopyalandı|Link copied|Ссылка скопирована
+nm|Aygün,Rəşad,Nigar,Elvin,Səbinə,Kamran,Leyla,Tural,Aysel,Orxan|Aygun,Rashad,Nigar,Elvin,Sabina,Kamran,Leyla,Tural,Aysel,Orkhan|Айгюн,Рашад,Нигяр,Эльвин,Сабина,Камран,Лейла,Тураль,Айсель,Орхан`;
+      const U = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); U.az[k] = a; U.en[k] = e; U.ru[k] = r });
+      let L = ls.g('lg'); if (!U[L]) L = 'az';
+      const t = k => U[L][k] || k, fm = n => n.toFixed(2) + ' ₼';
+      const loc = () => L === 'az' ? 'az-AZ' : L === 'ru' ? 'ru-RU' : 'en-US', num = n => Math.round(n).toLocaleString(loc());
+      const toast = m => { const e = $('#ts'); if (!e) return; e.textContent = m; e.classList.add('on'); clearTimeout(toast.i); toast.i = setTimeout(() => e.classList.remove('on'), 2800) };
+      const price = { g1: 15, g2: 9, g3: 24, g4: 5, g5: 18, g6: 20 };
+      const BUN = [['b1', '📚', ['g2', 'g1']], ['b2', '💝', ['g3', 'g6']], ['b3', '🎁', ['g5', 'g4', 'g1']]];
+      const EV = [['ev1', '2026-12-20', '🎄', 40, 28], ['ev2', '2027-01-15', '🎨', 25, 11], ['ev3', '2027-02-07', '⚽', 60, 35]];
+      const YR = [1996, 2004, 2012, 2019, 2026];
+      const VO = ['v1', 'v2', 'v3'];
+      const FQ = [1, 2, 3, 4, 5];
+      let goal = { raised: 38420, target: 50000, donors: 1264, end: new Date(2026, 11, 31, 23, 59, 59) };
+      let reg = []; try { reg = JSON.parse(ls.g('u_ev') || '[]') } catch (e) { }
+      let vi = 0, vt = null, feed = [], seen = false;
+      function renderGoal() {
+        const pc = Math.min(100, goal.raised / goal.target * 100), days = Math.max(0, Math.ceil((goal.end - new Date()) / 864e5));
+        $('#u-gb').style.width = seen ? pc + '%' : '0'; $('.u-bar').setAttribute('aria-valuenow', Math.round(pc));
+        $('#u-gs').innerHTML = `<div><b>${num(goal.raised)} ₼</b><small>${t('g_r')}</small></div><div><b>${num(goal.target)} ₼</b><small>${t('g_o')}</small></div><div><b>${days}</b><small>${t('g_d')}</small></div><div><b>${num(goal.donors)}</b><small>${t('g_p')}</small></div>`;
+      }
+      function renderFeed() {
+        $('#u-fd').innerHTML = feed.map(f => `<li><span>❤️ ${f.n}</span><span><b>${f.a} ₼</b> <small>${f.s < 8 ? t('g_n') : Math.round(f.s / 60) + ' min'}</small></span></li>`).join('');
+      }
+      function pushDonor(first) {
+        const names = t('nm').split(','), amts = [5, 10, 15, 20, 25, 50, 100];
+        const a = amts[Math.floor(Math.random() * amts.length)];
+        feed.unshift({ n: names[Math.floor(Math.random() * names.length)], a, s: first ? (feed.length + 1) * 180 : 0 }); feed = feed.slice(0, 4);
+        goal.raised += a; goal.donors++; renderFeed(); renderGoal();
+      }
+      function renderCalc() {
+        const a = +$('#u-rg').value;
+        $('#u-rv').textContent = num(a) + ' ₼';
+        $('#u-co').innerHTML = [[Math.floor(a / 2), 'c_m', '🍲'], [Math.floor(a / 12), 'c_k', '🎒'], [Math.floor(a / 30), 'c_h', '💬']].map(([n, k, e]) => `<div><b>${e} ${num(n)}</b>${t(k)}</div>`).join('');
+        $('#u-cy').textContent = `${t('c_y')}: ${num(a * 12)} ₼ → ${num(a * 12 / 2)} ${t('c_m')}`;
+      }
+      function renderBundles() {
+        $('#u-bg').innerHTML = BUN.map(([k, e, ids], i) => `<div class="card u-bun"><b class="e">${e}</b><h3>${t(k)}</h3><ul>${ids.map(id => `<li>• ${t(id)}</li>`).join('')}</ul><p class="num" style="font-size:24px">${fm(ids.reduce((s, id) => s + price[id], 0))}</p><button class="btn" data-u-bun="${i}">🛒 ${t('b_a')}</button></div>`).join('');
+      }
+      function renderEvents() {
+        $('#u-eg').innerHTML = EV.map(([k, d, e, cap, tk], i) => {
+          const on = reg.includes(k), left = cap - tk - (on ? 1 : 0), dt = new Date(d + 'T12:00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+          return `<div class="card u-ev"><b class="e">${e}</b><small class="mut">${dt}</small><h3>${t(k)}</h3><p class="mut">${left} ${t('e_l')}</p><button class="btn ${on ? 'o u-done' : ''}" data-u-ev="${k}" ${left <= 0 && !on ? 'disabled' : ''}>${on ? t('e_ok') : t('e_r')}</button></div>`
+        }).join('');
+      }
+      function renderVoice() {
+        const k = VO[vi];
+        $('#u-tm').innerHTML = `<blockquote>“${t(k)}”</blockquote><cite>${t(k + 'a')}</cite><div class="u-dots"><button class="ic" data-u-vp aria-label="‹">‹</button>${VO.map((_, i) => `<button data-u-vd="${i}" class="${i === vi ? 'on' : ''}" aria-label="${i + 1}"></button>`).join('')}<button class="ic" data-u-vn aria-label="›">›</button></div>`;
+      }
+      function startVoice() { clearInterval(vt); vt = setInterval(() => { vi = (vi + 1) % VO.length; renderVoice() }, 7000) }
+      function renderFaq() {
+        $('#u-fq').innerHTML = FQ.map(i => `<details><summary>${t('q' + i)}</summary><p>${t('a' + i)}</p></details>`).join('');
+      }
+      function render() {
+        $$('[data-u]').forEach(e => e.textContent = t(e.dataset.u));
+        $('#u-tr').innerHTML = [['🛡️', 'tr1'], ['🏆', 'tr2'], ['📊', 'tr3'], ['🔒', 'tr4']].map(([e, k]) => `<span>${e} ${t(k)}</span>`).join('');
+        $('#u-tl').innerHTML = YR.map((y, i) => `<div><b>${y}</b><p class="mut">${t('y' + (i + 1))}</p></div>`).join('');
+        renderGoal(); renderFeed(); renderCalc(); renderBundles(); renderEvents(); renderVoice(); renderFaq();
+      }
+      document.addEventListener('click', e => {
+        const c = e.target.closest('[data-a="lang"]');
+        if (c) { L = ls.g('lg'); if (!U[L]) L = 'az'; render(); return }
+        const b = e.target.closest('[data-u-bun]');
+        if (b) { BUN[+b.dataset.uBun][2].forEach(id => { const x = $(`[data-a="buy"][data-id="${id}"]`); if (x) x.click() }); return }
+        const v = e.target.closest('[data-u-ev]');
+        if (v) { const k = v.dataset.uEv, i = reg.indexOf(k); i < 0 ? reg.push(k) : reg.splice(i, 1); ls.s('u_ev', JSON.stringify(reg)); toast('✓ ' + t(i < 0 ? 'e_d' : 'e_c')); renderEvents(); return }
+        const d = e.target.closest('[data-u-vd]');
+        if (d) { vi = +d.dataset.uVd; renderVoice(); startVoice(); return }
+        if (e.target.closest('[data-u-vp]')) { vi = (vi + VO.length - 1) % VO.length; renderVoice(); startVoice(); return }
+        if (e.target.closest('[data-u-vn]')) { vi = (vi + 1) % VO.length; renderVoice(); startVoice() }
+      });
+      $('#u-rg').oninput = renderCalc;
+      $('#u-cb').onclick = () => {
+        const ca = $('#ca'), a = $('#u-rg').value;
+        ca.value = a; ca.dispatchEvent(new Event('input', { bubbles: true }));
+        const x = $('[data-a="don"]'); if (x) x.click();
+      };
+      $('#u-fq').addEventListener('toggle', e => {
+        if (e.target.open) $$('#u-fq details').forEach(o => { if (o !== e.target) o.open = false });
+      }, true);
+      $('#u-up').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+      $('#u-sh').onclick = async () => {
+        const data = { title: document.title, url: location.href };
+        try { if (navigator.share) { await navigator.share(data); return } } catch (err) { if (err && err.name === 'AbortError') return }
+        try { await navigator.clipboard.writeText(location.href); toast('✓ ' + t('sh_ok')) } catch (err) { toast(location.href) }
+      };
+      addEventListener('scroll', () => $('#u-up').classList.toggle('on', scrollY > 600), { passive: true });
+      const ck = $('#u-ck'), closeCk = v => { ls.s('u_ck', v); ck.hidden = true; document.body.classList.remove('u-ckon') };
+      if (!ls.g('u_ck')) { ck.hidden = false; document.body.classList.add('u-ckon') }
+      $('#u-cky').onclick = () => closeCk('yes'); $('#u-ckn').onclick = () => closeCk('no');
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { seen = true; renderGoal(); io.disconnect() } }), { threshold: .3 });
+      io.observe($('#u-impact'));
+      render(); pushDonor(true); pushDonor(true); pushDonor(true); startVoice();
+      setInterval(() => { if (!document.hidden) pushDonor(false) }, 6000);
+    })();
+  </script>
+
+  <div class="modal fade" id="u-vm" tabindex="-1" aria-hidden="true" aria-labelledby="u-vmt">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title" id="u-vmt" data-u2="vol_t"></div><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="u-vf" novalidate>
+          <div class="modal-body">
+            <p class="mut" data-u2="vol_s" style="margin-bottom:16px"></p>
+            <div id="u-vok" class="alert alert-success" role="status" hidden data-u2="f_ok"></div>
+            <label class="form-label" for="u-vn" data-u2="f_nm"></label>
+            <input class="form-control" id="u-vn" name="name" autocomplete="name" required minlength="3">
+            <div class="invalid-feedback" data-u2="f_in"></div>
+            <label class="form-label" for="u-ve" data-u2="f_em"></label>
+            <input class="form-control" id="u-ve" name="email" type="email" autocomplete="email" required>
+            <div class="invalid-feedback" data-u2="f_in"></div>
+            <label class="form-label" for="u-vp" data-u2="f_ph"></label>
+            <input class="form-control" id="u-vp" name="tel" type="tel" autocomplete="tel" required
+              pattern="[0-9+() \-]{7,}">
+            <div class="invalid-feedback" data-u2="f_in"></div>
+            <label class="form-label" for="u-va" data-u2="f_ar"></label>
+            <select class="form-select" id="u-va" required>
+              <option value="" data-u2="f_ar" disabled selected></option>
+              <option value="a1" data-u2="f_a1"></option>
+              <option value="a2" data-u2="f_a2"></option>
+              <option value="a3" data-u2="f_a3"></option>
+            </select>
+            <div class="invalid-feedback" data-u2="f_in"></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="u-vg" required><label for="u-vg"
+                data-u2="f_ag"></label></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn o" data-bs-dismiss="modal"
+              data-u2="oc_c"></button><button class="btn" id="u-vs"><span data-u2="f_sd"></span></button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="u2-oc" aria-labelledby="u2-oct">
+    <div class="offcanvas-header">
+      <div class="offcanvas-title" id="u2-oct" data-u2="oc_t"></div><button type="button" class="btn-close"
+        data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-group" id="u2-ol"></ul>
+    </div>
+  </div>
+  <div class="toast-container" id="u2-tc" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      const BS = () => window.bootstrap;
+      const D = `vol_b|Könüllü ol|Become a volunteer|Стать волонтёром
+vol_t|Könüllü müraciəti|Volunteer application|Заявка волонтёра
+vol_s|Formu doldurun, komandamız 2 iş günü ərzində sizinlə əlaqə saxlayacaq.|Fill in the form and our team will contact you within 2 working days.|Заполните форму, и мы свяжемся с вами в течение 2 рабочих дней.
+f_nm|Ad, soyad|Full name|Имя и фамилия
+f_em|E-poçt|Email|Email
+f_ph|Telefon|Phone|Телефон
+f_ar|Hansı sahədə kömək edə bilərsiniz?|Where can you help?|Чем вы можете помочь?
+f_a1|Uşaqlarla iş|Working with children|Работа с детьми
+f_a2|Təhsil və dərslər|Education and lessons|Образование и занятия
+f_a3|Tədbirlərin təşkili|Event organising|Организация мероприятий
+f_ag|Şəxsi məlumatlarımın emalına razıyam|I agree to the processing of my data|Согласен(а) на обработку данных
+f_in|Zəhmət olmasa sahəni düzgün doldurun.|Please fill in this field correctly.|Пожалуйста, заполните поле корректно.
+f_sd|Müraciəti göndər|Send application|Отправить заявку
+f_ok|Müraciətiniz qəbul edildi. Təşəkkür edirik!|Application received. Thank you!|Заявка принята. Спасибо!
+oc_t|Mənim qeydiyyatlarım|My registrations|Мои записи
+oc_n|Hələ qeydiyyat yoxdur.|Nothing yet.|Пока ничего нет.
+oc_v|Könüllü müraciəti göndərilib|Volunteer application sent|Заявка волонтёра отправлена
+oc_c|Bağla|Close|Закрыть
+ev1|Yeni il bayramı|New Year party|Новогодний праздник
+ev2|Rəsm emalatxanası|Art workshop|Мастерская рисования
+ev3|Futbol turniri|Football tournament|Футбольный турнир
+tp_th|İşıq / qaranlıq rejim|Light / dark mode|Светлая / тёмная тема
+tp_se|Axtarış|Search|Поиск
+tp_ca|Səbət|Cart|Корзина
+tp_up|Yuxarı|Back to top|Наверх
+tp_sh|Paylaş|Share|Поделиться
+tp_my|Qeydiyyatlarım|My registrations|Мои записи
+ct|Kart məlumatları brauzerinizin təhlükəsiz kart menecerində saxlanıla bilər.|Card details can be saved by your browser’s secure card manager.|Данные карты можно сохранить в защищённом менеджере карт браузера.`;
+      const U = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); U.az[k] = a; U.en[k] = e; U.ru[k] = r });
+      let L = ls.g('lg'); if (!U[L]) L = 'az';
+      const t = k => U[L][k] || k;
+      const EV = [['ev1', '20.12.2026', '🎄'], ['ev2', '15.01.2027', '🎨'], ['ev3', '07.02.2027', '⚽']];
+      const LN = { az: 'Azərbaycanca', en: 'English', ru: 'Русский' };
+
+      /* Səhifə açılanda həmişə aydın rejim; düymə basılanda qaranlıq açılır */
+      document.documentElement.dataset.theme = 'light'; ls.s('th', 'light');
+      { const b = $('#th'); if (b) b.textContent = '🌙' }
+
+      function bsToast(msg) {
+        if (!BS()) return;
+        const el = document.createElement('div');
+        el.className = 'toast'; el.setAttribute('role', 'status');
+        el.innerHTML = `<div class="toast-body"><span>✓ ${msg}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
+        $('#u2-tc').appendChild(el);
+        el.addEventListener('hidden.bs.toast', () => el.remove());
+        new (BS().Toast)(el, { delay: 3500 }).show();
+      }
+      function regs() { let r = []; try { r = JSON.parse(ls.g('u_ev') || '[]') } catch (e) { } return r }
+      function renderOc() {
+        const items = regs().map(k => { const e = EV.find(x => x[0] === k); return e ? `<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>${e[2]} ${t(k)}</span><small class="mut">${e[1]}</small></li>` : '' });
+        if (ls.g('u_vol')) items.push(`<li class="list-group-item">🤝 ${t('oc_v')}</li>`);
+        $('#u2-ol').innerHTML = items.join('') || `<li class="list-group-item mut">${t('oc_n')}</li>`;
+      }
+      function badge() {
+        const n = regs().length + (ls.g('u_vol') ? 1 : 0), b = $('#u2-nb');
+        b.textContent = n; b.hidden = !n; renderOc();
+      }
+      function tips() {
+        [['#th', 'tp_th'], ['[data-a="search"]', 'tp_se'], ['[data-a="cart"]', 'tp_ca'], ['#u-up', 'tp_up'], ['#u-sh', 'tp_sh'], ['#u2-my', 'tp_my']].forEach(([q, k]) => {
+          const e = $(q); if (!e) return;
+          e.setAttribute('data-u2-tip', ''); e.setAttribute('data-bs-title', t(k));
+          const i = BS() && BS().Tooltip.getInstance(e); if (i) i.dispose();
+        });
+        $$('.lang button').forEach(b => {
+          b.setAttribute('data-u2-tip', ''); b.setAttribute('data-bs-title', LN[b.dataset.l]); b.setAttribute('aria-label', LN[b.dataset.l]);
+          const i = BS() && BS().Tooltip.getInstance(b); if (i) i.dispose();
+        });
+      }
+      function render2() {
+        $$('[data-u2]').forEach(e => e.textContent = t(e.dataset.u2));
+        if (!$('#u2-ct')) {
+          const p = document.createElement('p'); p.id = 'u2-ct'; p.className = 'mut'; p.style.cssText = 'font-size:12px;margin:0 0 12px';
+          const a = $('#sc'); if (a) a.insertAdjacentElement('afterend', p);
+        }
+        const c = $('#u2-ct'); if (c) c.textContent = '🔒 ' + t('ct');
+        tips(); renderOc();
+      }
+      document.addEventListener('click', e => {
+        const lb = e.target.closest('.lang button');
+        if (lb) {
+          L = ls.g('lg'); if (!U[L]) L = 'az';
+          lb.classList.remove('u-flash'); void lb.offsetWidth; lb.classList.add('u-flash');
+          setTimeout(() => lb.classList.remove('u-flash'), 750);
+          render2();
+        }
+        if (e.target.closest('[data-u-ev]')) setTimeout(badge, 0);
+      });
+      $('#u-vf').addEventListener('submit', e => {
+        e.preventDefault();
+        const f = e.target; f.classList.add('was-validated');
+        if (!f.checkValidity()) return;
+        const b = $('#u-vs'); b.disabled = true;
+        b.insertAdjacentHTML('afterbegin', '<span class="spinner-border me-2" aria-hidden="true"></span>');
+        setTimeout(() => {
+          ls.s('u_vol', JSON.stringify({ n: $('#u-vn').value.trim(), a: $('#u-va').value, d: Date.now() }));
+          b.disabled = false; const sp = b.querySelector('.spinner-border'); if (sp) sp.remove();
+          $('#u-vok').hidden = false; f.reset(); f.classList.remove('was-validated');
+          badge(); bsToast(t('f_ok'));
+          setTimeout(() => { const m = BS() && BS().Modal.getInstance($('#u-vm')); if (m) m.hide(); $('#u-vok').hidden = true }, 1400);
+        }, 900);
+      });
+      if (BS()) {
+        new (BS().ScrollSpy)(document.body, { target: '#nv', rootMargin: '0px 0px -55%', threshold: [0, 1] });
+        if (matchMedia('(hover:hover)').matches) new (BS().Tooltip)(document.body, { selector: '[data-u2-tip]', trigger: 'hover focus', delay: { show: 350, hide: 40 } });
+      }
+      render2(); badge();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      const BS = () => window.bootstrap;
+      const D = `st_t|Ümid hekayələri|Stories of hope|Истории надежды
+s1|Təhlükəsiz ev: hər uşaq isti yataqda yatır.|A safe home: every child sleeps warm.|Безопасный дом: каждый ребёнок спит в тепле.
+s2|Təhsil: yeni dəftər, yeni xəyal.|Education: a new notebook, a new dream.|Образование: новая тетрадь, новая мечта.
+s3|Yaradıcılıq: rəngli rəsmlər, parlaq gələcək.|Creativity: bright drawings, a brighter future.|Творчество: яркие рисунки, яркое будущее.
+s4|Komanda ruhu: futbol meydançasında dostluq.|Team spirit: friendship on the football pitch.|Командный дух: дружба на футбольном поле.
+mq|Təhlükəsizlik,Təhsil,Sevgi,Ümid,Dostluq,Gələcək|Safety,Education,Love,Hope,Friendship,Future|Безопасность,Образование,Любовь,Надежда,Дружба,Будущее
+r_t|Əlaqə və ünvan|Contact & location|Контакты и адрес
+r_s|Zəng edin, yazın və ya ofisimizə gəlin: sizi gözləyirik.|Call, write or visit our office. We are waiting for you.|Позвоните, напишите или приходите в офис. Мы ждём вас.
+r_ph|Telefon|Phone|Телефон
+r_em|E-poçt|Email|Email
+r_wa|WhatsApp ilə yaz|Message on WhatsApp|Написать в WhatsApp
+r_cp|Kopyala|Copy|Копировать
+r_cd|Kopyalandı|Copied|Скопировано
+r_op|İndi açıqdır|Open now|Сейчас открыто
+r_cl|İndi bağlıdır|Closed now|Сейчас закрыто
+r_hr|İş saatları: bazar ertəsi–cümə, 09:00–18:00 (Bakı vaxtı)|Hours: Mon–Fri, 09:00–18:00 (Baku time)|Часы работы: пн–пт, 09:00–18:00 (время Баку)
+tm|Bakı vaxtı|Baku time|Время в Баку
+r_mp|Xəritədə aç|Open in Maps|Открыть на карте
+r_dr|Yol göstər|Get directions|Построить маршрут
+r_qm|Tez mesaj|Quick message|Быстрое сообщение
+r_qp|Mesajınızı yazın…|Write your message…|Напишите сообщение…
+r_qe|E-poçtla göndər|Send by email|Отправить по email
+d1|Könüllülük sualları|Volunteering questions|Вопросы о волонтёрстве
+d1t|info@umidyeri.az ünvanına yazın, mövzuya “Könüllü” əlavə edin.|Write to info@umidyeri.az with “Volunteer” in the subject.|Напишите на info@umidyeri.az, в теме укажите «Волонтёр».
+d2|Tərəfdaşlıq və sponsorluq|Partnerships and sponsorship|Партнёрство и спонсорство
+d2t|Təklifinizi info@umidyeri.az ünvanına göndərin, komanda cavab verəcək.|Send your proposal to info@umidyeri.az and the team will reply.|Отправьте предложение на info@umidyeri.az, команда ответит.
+d3|Media və müsahibə|Media and interviews|Медиа и интервью
+d3t|Jurnalist sorğuları info@umidyeri.az ünvanına qəbul olunur.|Press requests are accepted at info@umidyeri.az.|Запросы прессы принимаются на info@umidyeri.az.
+sk|Əsas məzmuna keç|Skip to content|Перейти к содержимому
+pp1|Slaydı dayandır|Pause slideshow|Остановить слайды
+pp2|Slaydı davam etdir|Play slideshow|Продолжить слайды`;
+      const U = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); U.az[k] = a; U.en[k] = e; U.ru[k] = r });
+      let L = ls.g('lg'); if (!U[L]) L = 'az';
+      const t = k => U[L][k] || k;
+      const loc = () => L === 'az' ? 'az-AZ' : L === 'ru' ? 'ru-RU' : 'en-GB';
+      const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+      /* Bakı vaxtı ilə: ofis indi açıqdır? (B.e–Cümə 09:00–18:00) */
+      function openNow() {
+        const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Baku', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+        const g = k => p.find(x => x.type === k).value, m = (+g('hour') % 24) * 60 + +g('minute');
+        return !['Sat', 'Sun'].includes(g('weekday')) && m >= 540 && m < 1080;
+      }
+      function renderReach() {
+        const o = openNow(), b = $('#u3-bd');
+        b.textContent = t(o ? 'r_op' : 'r_cl'); b.className = 'badge ' + (o ? 'u-open' : 'u-closed');
+        $('#u3-clk').textContent = t('tm') + ': ' + new Intl.DateTimeFormat(loc(), { timeZone: 'Asia/Baku', hour: '2-digit', minute: '2-digit' }).format(new Date());
+      }
+      function msgLinks() {
+        const m = encodeURIComponent($('#u3-qm').value.trim());
+        $('#u3-qw').href = 'https://wa.me/994120000000' + (m ? '?text=' + m : '');
+        $('#u3-qe').href = 'mailto:info@umidyeri.az?subject=' + encodeURIComponent('Ümid Yeri') + (m ? '&body=' + m : '');
+      }
+      function render3() {
+        $$('[data-u3]').forEach(e => e.textContent = t(e.dataset.u3));
+        $$('[data-u3p]').forEach(e => e.placeholder = t(e.dataset.u3p));
+        const w = t('mq').split(',');
+        $('#u3-mq').innerHTML = [0, 1].map(() => w.map(x => `<span>✦ ${x}</span>`).join('')).join('');
+        renderReach(); msgLinks(); ppLabel();
+      }
+      document.addEventListener('click', e => {
+        if (e.target.closest('.lang button')) { L = ls.g('lg'); if (!U[L]) L = 'az'; render3() }
+        const c = e.target.closest('[data-u3-cp]');
+        if (c && navigator.clipboard) {
+          navigator.clipboard.writeText(c.dataset.u3Cp).then(() => {
+            c.textContent = '✓ ' + t('r_cd'); setTimeout(() => { c.textContent = t('r_cp') }, 1600);
+          }).catch(() => { });
+        }
+      });
+      $('#u3-qm').addEventListener('input', msgLinks);
+      $('#u3-if').addEventListener('load', () => { const s = $('#u3-sp'); if (s) s.remove() });
+
+      /* Kartların görünəndə yumşaq açılması */
+      const rv = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target; rv.unobserve(el); el.classList.add('in');
+        setTimeout(() => { el.classList.remove('u-rv', 'in'); el.style.transitionDelay = '' }, 900);
+      }), { threshold: .12 });
+      if (!calm) $$('main .card').forEach((el, i) => { el.classList.add('u-rv'); el.style.transitionDelay = (i % 4) * 80 + 'ms'; rv.observe(el) });
+
+      /* Uğurlu ödənişdən sonra konfeti */
+      function confetti() {
+        if (calm) return;
+        const box = document.createElement('div'); box.className = 'u-cf';
+        for (let i = 0; i < 36; i++) {
+          const sp = document.createElement('span');
+          sp.textContent = ['❤️', '🎉', '✨', '🧡'][i % 4];
+          sp.style.cssText = `left:${Math.random() * 100}%;animation-delay:${(Math.random() * .7).toFixed(2)}s;font-size:${16 + Math.random() * 16}px`;
+          box.appendChild(sp);
+        }
+        document.body.appendChild(box); setTimeout(() => box.remove(), 3800);
+      }
+      const ps = $('#ps');
+      if (ps) new MutationObserver(() => { if (!ps.hidden) confetti() }).observe(ps, { attributes: true, attributeFilter: ['hidden'] });
+
+      if (BS() && calm) { const c = $('#u3-car'); if (c) BS().Carousel.getOrCreateInstance(c).pause() }
+      /* Slayd dayandır / davam et düyməsi */
+      const pp = $('#u3-pp'); let paused = calm;
+      function ppLabel() { pp.textContent = paused ? '▶' : '⏸'; pp.setAttribute('aria-label', t(paused ? 'pp2' : 'pp1')) }
+      pp.addEventListener('click', () => {
+        const c = BS() && BS().Carousel.getOrCreateInstance($('#u3-car'));
+        if (!c) return;
+        paused = !paused; paused ? c.pause() : c.cycle(); ppLabel();
+      });
+      render3(); setInterval(renderReach, 30000);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      const BS = () => window.bootstrap;
+      const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const D = `c1h|Bir ianə, bir uşağa isti ev|One donation, one child’s warm home|Одно пожертвование — тёплый дом ребёнку
+c1p|Dekabr kampaniyasında iştirak edin: hər manatın hara getdiyini görəcəksiniz.|Join the December drive and see where every manat goes.|Присоединяйтесь к декабрьской кампании и увидите, куда идёт каждый манат.
+c1b|İndi ianə et|Donate now|Пожертвовать
+c2h|Hər alış bir uşağa dəstəkdir|Every purchase supports a child|Каждая покупка помогает ребёнку
+c2p|Uşaqların əl işləri və hədiyyə dəstləri sizi gözləyir.|Handmade goods and gift sets are waiting for you.|Поделки детей и подарочные наборы ждут вас.
+c2b|Mağazaya keç|Visit the shop|В магазин
+c3h|Könüllü ol, fərq yarat|Volunteer and make a difference|Станьте волонтёром и меняйте жизни
+c3p|Bir saat vaxtınız bir uşağın bütün həftəsini dəyişə bilər.|One hour of your time can change a child’s whole week.|Один час вашего времени может изменить всю неделю ребёнка.
+c3b|Müraciət et|Apply now|Подать заявку
+c4h|Bizi ziyarət edin|Come and visit us|Приходите в гости
+c4p|Əlaqə, xəritə və iş saatları bir yerdə.|Contact details, map and hours in one place.|Контакты, карта и часы работы в одном месте.
+c4b|Əlaqə və xəritə|Contact & map|Контакты и карта
+pp1|Slaydı dayandır|Pause slideshow|Остановить слайды
+pp2|Slaydı davam etdir|Play slideshow|Продолжить слайды
+on|Bağlantı bərpa olundu|Back online|Соединение восстановлено
+off|İnternet bağlantısı yoxdur|You are offline|Нет подключения к интернету`;
+      const U = { az: {}, en: {}, ru: {} }; D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); U.az[k] = a; U.en[k] = e; U.ru[k] = r });
+      let L = ls.g('lg'); if (!U[L]) L = 'az';
+      const t = k => U[L][k] || k;
+
+      /* Ana karusel: dayandır / davam et */
+      const pp = $('#u4-pp'); let paused = calm;
+      function ppLabel() { pp.textContent = paused ? '▶' : '⏸'; pp.setAttribute('aria-label', t(paused ? 'pp2' : 'pp1')) }
+      pp.addEventListener('click', () => {
+        const c = BS() && BS().Carousel.getOrCreateInstance($('#u4-car'));
+        if (!c) return;
+        paused = !paused; paused ? c.pause() : c.cycle(); ppLabel();
+      });
+      if (calm && BS()) BS().Carousel.getOrCreateInstance($('#u4-car')).pause();
+      function render4() { $$('[data-u4]').forEach(e => e.textContent = t(e.dataset.u4)); ppLabel() }
+
+      /* Ürək yağışı: ianə və alış düymələrində */
+      function burst(x, y) {
+        if (calm) return;
+        for (let i = 0; i < 8; i++) {
+          const h = document.createElement('span');
+          h.className = 'u-bh'; h.textContent = '❤️';
+          h.style.cssText = `left:${x}px;top:${y}px;--dx:${((Math.random() - .5) * 160).toFixed(0)}px;--dy:${(-60 - Math.random() * 90).toFixed(0)}px`;
+          document.body.appendChild(h); setTimeout(() => h.remove(), 1100);
+        }
+      }
+      document.addEventListener('click', e => {
+        if (e.target.closest('.lang button')) { L = ls.g('lg'); if (!U[L]) L = 'az'; render4() }
+        const th = e.target.closest('#th');
+        if (th) { th.classList.remove('u-spin1'); void th.offsetWidth; th.classList.add('u-spin1') }
+        const b = e.target.closest('[data-a="don"],[data-a="buy"],[data-u-bun]');
+        if (b) { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2) }
+      });
+      /* Düymələrdə dalğa effekti */
+      document.addEventListener('pointerdown', e => {
+        const b = e.target.closest('.btn'); if (!b || calm) return;
+        const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), sp = document.createElement('span');
+        sp.className = 'u-rip';
+        sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+        b.appendChild(sp); setTimeout(() => sp.remove(), 650);
+      });
+      /* Loqo basanda səhifənin ən başına qayıt */
+      const logo = $('.logo');
+      if (logo) logo.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }) });
+      /* Səbət düyməsi: say dəyişəndə yırğalanır */
+      const cc = $('#cc'), cb = $('[data-a="cart"]');
+      if (cc && cb) {
+        let last = cc.textContent;
+        new MutationObserver(() => {
+          if (cc.textContent === last) return;
+          last = cc.textContent; cb.classList.remove('u-wig'); void cb.offsetWidth; cb.classList.add('u-wig');
+        }).observe(cc, { childList: true, characterData: true, subtree: true });
+      }
+      /* Masaüstündə: hero şəkli 3D əyilir, kursor işıq saçır */
+      const art = $('.art'), hero = $('.hero');
+      if (art && !calm && matchMedia('(hover:hover)').matches) {
+        art.style.transition = 'transform .25s ease-out';
+        art.addEventListener('pointermove', e => {
+          const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          art.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+        });
+        art.addEventListener('pointerleave', () => { art.style.transform = '' });
+      }
+      if (hero && !calm) hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+      /* Başlıqların altından xətt çəkilir, siyahı elementləri yandan gəlir */
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target); en.target.classList.add('in');
+      }), { threshold: .15 });
+      if (!calm) {
+        $$('main h2').forEach(h => { h.classList.add('u-hl'); io.observe(h) });
+        $$('#pl li,.u-tl>div,.rep,.u-faq details,.accordion-item').forEach((el, i) => {
+          el.classList.add('u-rv2'); el.style.transitionDelay = (i % 5) * 70 + 'ms'; io.observe(el);
+        });
+      }
+      /* Tab gizlənəndə animasiyalar dayanır (batareya qənaəti) */
+      document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('u-paused', document.hidden));
+      /* İnternet kəsiləndə / qayıdanda xəbərdarlıq */
+      function note(k) {
+        const box = $('#u2-tc'); if (!box || !BS()) return;
+        const el = document.createElement('div');
+        el.className = 'toast'; el.setAttribute('role', 'status');
+        el.innerHTML = `<div class="toast-body"><span>${k === 'on' ? '✓' : '⚠'} ${t(k)}</span><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
+        box.appendChild(el); el.addEventListener('hidden.bs.toast', () => el.remove());
+        new (BS().Toast)(el, { delay: 3500 }).show();
+      }
+      addEventListener('online', () => note('on')); addEventListener('offline', () => note('off'));
+      /* Bootstrap CDN yüklənməyibsə: modal və yan panel üçün ehtiyat açıb-bağlama */
+      if (!BS()) {
+        const bd = document.createElement('div');
+        const shut = () => {
+          $$('.modal.show,.offcanvas.show').forEach(m => { m.classList.remove('show'); m.style.display = '' });
+          bd.remove(); document.body.style.overflow = '';
+        };
+        document.addEventListener('click', e => {
+          const o = e.target.closest('[data-bs-toggle="modal"],[data-bs-toggle="offcanvas"]');
+          if (o) {
+            const m = $(o.dataset.bsTarget); if (!m) return;
+            const isModal = m.classList.contains('modal');
+            bd.className = (isModal ? 'modal-backdrop' : 'offcanvas-backdrop') + ' show';
+            m.style.display = isModal ? 'block' : ''; m.classList.add('show');
+            document.body.append(bd); document.body.style.overflow = 'hidden'; return;
+          }
+          if (e.target.closest('[data-bs-dismiss]') || e.target === bd || e.target.classList.contains('modal')) shut();
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') shut() });
+      }
+      render4();
+    })();
+  </script>
+  <script id="uy-extra5-js">
+    (() => {
+      'use strict';
+      const $ = s => document.querySelector(s);
+      const lang = () => { const l = document.documentElement.lang; return l === 'en' || l === 'ru' ? l : 'az' };
+      const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+      /* Ekranda görünəndə animasiyanı başlat */
+      const io = 'IntersectionObserver' in window
+        ? new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('uy-in'); o.unobserve(en.target) } }), { threshold: .25 })
+        : null;
+      const reveal = el => { if (!el) return; if (io && !calm) io.observe(el); else el.classList.add('uy-in') };
+
+      /* ---- Sosial şəbəkələr: başlıq (AZ/EN/RU) ---- */
+      const SOC = { az: 'Bizi izləyin', en: 'Follow us', ru: 'Мы в соцсетях' };
+      const soc = $('#uy-soc'), st = $('#uy-soc-t');
+      const paintSoc = () => { if (st) st.textContent = SOC[lang()] };
+      paintSoc(); reveal(soc);
+      new MutationObserver(paintSoc).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+      /* ---- Sərbəst rubrikalar: hər düymə öz məzmununu açır ---- */
+      const rb = $('#rb'), pn = $('#uy-rb-panel');
+      if (!rb || !pn) return;
+      const CTA = { az: 'Bizə yazın', en: 'Write to us', ru: 'Напишите нам' };
+      const RB = [
+        { e: '👩‍👧', c: '236,74,103', t: {
+          az: 'Analardan səmimi sözlər: təcrübə, narahatlıq, ümid və uşaq tərbiyəsi barədə fikirlər bu rubrikada toplanır.',
+          en: 'Heartfelt words from mothers: experiences, worries, hopes and thoughts on raising children are gathered here.',
+          ru: 'Искренние слова матерей: опыт, тревоги, надежды и мысли о воспитании детей собраны здесь.' } },
+        { e: '🤝', c: '245,158,11', t: {
+          az: 'Sosial işçilərin gündəlik işindən qeydlər, ailələrə və uşaqlara dair praktik məsləhətlər.',
+          en: 'Notes from social workers’ daily practice and practical advice for families and children.',
+          ru: 'Заметки из ежедневной практики соцработников и практические советы для семей и детей.' } },
+        { e: '🧠', c: '139,92,246', t: {
+          az: 'Psixoloqlardan uşaqların emosional dayanıqlığı, stress və özünəinamın güclənməsi haqqında sadə izahlar.',
+          en: 'Simple explanations from psychologists about children’s emotional resilience, stress and building confidence.',
+          ru: 'Простые объяснения психологов об эмоциональной устойчивости детей, стрессе и уверенности в себе.' } },
+        { e: '📚', c: '16,185,129', t: {
+          az: 'Müəllim və pedaqoqların təhsil, öyrənmə üsulları və uşaqların bacarıqlarının inkişafı barədə fikirləri.',
+          en: 'Teachers’ and educators’ views on learning, study methods and developing children’s skills.',
+          ru: 'Мнения педагогов об обучении, методах учёбы и развитии навыков детей.' } },
+        { e: '🗣️', c: '14,165,233', t: {
+          az: 'Uşaqların öz sözləri, rəsmləri və arzuları: onlar eşidilməlidir, fikirləri vacibdir.',
+          en: 'Children’s own words, drawings and dreams: they deserve to be heard and their opinions matter.',
+          ru: 'Собственные слова, рисунки и мечты детей: их нужно слышать, их мнение важно.' } },
+        { e: '📖', c: '249,115,22', t: {
+          az: 'Çətinliklərdən keçib ayağa qalxanların real hekayələri başqalarına ilham və ümid verir.',
+          en: 'Real stories of people who overcame hardship and stood up again bring inspiration and hope to others.',
+          ru: 'Реальные истории людей, переживших трудности и вставших на ноги, дарят вдохновение и надежду.' } },
+        { e: '✉️', c: '236,72,153', t: {
+          az: 'Cəmiyyətə ünvanlanmış açıq məktublar və çağırışlar: hər kəs uşaqların gələcəyi üçün fikrini bildirə bilər.',
+          en: 'Open letters and appeals to society: everyone can voice an opinion for the sake of children’s future.',
+          ru: 'Открытые письма и обращения к обществу: каждый может высказаться ради будущего детей.' } }
+      ];
+      let cur = 0;
+      const h2 = $('[data-i="ru_t"]'); if (h2) { h2.id = h2.id || 'uy-ru-t'; rb.setAttribute('aria-labelledby', h2.id) }
+      rb.setAttribute('role', 'tablist');
+
+      function show(i, replay) {
+        const bs = [...rb.children]; if (!bs.length) return;
+        cur = Math.max(0, Math.min(i, bs.length - 1));
+        bs.forEach((b, k) => {
+          const on = k === cur;
+          b.style.setProperty('--i', k);
+          b.classList.toggle('on', on);
+          b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', on); b.setAttribute('aria-controls', 'uy-rb-panel');
+          b.tabIndex = on ? 0 : -1;
+        });
+        const d = RB[cur] || RB[0], l = lang();
+        pn.style.setProperty('--ac', d.c);
+        pn.innerHTML = '<div class="uy-rb-e" aria-hidden="true"></div><div class="uy-rb-b"><strong class="uy-rb-h"></strong><p class="uy-rb-t"></p><a class="btn" href="#contact"></a></div>';
+        pn.querySelector('.uy-rb-e').textContent = d.e;
+        pn.querySelector('.uy-rb-h').textContent = bs[cur].textContent;
+        pn.querySelector('.uy-rb-t').textContent = d.t[l];
+        pn.querySelector('.btn').textContent = '✍️ ' + CTA[l];
+        if (replay !== false && !calm) { pn.classList.remove('uy-anim'); void pn.offsetWidth; pn.classList.add('uy-anim') }
+        pn.setAttribute('aria-labelledby', bs[cur].id || (bs[cur].id = 'uy-rb-' + cur));
+      }
+
+      rb.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b || !rb.contains(b)) return;
+        show([...rb.children].indexOf(b));
+      });
+      rb.addEventListener('keydown', e => {
+        const n = rb.children.length; if (!n) return;
+        let k = cur;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k = (cur + 1) % n;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') k = (cur - 1 + n) % n;
+        else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = n - 1; else return;
+        e.preventDefault(); show(k); rb.children[k].focus();
+      });
+      /* Dil dəyişəndə sayt düymələri yenidən qurur — məzmunu da yenilə */
+      new MutationObserver(() => show(cur, false)).observe(rb, { childList: true });
+      show(0, false);
+      reveal(rb);
+    })();
+</script>
+    
+
+<script id="ua-js">
+  (() => {
+    'use strict';
+    /* Bu e-poçtlarla qeydiyyatdan keçən hesab ADMİN olur (öz e-poçtunuzu yazın) */
+    const ADMIN_EMAILS = ['info@umidyeri.az'];
+
+    const $ = s => document.querySelector(s);
+    const KU = 'ua_users', KS = 'ua_session';
+    const ls = {
+      g: k => { try { return localStorage.getItem(k) } catch (e) { return null } },
+      s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } },
+      d: k => { try { localStorage.removeItem(k) } catch (e) { } }
+    };
+    const D = `acc|Hesab|Account|Аккаунт
+li|Daxil ol|Log in|Войти
+su|Qeydiyyat|Sign up|Регистрация
+nm|Ad, soyad|Full name|Имя и фамилия
+em|E-poçt|Email|Email
+pw|Parol (min. 8 simvol)|Password (min. 8 characters)|Пароль (мин. 8 символов)
+pw2|Parolu təkrarla|Repeat password|Повторите пароль
+sh|Göstər / gizlət|Show / hide|Показать / скрыть
+cr|Hesab yarat|Create account|Создать аккаунт
+out|Çıxış|Log out|Выйти
+adm|Admin paneli|Admin panel|Панель администратора
+admin|Admin|Admin|Админ
+user|İstifadəçi|User|Пользователь
+joined|Qoşulub|Joined|Дата регистрации
+st_u|hesab|accounts|аккаунтов
+st_e|tədbir qeydiyyatı|event sign-ups|записей на события
+st_v|könüllü müraciəti|volunteer applications|заявок волонтёров
+rl|Rol|Role|Роль
+dt|Tarix|Date|Дата
+del|Sil|Delete|Удалить
+sure|Əminsiniz?|Sure?|Точно?
+csv|CSV yüklə|Download CSV|Скачать CSV
+back|Geri|Back|Назад
+e_fill|Zəhmət olmasa sahələri düzgün doldurun.|Please fill in the fields correctly.|Пожалуйста, заполните поля корректно.
+e_pw|Parol ən azı 8 simvol olmalıdır.|Password must be at least 8 characters.|Пароль — не менее 8 символов.
+e_m|Parollar eyni deyil.|Passwords do not match.|Пароли не совпадают.
+e_ex|Bu e-poçt artıq qeydiyyatdadır.|This email is already registered.|Этот email уже зарегистрирован.
+e_bad|E-poçt və ya parol səhvdir.|Wrong email or password.|Неверный email или пароль.
+e_sec|Bu funksiya HTTPS (təhlükəsiz ünvan) tələb edir.|This feature needs HTTPS (a secure address).|Для этой функции нужен HTTPS.
+ok_in|Xoş gəldiniz, {n}!|Welcome, {n}!|Добро пожаловать, {n}!
+ok_out|Hesabdan çıxıldı|Logged out|Вы вышли
+ok_del|İstifadəçi silindi|User deleted|Пользователь удалён
+note|Demo: hesablar yalnız bu brauzerdə saxlanılır.|Demo: accounts are stored in this browser only.|Демо: аккаунты хранятся только в этом браузере.`;
+    const T = { az: {}, en: {}, ru: {} };
+    D.split('\n').forEach(l => { const [k, a, e, r] = l.split('|'); T.az[k] = a; T.en[k] = e; T.ru[k] = r });
+    const lang = () => { const l = document.documentElement.lang; return T[l] ? l : 'az' };
+    const t = (k, v) => (T[lang()][k] || k).replace('{n}', v);
+    const loc = () => ({ az: 'az-AZ', ru: 'ru-RU', en: 'en-GB' })[lang()];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toast = m => { const e = $('#ts'); if (!e) return; e.textContent = m; e.classList.add('on'); clearTimeout(toast.i); toast.i = setTimeout(() => e.classList.remove('on'), 2800) };
+
+    /* ---------- Yaddaş ---------- */
+    const users = () => { try { return JSON.parse(ls.g(KU) || '[]') } catch (e) { return [] } };
+    const save = u => ls.s(KU, JSON.stringify(u));
+    const me = () => { const id = ls.g(KS); return users().find(u => u.id === id) || null };
+
+    /* ---------- Parol heşi (PBKDF2 + duz): parol açıq şəkildə saxlanmır ---------- */
+    const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+    const rnd = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = async (pw, salt) => {
+      if (!(window.crypto && crypto.subtle)) throw new Error('sec');
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+      return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 150000 }, key, 256));
+    };
+
+    /* ---------- Görünüşlər ---------- */
+    let view = 'in'; /* in | up | me | admin */
+    const authHTML = () => {
+      const up = view === 'up';
+      return `<div class="ua-h" id="ua-t">${t('acc')}</div>
+      <div class="chips"><button type="button" data-ua-v="in" class="${up ? '' : 'on'}">${t('li')}</button><button type="button" data-ua-v="up" class="${up ? 'on' : ''}">${t('su')}</button></div>
+      <form id="ua-f" method="post" action="about:blank" target="ua-frame" autocomplete="on" novalidate>
+        ${up ? `<input id="ua-n" name="name" autocomplete="name" placeholder="${t('nm')}" aria-label="${t('nm')}">` : ''}
+        <input id="ua-e" name="email" type="email" autocomplete="username" placeholder="${t('em')}" aria-label="${t('em')}">
+        <div class="ua-pw"><input id="ua-p" name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${t('pw')}" aria-label="${t('pw')}"><button type="button" class="ua-eye" data-ua-eye aria-label="${t('sh')}">👁</button></div>
+        ${up ? `<input id="ua-p2" name="password2" type="password" autocomplete="new-password" placeholder="${t('pw2')}" aria-label="${t('pw2')}">` : ''}
+        <p class="ua-err" id="ua-er" role="alert"></p>
+        <button class="btn" id="ua-s" style="width:100%">${up ? t('cr') : t('li')}</button>
+        <p class="mut" style="font-size:12px;margin-top:10px">${t('note')}</p>
+      </form>`;
+    };
+    const meHTML = u => `<div class="ua-h" id="ua-t">👤 ${esc(u.name)}</div>
+      <p class="mut">${esc(u.email)}</p>
+      <p style="margin-top:8px"><span class="ua-role ${u.role}">${t(u.role)}</span> <small class="mut">${t('joined')}: ${new Date(u.created).toLocaleDateString(loc())}</small></p>
+      <div class="row">${u.role === 'admin' ? `<button class="btn" data-ua-v="admin">🛠 ${t('adm')}</button>` : ''}<button class="btn o" data-ua-out>${t('out')}</button></div>`;
+    const adminHTML = cur => {
+      const us = users(), n = k => { try { return JSON.parse(ls.g(k) || '[]').length } catch (e) { return 0 } };
+      return `<div class="ua-h" id="ua-t">🛠 ${t('adm')}</div>
+      <div class="u-st"><div><b>${us.length}</b><small>${t('st_u')}</small></div><div><b>${n('u_ev')}</b><small>${t('st_e')}</small></div><div><b>${ls.g('u_vol') ? 1 : 0}</b><small>${t('st_v')}</small></div></div>
+      <div class="ua-tb"><table><thead><tr><th>${t('nm')}</th><th>${t('em')}</th><th>${t('rl')}</th><th>${t('dt')}</th><th></th></tr></thead><tbody>
+        ${us.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td><span class="ua-role ${x.role}">${t(x.role)}</span></td><td>${new Date(x.created).toLocaleDateString(loc())}</td><td><button type="button" data-ua-del="${esc(x.id)}" ${x.id === cur.id ? 'disabled' : ''}>${t('del')}</button></td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="row" style="margin-top:0"><button class="btn o" data-ua-v="me">← ${t('back')}</button><button class="btn" data-ua-csv>⬇ ${t('csv')}</button></div>`;
+    };
+
+    function badge() {
+      const u = me(), b = $('#ua-btn'), a = $('#ua-nvl');
+      b.textContent = u ? u.name.trim().charAt(0).toUpperCase() : '👤';
+      b.classList.toggle('on', !!u);
+      b.setAttribute('aria-label', u ? u.name : t('acc'));
+      a.textContent = '👤 ' + (u ? u.name : t('acc'));
+    }
+    function paint() {
+      const u = me(), box = $('#ua-v');
+      if (u && view === 'admin' && u.role === 'admin') box.innerHTML = adminHTML(u);
+      else if (u) { view = 'me'; box.innerHTML = meHTML(u) }
+      else { if (view !== 'up') view = 'in'; box.innerHTML = authHTML() }
+      badge();
+    }
+    const md = $('#ua-md');
+    const focus1 = () => setTimeout(() => { const i = md.querySelector('input'); if (i) i.focus() }, 60);
+    const open = () => { view = me() ? 'me' : 'in'; paint(); md.classList.add('open'); focus1() };
+    const close = () => md.classList.remove('open');
+
+    /* ---------- Başlıqda düymə (mövcud kodu dəyişmədən JS ilə əlavə olunur) ---------- */
+    const hb = document.createElement('button');
+    hb.type = 'button'; hb.id = 'ua-btn'; hb.className = 'ic ua-btn'; hb.onclick = open;
+    const w = $('header .w'); w.insertBefore(hb, w.querySelector('[data-a="cart"]'));
+    /* Kiçik telefonlarda başlıq sıxlaşır: menyuya link kimi əlavə olunur */
+    const nl = document.createElement('a');
+    nl.id = 'ua-nvl'; nl.href = '#'; nl.onclick = e => { e.preventDefault(); open() };
+    $('#nv').appendChild(nl);
+
+    /* ---------- Qeydiyyat / giriş ---------- */
+    async function submit() {
+      const up = view === 'up', er = m => { $('#ua-er').textContent = m };
+      const email = $('#ua-e').value.trim().toLowerCase(), pw = $('#ua-p').value, name = up ? $('#ua-n').value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (up && name.length < 2) || !pw) return er(t('e_fill'));
+      if (up && pw.length < 8) return er(t('e_pw'));
+      if (up && pw !== $('#ua-p2').value) return er(t('e_m'));
+      const btn = $('#ua-s'); btn.disabled = true; er('');
+      try {
+        const all = users(); let u;
+        if (up) {
+          if (all.some(x => x.email === email)) return er(t('e_ex'));
+          const salt = rnd();
+          u = { id: 'u' + Date.now().toString(36) + salt.replace(/[^a-z0-9]/gi, '').slice(0, 5), name, email, salt, hash: await hash(pw, salt), role: ADMIN_EMAILS.includes(email) ? 'admin' : 'user', created: Date.now() };
+          all.push(u); save(all);
+        } else {
+          u = all.find(x => x.email === email);
+          if (!u || u.hash !== await hash(pw, u.salt)) return er(t('e_bad'));
+        }
+        ls.s(KS, u.id);
+        /* Chrome/Google parol meneceri: "Parol saxlanılsın?" təklifi */
+        try { if (window.PasswordCredential && navigator.credentials) await navigator.credentials.store(new PasswordCredential({ id: email, password: pw, name: u.name })) } catch (x) { }
+        try { HTMLFormElement.prototype.submit.call($('#ua-f')) } catch (x) { }
+        toast('✓ ' + t('ok_in', u.name.split(' ')[0]));
+        view = 'me'; badge(); close(); setTimeout(paint, 500);
+      } catch (x) {
+        er(x && x.message === 'sec' ? t('e_sec') : t('e_fill'));
+      } finally { btn.disabled = false }
+    }
+    md.addEventListener('submit', e => { if (e.target.id === 'ua-f') { e.preventDefault(); submit() } });
+
+    const csv = () => {
+      const q = s => '"' + (/^[=+\-@]/.test(s) ? "'" : '') + String(s).replace(/"/g, '""') + '"';
+      const rows = [['name', 'email', 'role', 'created'], ...users().map(x => [x.name, x.email, x.role, new Date(x.created).toISOString()])];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'umid-yeri-users.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+
+    md.addEventListener('click', e => {
+      const g = s => e.target.closest(s); let b;
+      if ((b = g('[data-ua-v]'))) { view = b.dataset.uaV; paint(); focus1() }
+      else if (g('[data-ua-eye]')) { const p = [$('#ua-p'), $('#ua-p2')].filter(Boolean), show = p[0].type === 'password'; p.forEach(i => i.type = show ? 'text' : 'password') }
+      else if (g('[data-ua-out]')) { ls.d(KS); view = 'in'; paint(); close(); toast('✓ ' + t('ok_out')) }
+      else if ((b = g('[data-ua-del]'))) {
+        if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('sure'); return }
+        save(users().filter(x => x.id !== b.dataset.uaDel)); toast('✓ ' + t('ok_del')); paint();
+      }
+      else if (g('[data-ua-csv]')) csv();
+    });
+
+    /* Dil dəyişəndə yenilə (yalnız həqiqətən dəyişəndə) */
+    let last = lang();
+    new MutationObserver(() => { if (lang() !== last) { last = lang(); paint() } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    paint();
+  })();
+
+
+
+    
+  </script>
+
+</body>
+
+</html>`
