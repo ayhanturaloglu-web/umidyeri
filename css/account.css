@@ -1,0 +1,21 @@
+/* Qeydiyyat və hesab pəncərəsi */
+
+.ua-btn.on { background: var(--red); color: var(--on); font-weight: 800 }
+#ua-nvl { display: none }
+@media (max-width: 480px) { .ua-btn { display: none } #ua-nvl { display: block } }
+#ua-md .box { width: min(560px, 100%) }
+.ua-h { font-size: 24px; font-weight: 800; line-height: 1.2; margin: 0 0 14px; padding-right: 28px }
+.ua-pw { position: relative }
+.ua-pw input { padding-right: 48px }
+.ua-eye { position: absolute; right: 7px; top: 9px; width: 34px; height: 34px; border-radius: 50%; font-size: 16px }
+.ua-err { min-height: 1.3em; margin: -4px 0 10px; font-size: 13px; color: var(--red2) }
+.ua-role { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line) }
+.ua-role.admin { background: var(--red); border-color: var(--red); color: var(--on) }
+.ua-tb { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--line); border-radius: 14px }
+.ua-tb table { width: 100%; border-collapse: collapse; font-size: 13px }
+.ua-tb th, .ua-tb td { padding: 9px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line) }
+.ua-tb tr:last-child td { border-bottom: 0 }
+.ua-tb th { color: var(--mut); font-weight: 600 }
+.ua-tb button { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px }
+.ua-tb button.sure { background: var(--red); border-color: var(--red); color: var(--on) }
+.ua-tb button:disabled { opacity: .4; pointer-events: none }

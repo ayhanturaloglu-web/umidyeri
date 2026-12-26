@@ -1,0 +1,197 @@
+/* Köməkçi siniflər: əvvəl HTML-də olan style="..." atributları.
+   Bu fayl ən sonda yüklənməlidir. */
+
+.uy-i0 {
+  --i: 0;
+}
+
+.uy-i1 {
+  --i: 1;
+}
+
+.uy-i2 {
+  --i: 2;
+}
+
+.uy-i3 {
+  --i: 3;
+}
+
+.u-fl-1 {
+  --x: 5%;
+  --y: 16%;
+  --s: 40px;
+  --d: 0s;
+}
+
+.u-fl-2 {
+  --x: 46%;
+  --y: 8%;
+  --s: 34px;
+  --d: 1.2s;
+}
+
+.u-fl-3 {
+  --x: 38%;
+  --y: 78%;
+  --s: 30px;
+  --d: .6s;
+}
+
+.u-fl-4 {
+  --x: 90%;
+  --y: 60%;
+  --s: 36px;
+  --d: 2s;
+}
+
+.u-fl-5 {
+  --x: 12%;
+  --y: 72%;
+  --s: 28px;
+  --d: 1.8s;
+}
+
+.u-fl-6 {
+  --x: 70%;
+  --y: 6%;
+  --s: 22px;
+  --d: .9s;
+}
+
+.u-fl-7 {
+  --x: 58%;
+  --y: 86%;
+  --s: 32px;
+  --d: 2.6s;
+}
+
+.delay-2 {
+  animation-delay: .2s !important;
+}
+
+.delay-4 {
+  animation-delay: .4s !important;
+}
+
+.delay-7 {
+  animation-delay: .7s !important;
+}
+
+.no-border {
+  border: 0 !important;
+}
+
+.note-sm {
+  font-size: 12px !important;
+  margin-top: 10px !important;
+}
+
+.text-13 {
+  font-size: 13px !important;
+}
+
+.price-md {
+  font-size: 22px !important;
+  margin: 6px 0 12px !important;
+}
+
+.text-24 {
+  font-size: 24px !important;
+}
+
+.row-center {
+  justify-content: center !important;
+}
+
+.mb-10 {
+  margin-bottom: 10px !important;
+}
+
+.mb-16 {
+  margin-bottom: 16px !important;
+}
+
+.mt-none {
+  margin-top: 0 !important;
+}
+
+.mt-8 {
+  margin-top: 8px !important;
+}
+
+.mt-10 {
+  margin-top: 10px !important;
+}
+
+.mt-16 {
+  margin-top: 16px !important;
+}
+
+.mt-18 {
+  margin-top: 18px !important;
+}
+
+.mt-20 {
+  margin-top: 20px !important;
+}
+
+.mt-56 {
+  margin-top: 56px !important;
+}
+
+.m-none {
+  margin: 0 !important;
+}
+
+.panel-title {
+  margin: 0 !important;
+  font-size: 24px !important;
+}
+
+.row-between {
+  margin: 0 !important;
+  justify-content: space-between !important;
+}
+
+.row-total {
+  margin: 0 !important;
+  justify-content: space-between !important;
+  font-size: 20px !important;
+}
+
+.news-input {
+  max-width: 320px !important;
+  margin: 0 !important;
+}
+
+.maxw-640 {
+  max-width: 640px !important;
+}
+
+.maxw-720 {
+  max-width: 720px !important;
+}
+
+.news-card {
+  padding: 32px !important;
+  text-align: center !important;
+}
+
+.section-compact {
+  padding: 40px 0 !important;
+}
+
+.chip-top {
+  top: 7% !important;
+  left: 6% !important;
+}
+
+.w-full {
+  width: 100% !important;
+}
+
+.cart-note {
+  font-size: 12px !important;
+  margin: 0 0 12px !important;
+}

@@ -1,0 +1,152 @@
+/* Sosial şəbəkə ikonları və sərbəst rubrikalar */
+
+/* ===== Əlaqə: sosial şəbəkə ikonları ===== */
+.uy-soc { margin-top: 30px }
+.uy-soc-t { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px }
+.uy-soc-l { display: flex; flex-wrap: wrap; gap: 20px; padding: 0; margin: 0; list-style: none }
+.uy-soc-l li { position: relative }
+
+.uy-s {
+  --c-l: #111; --c-d: #fff; --fill: #111; --glow: 0, 0, 0;
+  --cc: var(--c-d);
+  position: relative; isolation: isolate;
+  display: grid; place-items: center;
+  width: 58px; height: 58px; border-radius: 50%;
+  color: var(--cc); background: var(--card);
+  border: 1.5px solid var(--line);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), color .3s, border-color .3s, box-shadow .35s;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-theme=light] .uy-s { --cc: var(--c-l); background: #fff; box-shadow: 0 2px 8px rgba(42, 18, 25, .09) }
+
+.uy-ig { --c-l: #d62976; --c-d: #ff7aa8; --glow: 238, 42, 123; --fill: linear-gradient(45deg, #f9ce34 0%, #ee2a7b 55%, #6228d7 100%) }
+.uy-fb { --c-l: #1877f2; --c-d: #6aa5ff; --glow: 24, 119, 242; --fill: #1877f2 }
+.uy-yt { --c-l: #e01b1b; --c-d: #ff6b6b; --glow: 255, 0, 0; --fill: #ff0000 }
+.uy-tt { --c-l: #111; --c-d: #fff; --glow: 37, 244, 238; --fill: #000 }
+
+/* rəng dolması (mərkəzdən böyüyür) */
+.uy-s::before {
+  content: ""; position: absolute; inset: -1.5px; border-radius: 50%;
+  background: var(--fill); transform: scale(0); z-index: -1;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+/* impuls halqası */
+.uy-s::after {
+  content: ""; position: absolute; inset: -1.5px; border-radius: 50%;
+  border: 2px solid rgb(var(--glow)); opacity: 0; pointer-events: none;
+}
+.uy-s svg { width: 26px; height: 26px; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), filter .3s }
+
+.uy-s:hover, .uy-s:focus-visible {
+  transform: translateY(-7px) scale(1.1); color: #fff; border-color: transparent;
+  box-shadow: 0 14px 26px -8px rgba(var(--glow), .6), 0 0 0 4px rgba(var(--glow), .14);
+}
+:root[data-theme=dark] .uy-s:hover, :root[data-theme=dark] .uy-s:focus-visible {
+  box-shadow: 0 0 28px 2px rgba(var(--glow), .55), 0 0 0 4px rgba(var(--glow), .18);
+}
+.uy-s:hover::before, .uy-s:focus-visible::before { transform: scale(1) }
+.uy-s:hover::after, .uy-s:focus-visible::after { animation: uy-ring 1s ease-out infinite }
+.uy-s:hover svg, .uy-s:focus-visible svg { animation: uy-wig .65s ease both }
+.uy-s:active { transform: translateY(-2px) scale(.93); transition-duration: .12s }
+.uy-tt:hover svg, .uy-tt:focus-visible svg { filter: drop-shadow(-1.6px -1.6px 0 #25f4ee) drop-shadow(1.6px 1.6px 0 #fe2c55) }
+.uy-tt:hover, .uy-tt:focus-visible { box-shadow: 0 14px 26px -8px rgba(37, 244, 238, .5), 0 0 0 4px rgba(254, 44, 85, .2) }
+:root[data-theme=dark] .uy-tt:hover, :root[data-theme=dark] .uy-tt:focus-visible { box-shadow: 0 0 28px 2px rgba(37, 244, 238, .35), 0 0 0 4px rgba(254, 44, 85, .25) }
+
+.uy-tip {
+  position: absolute; left: 50%; top: calc(100% + 12px); z-index: 2;
+  transform: translate(-50%, -6px) scale(.9); opacity: 0; pointer-events: none; white-space: nowrap;
+  font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 11px; border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  transition: opacity .2s, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.uy-s:hover .uy-tip, .uy-s:focus-visible .uy-tip { opacity: 1; transform: translate(-50%, 0) scale(1) }
+
+/* görünəndə sıra ilə çıxır, sonra yüngülcə "üzür" */
+.uy-soc.uy-in .uy-soc-l li {
+  animation: uy-pop .65s cubic-bezier(.34, 1.56, .64, 1) backwards, uy-flt 4.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 110ms), calc(1.2s + var(--i) * 350ms);
+}
+.uy-soc-l li:hover { animation-play-state: paused, paused }
+
+@keyframes uy-pop { from { opacity: 0; transform: translateY(22px) scale(.35) rotate(-24deg) } }
+@keyframes uy-flt { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes uy-ring { 0% { transform: scale(1); opacity: .75 } 100% { transform: scale(1.75); opacity: 0 } }
+@keyframes uy-wig {
+  0% { transform: rotate(0) scale(1) } 25% { transform: rotate(-16deg) scale(1.2) }
+  55% { transform: rotate(12deg) scale(1.2) } 80% { transform: rotate(-5deg) scale(1.12) } 100% { transform: rotate(0) scale(1.12) }
+}
+
+/* ===== Sərbəst rubrikalar ===== */
+#rb button:nth-child(1) { --ac: 236, 74, 103 }
+#rb button:nth-child(2) { --ac: 245, 158, 11 }
+#rb button:nth-child(3) { --ac: 139, 92, 246 }
+#rb button:nth-child(4) { --ac: 16, 185, 129 }
+#rb button:nth-child(5) { --ac: 14, 165, 233 }
+#rb button:nth-child(6) { --ac: 249, 115, 22 }
+#rb button:nth-child(7) { --ac: 236, 72, 153 }
+#rb button {
+  --i: 0; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s, border-color .3s, color .3s, box-shadow .3s;
+}
+#rb button::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: rgb(var(--ac)); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s;
+}
+#rb button:hover::before { transform: scale(1.5) }
+#rb button.on { background: var(--red); border-color: var(--red); color: var(--on); box-shadow: 0 10px 22px -10px var(--red) }
+#rb button.on::before { background: var(--on); animation: uy-dot 1.6s ease-in-out infinite }
+@media (hover: hover) {
+  #rb button:hover { transform: translateY(-3px); border-color: rgb(var(--ac)); box-shadow: 0 10px 20px -10px rgba(var(--ac), .85) }
+  #rb button:not(.on):hover { color: var(--ink) }
+  #rb button.on:hover { border-color: var(--red) }
+}
+#rb button:active { transform: scale(.95) }
+#rb.uy-in button { animation: uy-chip .55s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: calc(var(--i) * 70ms) }
+
+.uy-rb-p {
+  --ac: 236, 74, 103; position: relative; overflow: hidden; margin-top: 6px;
+  display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+  padding: 28px 30px 28px 36px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--card);
+}
+.uy-rb-p:empty { display: none }
+.uy-rb-p::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: rgb(var(--ac)); transform-origin: top }
+.uy-rb-p::after {
+  content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--ac), .24), transparent 70%);
+}
+.uy-rb-e {
+  width: 88px; height: 88px; display: grid; place-items: center; font-size: 44px; line-height: 1;
+  border-radius: 26px; background: rgba(var(--ac), .16); position: relative; z-index: 1;
+}
+.uy-rb-b { position: relative; z-index: 1 }
+.uy-rb-h { display: block; font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px }
+.uy-rb-t { color: var(--mut); max-width: 60ch }
+.uy-rb-b .btn { margin-top: 16px }
+
+.uy-rb-p.uy-anim { animation: uy-panel .5s cubic-bezier(.22, 1, .36, 1) backwards }
+.uy-rb-p.uy-anim::before { animation: uy-bar .6s cubic-bezier(.22, 1, .36, 1) backwards }
+.uy-rb-p.uy-anim .uy-rb-e { animation: uy-emo .75s cubic-bezier(.34, 1.56, .64, 1) backwards, uy-bobb 3.6s ease-in-out .9s infinite }
+.uy-rb-p.uy-anim .uy-rb-h { animation: uy-up .5s .08s cubic-bezier(.22, 1, .36, 1) backwards }
+.uy-rb-p.uy-anim .uy-rb-t { animation: uy-up .5s .16s cubic-bezier(.22, 1, .36, 1) backwards }
+.uy-rb-p.uy-anim .uy-rb-b .btn { animation: uy-up .5s .24s cubic-bezier(.22, 1, .36, 1) backwards }
+
+@keyframes uy-chip { from { opacity: 0; transform: translateY(14px) scale(.8) } }
+@keyframes uy-panel { from { opacity: 0; transform: translateY(14px) } }
+@keyframes uy-bar { from { transform: scaleY(0) } }
+@keyframes uy-emo { from { opacity: 0; transform: scale(.3) rotate(-30deg) } }
+@keyframes uy-bobb { 0%, 100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-6px) rotate(3deg) } }
+@keyframes uy-up { from { opacity: 0; transform: translateY(12px) } }
+@keyframes uy-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .6) } 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0) } }
+
+@media (max-width: 600px) {
+  .uy-soc-l { gap: 16px }
+  .uy-rb-p { grid-template-columns: 1fr; gap: 14px; padding: 24px 20px 24px 26px }
+  .uy-rb-e { width: 68px; height: 68px; font-size: 34px; border-radius: 20px }
+  .uy-rb-h { font-size: 20px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uy-soc.uy-in .uy-soc-l li, #rb.uy-in button, .uy-rb-p.uy-anim, .uy-rb-p.uy-anim *, .uy-rb-p.uy-anim::before,
+  .uy-s:hover::after, .uy-s:focus-visible::after, .uy-s:hover svg, .uy-s:focus-visible svg, #rb button.on::before { animation: none !important }
+  .uy-s, .uy-s::before, .uy-s svg, .uy-tip, #rb button { transition-duration: .01ms !important }
+}

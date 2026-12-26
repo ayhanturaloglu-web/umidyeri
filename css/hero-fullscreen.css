@@ -1,0 +1,78 @@
+/* Tam ekran karusel */
+
+/* ===== Ana ekran karuseli: 100% en, ekran hündürlüyü, foto fon ===== */
+section.u-hero {
+  --hh: max(480px, calc(100vh - 69px));
+  padding: 0;
+}
+
+@supports (height: 100svh) {
+  section.u-hero {
+    --hh: max(480px, calc(100svh - 69px));
+  }
+}
+
+.u-hero .u-full {
+  width: 100%;
+}
+
+.u-hero .u-car {
+  border-radius: 0;
+}
+
+.u-hero .carousel-item {
+  min-height: var(--hh);
+}
+
+.u-hero .u-ph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Yazı fotonun üstündə oxunsun deyə tünd qat */
+.u-hero .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1a070dE6, #1a070dA6 50%, #1a070d33);
+}
+
+.u-hero .u-hs {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 680px);
+  align-content: center;
+  max-width: 1180px;
+  min-height: var(--hh);
+  margin: 0 auto;
+  padding: 64px 20px 80px;
+}
+
+.u-hero .u-hh {
+  font-size: clamp(32px, 5.6vw, 68px);
+}
+
+.u-hero .carousel-indicators {
+  top: auto;
+  bottom: 28px;
+}
+
+@media (max-width: 1320px) and (min-width: 769px) {
+  .u-hero .u-hs {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .u-hero .u-hs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .u-hero .carousel-item::after {
+    background: #1a070dB3;
+  }
+}
