@@ -175,10 +175,24 @@ header .w {
   flex: none
 }
 
+/* umid.png-in fonu ağdır; tünd rejimdə şəffaf fonlu, açıq yazılı variant */
+:root[data-theme=dark] .logo img {
+  content: url(../images/umid-dark.png)
+}
+
+/* Loqo ilə menyu arasındakı şüar */
 .logo small {
   display: block;
-  font: 400 11px Onest, sans-serif;
-  color: var(--mut)
+  width: 68px;
+  font: 700 13px/1.2 Onest, sans-serif;
+  color: var(--red2)
+}
+
+/* Yer çatmayan enlərdə şüar gizlənir */
+@media (min-width:1001px) and (max-width:1080px), (max-width:576px) {
+  .logo small {
+    display: none
+  }
 }
 
 nav {
@@ -275,10 +289,6 @@ nav a:hover {
 
   nav.open {
     display: flex
-  }
-
-  .logo small {
-    display: none
   }
 }
 

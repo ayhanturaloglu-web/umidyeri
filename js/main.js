@@ -2,6 +2,7 @@
 (() => {
   const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
   const D = `tag|Hər uşağın gələcəyə açılan qapısı|Every child’s door to the future|Дверь в будущее для каждого ребёнка
+lt|Heç bir uşaq tək qalmasın|No child left alone|Ни один ребёнок не одинок
 n2|Haqqımızda|About|О нас
 n3|Fəaliyyətimiz|Our work|Деятельность
 n4|Layihələrimiz|Projects|Проекты
