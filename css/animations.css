@@ -124,11 +124,19 @@
   transition: opacity 0s .6s;
 }
 
+/* Hər slaydda yan-yana 2–3 şaquli foto */
 .u-st-ph {
-  display: block;
-  width: 100%;
+  display: flex;
+  gap: 4px;
   height: clamp(260px, 36vw, 440px);
+}
+
+.u-st-ph img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
   object-fit: cover;
+  object-position: 60% 0;
 }
 
 .u-cap {
@@ -140,7 +148,7 @@
   color: #fff;
   font-size: clamp(16px, 2.4vw, 22px);
   font-weight: 700;
-  background: linear-gradient(transparent, #0008);
+  background: linear-gradient(transparent, #000000B3 60%, #000000CC);
 }
 
 .carousel-indicators {
@@ -393,6 +401,10 @@
 
   .u-car .carousel-item {
     min-height: 260px;
+  }
+
+  .u-st-ph img:nth-child(3) {
+    display: none;
   }
 
   .carousel-control-prev,

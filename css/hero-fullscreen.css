@@ -22,14 +22,33 @@ section.u-hero {
 
 .u-hero .carousel-item {
   min-height: var(--hh);
+  background: #1a070d;
 }
 
+/* Fotolar şaqulidir: geniş ekranda sağ tərəfi, telefonda bütün slaydı tutur */
 .u-hero .u-ph {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
+  width: 56%;
   height: 100%;
   object-fit: cover;
+}
+
+.u-hero .u-ph-1 {
+  object-position: 50% 46%;
+}
+
+.u-hero .u-ph-2 {
+  object-position: 50% 36%;
+}
+
+.u-hero .u-ph-3 {
+  object-position: 50% 49%;
+}
+
+.u-hero .u-ph-4 {
+  object-position: 50% 55%;
 }
 
 /* Yazı fotonun üstündə oxunsun deyə tünd qat */
@@ -37,13 +56,13 @@ section.u-hero {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #1a070dE6, #1a070dA6 50%, #1a070d33);
+  background: linear-gradient(90deg, #1a070d 44%, #1a070d99 58%, #1a070d1A 78%);
 }
 
 .u-hero .u-hs {
   position: relative;
   z-index: 1;
-  grid-template-columns: minmax(0, 680px);
+  grid-template-columns: minmax(0, min(680px, 46vw));
   align-content: center;
   max-width: 1180px;
   min-height: var(--hh);
@@ -70,9 +89,14 @@ section.u-hero {
 @media (max-width: 768px) {
   .u-hero .u-hs {
     grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+  }
+
+  .u-hero .u-ph {
+    width: 100%;
   }
 
   .u-hero .carousel-item::after {
-    background: #1a070dB3;
+    background: linear-gradient(#1a070d1A 35%, #1a070dD9 62%, #1a070d);
   }
 }
